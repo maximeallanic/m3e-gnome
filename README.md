@@ -2,11 +2,11 @@
 
 [![CI](https://github.com/maximeallanic/m3e-gnome/actions/workflows/ci.yml/badge.svg)](https://github.com/maximeallanic/m3e-gnome/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![GNOME 50](https://img.shields.io/badge/GNOME-50-4a86cf.svg)](docs/compatibility.md)
+[![GNOME 51](https://img.shields.io/badge/GNOME-51-4a86cf.svg)](docs/compatibility.md)
 
 English | [Francais](README.fr.md)
 
-A Material 3 Expressive (M3E) look for GNOME 50. The colour palette is computed from your wallpaper the way
+A Material 3 Expressive (M3E) look for GNOME 51. The colour palette is computed from your wallpaper the way
 Android's Material You does it, and it is applied to GTK 3, GTK 4 / libadwaita, GNOME Shell, icons, the cursor, the
 sounds and the font. Three companion Shell extensions add the motion and a few Android-style details that CSS cannot
 do.
@@ -98,7 +98,7 @@ looks and moves (tinted surfaces, pill-shaped controls, springs instead of fixed
 the desktop, this project does that without recompiling mutter or GNOME Shell: it is CSS, templates, a few scripts and
 Shell extensions, all under your home directory.
 
-It is for people who run GNOME 50 and are comfortable with a theme that follows the wallpaper, replaces the icon theme,
+It is for people who run GNOME 51 and are comfortable with a theme that follows the wallpaper, replaces the icon theme,
 the cursor, the sound theme and the interface font, and changes how the Shell animates. Everything the installer
 changes is recorded, and `./uninstall.sh` puts it back.
 
@@ -126,7 +126,8 @@ changes is recorded, and `./uninstall.sh` puts it back.
 
 | | Status |
 |---|---|
-| GNOME Shell 50 (validated on 50.5) | Verified |
+| GNOME Shell 51 | Lock and login stylesheet and the GDM helper verified on 51.0; the rest last validated on 50.5; the companion extensions do not load on 51 yet (see [compatibility](docs/compatibility.md)) |
+| GNOME Shell 50 | Use m3e-gnome 0.1.0 |
 | Other GNOME versions | The installer warns and continues; untested |
 | Wayland | Verified (nested headless Shell for benches; the author's daily session) |
 | X11 session | Untested. The CSS includes rules for mutter X11 title-bar frames, but no X11 session was verified |
@@ -257,7 +258,9 @@ out and in. Details: [docs/troubleshooting.md](docs/troubleshooting.md).
   The login screen follows the stylesheet only, not your wallpaper colours live: it is frozen at install time.
 - **Flatpak applications:** nothing in the installer gives sandboxed applications access to the theme or the user
   stylesheets. Untested.
-- Validated on GNOME 50.5 only; the extensions patch private Shell classes.
+- Being moved from GNOME 50 to 51: the lock and login stylesheet and the GDM helper are verified on 51.0, the rest was
+  last validated on 50.5, and the companion extensions (which patch private Shell classes) still declare Shell 50 at
+  the pinned revision, so Shell 51 does not load them yet.
 - Libadwaita animations that are hard-coded in the library cannot be restyled in CSS.
 - A few Shell surfaces are approximations because St (the Shell's toolkit) cannot express the Material shape.
 
@@ -271,7 +274,7 @@ development, FAQ.
 ## Related repositories
 
 - [m3e-gnome-extensions](https://github.com/maximeallanic/m3e-gnome-extensions): M3E Motion, M3E for Extensions and
-  Status Bar (GNOME Shell 50).
+  Status Bar (GNOME Shell 50 at the pinned revision; not ported to 51 yet).
 
 ## Language
 

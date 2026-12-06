@@ -3,7 +3,10 @@
 # Sourced by m3e-gdm after it has verified that this directory is trusted. Never executed. English messages only; tool
 # output is always parsed under LC_ALL=C.
 
-M3E_GDM_TESTED_MAJOR=50
+# The one GNOME Shell major this helper AND the login rules of the stylesheet were checked against. One value on purpose:
+# the stylesheet follows the widgets of that major's login prompt (51: login options button, Submit button inside the
+# field, fixed-height prompt row), so it cannot be right for two majors at once. See docs/gdm.md.
+M3E_GDM_TESTED_MAJOR=51
 GRES_LOGICAL=/usr/share/gnome-shell/gnome-shell-theme.gresource
 GRES_PREFIX=/org/gnome/shell/theme
 HELPER_DIR_LOGICAL=/usr/local/libexec/m3e-gnome/gdm
@@ -69,9 +72,10 @@ take_lock() {
     flock -w "$wait" "$LOCKFD" || die "another m3e-gdm run is in progress (lock $file)"
 }
 
-# state_write NAME : atomically replace $STATE/NAME with stdin (0644).
+# state_write NAME : atomically replace $STATE/NAME with stdin (0644). A dry run writes nothing but still reads stdin to
+# the end: returning with the pipe unread kills the writer with SIGPIPE whenever it loses the race (exit 141, pipefail).
 state_write() {
-    ((DRY_RUN)) && return 0
+    if ((DRY_RUN)); then cat >/dev/null; return 0; fi
     local tmp="$STATE/.$1.m3e-new.$$"
     cat >"$tmp"
     chmod 644 -- "$tmp"

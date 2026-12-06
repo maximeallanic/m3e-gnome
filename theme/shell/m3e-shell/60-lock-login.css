@@ -3,8 +3,11 @@
    the matugen roles (dark palette of the same seed) are used in both modes, like the frozen GDM stylesheet and like the
    stock theme, which keeps light text over the wallpaper that the JS blurs and dims (brightness 0.65) whatever the mode
    (M3E-visual: in light mode, on_surface would be unreadable on that background).
-   Clock = Display large; password field = Filled text field (same values as the GTK theme and the dialog entries);
-   round buttons (cancel, switch user, session, accessibility) = Filled tonal icon buttons; user list = list items.
+   Selectors follow the stock sheet of GNOME Shell 51 (login options button, labelled "Switch User" button, prompt
+   row with the Submit button inside the field).
+   Clock = Display large; password field = Outlined text field drawn as a pill (end of this block); round buttons
+   (cancel, login options, accessibility) = Filled tonal icon buttons; switch user = Filled tonal button; user list =
+   list items.
    State layers are blended into the background (st-mix): the stock sheet sets a focus ring as an !important box-shadow
    on the :focus / :selected states (known limitation). The top bar of these screens (#panel.unlock-screen,
    #panel.login-screen): same buttons as the session top bar, in the dark palette, no background (wallpaper below, as
@@ -72,63 +75,19 @@
   border-color: {{colors.primary.dark.hex}};
 }
 
-/* Password field = Filled text field: same values as .modal-dialog StEntry (dialogs block) and the GTK theme, in the
-   dark palette. Indicator = bottom border (1 dp, 2 dp primary when focused); total height 56 dp. */
-.unlock-dialog .login-dialog-prompt-entry,
-.unlock-dialog .login-dialog-prompt-entry:hover,
-.unlock-dialog .login-dialog-prompt-entry:focus,
-.unlock-dialog .login-dialog-prompt-entry:insensitive,
-.login-dialog .login-dialog-prompt-entry,
-.login-dialog .login-dialog-prompt-entry:hover,
-.login-dialog .login-dialog-prompt-entry:focus,
-.login-dialog .login-dialog-prompt-entry:insensitive {
-  min-height: 55px; /* M3E-visual: 56 dp Filled text field height minus the 1 dp indicator, as in GTK */
-  padding: 0 16px; /* M3E-visual: 16 dp margins, as in GTK */
-  border: 0 solid {{colors.on_surface_variant.dark.hex}};
-  border-bottom-width: 1px; /* FilledTextField.ActiveIndicatorHeight */
-  border-radius: 4px 4px 0 0; /* FilledTextField.ContainerShape */
-  background-color: {{colors.surface_container_highest.dark.hex}};
-  color: {{colors.on_surface.dark.hex}};
-  box-shadow: none;
-  font-size: 16px; /* FilledTextField.InputFont.size */
-  caret-color: {{colors.primary.dark.hex}};
-  selection-background-color: {{colors.primary.dark.hex}};
-  selected-color: {{colors.on_primary.dark.hex}};
-}
-.unlock-dialog .login-dialog-prompt-entry:hover,
-.login-dialog .login-dialog-prompt-entry:hover {
-  border-color: {{colors.on_surface.dark.hex}};
-  background-color: st-mix({{colors.on_surface.dark.hex}}, {{colors.surface_container_highest.dark.hex}}, 8%); /* M3E-visual: on_surface state layer at 8% (State.HoverStateLayerOpacity) blended into the background */
-}
-.unlock-dialog .login-dialog-prompt-entry:focus,
-.unlock-dialog .login-dialog-prompt-entry:focus:hover,
-.login-dialog .login-dialog-prompt-entry:focus,
-.login-dialog .login-dialog-prompt-entry:focus:hover {
-  min-height: 54px; /* M3E-visual: 56 dp minus the 2 dp indicator */
-  border-color: {{colors.primary.dark.hex}};
-  border-bottom-width: 2px; /* FilledTextField.FocusActiveIndicatorHeight */
-  background-color: {{colors.surface_container_highest.dark.hex}};
-}
-.unlock-dialog .login-dialog-prompt-entry:insensitive,
-.login-dialog .login-dialog-prompt-entry:insensitive {
-  border-color: rgba({{colors.on_surface.dark.red}}, {{colors.on_surface.dark.green}}, {{colors.on_surface.dark.blue}}, 0.38); /* FilledTextField.DisabledActiveIndicatorOpacity */
-  background-color: rgba({{colors.on_surface.dark.red}}, {{colors.on_surface.dark.green}}, {{colors.on_surface.dark.blue}}, 0.04); /* FilledTextField.DisabledContainerOpacity */
-  color: rgba({{colors.on_surface.dark.red}}, {{colors.on_surface.dark.green}}, {{colors.on_surface.dark.blue}}, 0.38); /* FilledTextField.DisabledInputOpacity */
-}
-.unlock-dialog .login-dialog-prompt-entry StLabel.hint-text,
-.login-dialog .login-dialog-prompt-entry StLabel.hint-text {
-  color: {{colors.on_surface_variant.dark.hex}};
-}
-
-/* Round buttons = Filled tonal icon buttons: Medium (56 dp, 24 icon) for switch user, session choice and
-   accessibility; Small (40 dp) for cancel, next to the field. on_secondary_container layers blended in; pressed:
-   corners 12 (Medium) / 8 (Small); open menu (:checked, :active set by the session menu JS) = selected (secondary). */
+/* Round buttons = Filled tonal icon buttons: Medium (56 dp, 24 icon) for the login options (Shell 51:
+   .login-dialog-auth-menu-button, which replaced the session menu .login-dialog-session-list-button of Shell 50; the
+   old class is kept, it matches nothing on 51) and accessibility; Small (40 dp) for cancel, next to the field.
+   on_secondary_container layers blended in; pressed: corners 12 (Medium) / 8 (Small); open menu (:checked, :active
+   set by the menu JS) = selected (secondary). Switch user shares the colours and layers, its shape follows below. */
 .login-dialog-button.a11y-button,
 .login-dialog-button.switch-user-button,
 .login-dialog-button.login-dialog-session-list-button,
+.login-dialog-button.login-dialog-auth-menu-button,
 .unlock-dialog .login-dialog-button.a11y-button,
 .unlock-dialog .login-dialog-button.switch-user-button,
-.unlock-dialog .login-dialog-button.login-dialog-session-list-button {
+.unlock-dialog .login-dialog-button.login-dialog-session-list-button,
+.unlock-dialog .login-dialog-button.login-dialog-auth-menu-button {
   padding: 16px; /* MediumIconButton.DefaultLeadingSpace */
   border: none;
   border-radius: 999px; /* MediumIconButton.ContainerShapeRound */
@@ -152,10 +111,12 @@
 .login-dialog-button.cancel-button:hover,
 .login-dialog-button.switch-user-button:hover,
 .login-dialog-button.login-dialog-session-list-button:hover,
+.login-dialog-button.login-dialog-auth-menu-button:hover,
 .unlock-dialog .login-dialog-button.a11y-button:hover,
 .unlock-dialog .login-dialog-button.cancel-button:hover,
 .unlock-dialog .login-dialog-button.switch-user-button:hover,
-.unlock-dialog .login-dialog-button.login-dialog-session-list-button:hover {
+.unlock-dialog .login-dialog-button.login-dialog-session-list-button:hover,
+.unlock-dialog .login-dialog-button.login-dialog-auth-menu-button:hover {
   background-color: st-mix({{colors.on_secondary_container.dark.hex}}, {{colors.secondary_container.dark.hex}}, 8%); /* M3E-visual: on_secondary_container state layer at 8% (State.HoverStateLayerOpacity) blended into the background */
   color: {{colors.on_secondary_container.dark.hex}};
   box-shadow: none;
@@ -164,19 +125,23 @@
 .login-dialog-button.cancel-button:focus,
 .login-dialog-button.switch-user-button:focus,
 .login-dialog-button.login-dialog-session-list-button:focus,
+.login-dialog-button.login-dialog-auth-menu-button:focus,
 .unlock-dialog .login-dialog-button.a11y-button:focus,
 .unlock-dialog .login-dialog-button.cancel-button:focus,
 .unlock-dialog .login-dialog-button.switch-user-button:focus,
-.unlock-dialog .login-dialog-button.login-dialog-session-list-button:focus {
+.unlock-dialog .login-dialog-button.login-dialog-session-list-button:focus,
+.unlock-dialog .login-dialog-button.login-dialog-auth-menu-button:focus {
   background-color: st-mix({{colors.on_secondary_container.dark.hex}}, {{colors.secondary_container.dark.hex}}, 10%); /* M3E-visual: on_secondary_container state layer at 10% (State.FocusStateLayerOpacity) blended into the background */
   color: {{colors.on_secondary_container.dark.hex}};
 }
 .login-dialog-button.a11y-button:active,
 .login-dialog-button.switch-user-button:active,
 .login-dialog-button.login-dialog-session-list-button:active,
+.login-dialog-button.login-dialog-auth-menu-button:active,
 .unlock-dialog .login-dialog-button.a11y-button:active,
 .unlock-dialog .login-dialog-button.switch-user-button:active,
-.unlock-dialog .login-dialog-button.login-dialog-session-list-button:active {
+.unlock-dialog .login-dialog-button.login-dialog-session-list-button:active,
+.unlock-dialog .login-dialog-button.login-dialog-auth-menu-button:active {
   border-radius: 12px; /* MediumIconButton.PressedContainerShape */
   background-color: st-mix({{colors.on_secondary_container.dark.hex}}, {{colors.secondary_container.dark.hex}}, 10%); /* M3E-visual: on_secondary_container state layer at 10% (State.PressedStateLayerOpacity) blended into the background */
   color: {{colors.on_secondary_container.dark.hex}};
@@ -189,8 +154,10 @@
 }
 .login-dialog-button.a11y-button:checked,
 .login-dialog-button.login-dialog-session-list-button:checked,
+.login-dialog-button.login-dialog-auth-menu-button:checked,
 .unlock-dialog .login-dialog-button.a11y-button:checked,
-.unlock-dialog .login-dialog-button.login-dialog-session-list-button:checked {
+.unlock-dialog .login-dialog-button.login-dialog-session-list-button:checked,
+.unlock-dialog .login-dialog-button.login-dialog-auth-menu-button:checked {
   border-radius: 16px; /* MediumIconButton.SelectedContainerShapeRound */
   background-color: {{colors.secondary.dark.hex}};
   color: {{colors.on_secondary.dark.hex}};
@@ -199,12 +166,26 @@
 .login-dialog-button.cancel-button:insensitive,
 .login-dialog-button.switch-user-button:insensitive,
 .login-dialog-button.login-dialog-session-list-button:insensitive,
+.login-dialog-button.login-dialog-auth-menu-button:insensitive,
 .unlock-dialog .login-dialog-button.a11y-button:insensitive,
 .unlock-dialog .login-dialog-button.cancel-button:insensitive,
 .unlock-dialog .login-dialog-button.switch-user-button:insensitive,
-.unlock-dialog .login-dialog-button.login-dialog-session-list-button:insensitive {
+.unlock-dialog .login-dialog-button.login-dialog-session-list-button:insensitive,
+.unlock-dialog .login-dialog-button.login-dialog-auth-menu-button:insensitive {
   background-color: rgba({{colors.on_surface.dark.red}}, {{colors.on_surface.dark.green}}, {{colors.on_surface.dark.blue}}, 0.1); /* FilledTonalIconButton.DisabledContainerOpacity */
   color: rgba({{colors.on_surface.dark.red}}, {{colors.on_surface.dark.green}}, {{colors.on_surface.dark.blue}}, 0.38); /* FilledTonalIconButton.DisabledOpacity */
+}
+/* "Switch User…" is a labelled button since Shell 51 (ui/unlockDialog.js; an icon button before): Filled tonal button
+   Medium, with the colours and state layers of the round buttons above. */
+.login-dialog-button.switch-user-button,
+.unlock-dialog .login-dialog-button.switch-user-button {
+  min-height: 56px; /* ButtonMedium.ContainerHeight */
+  padding: 0 24px; /* ButtonMedium.LeadingSpace */
+  font-size: 16px; /* TypeScale.TitleMediumSize */
+}
+.login-dialog-button.switch-user-button:active,
+.unlock-dialog .login-dialog-button.switch-user-button:active {
+  border-radius: 12px; /* ButtonMedium.PressedContainerShape */
 }
 
 /* User list and authentication method list: standalone M3E list items (12 apart, as in the stock theme):
@@ -275,3 +256,129 @@
   color: {{colors.primary.dark.hex}};
 }
 
+
+/* Prompt row (Shell 51): authPrompt.js puts the field in .login-dialog-prompt-entry-area (a BinLayout, the field fills
+   it) inside .login-dialog-button-box, which the stock sheet fixes at 4em: minus the stock 0.5em margins of the entry
+   area, the field would get about 41 px whatever its own height. The row takes the natural height of its children
+   instead, so the field keeps its 44 px at any text scale, and the entry area keeps the stock pitch of the row in px
+   (4em at the 14 px body size = 56 px) with the pill centred: (56 - 44) / 2 above and below. The row never goes below
+   that pitch, so it does not shrink when authPrompt hides the entry area (between PAM questions, authentication list,
+   web login). The horizontal margins of the stock sheet are kept. */
+.unlock-dialog .login-dialog-button-box,
+.login-dialog .login-dialog-button-box {
+  height: auto;
+  min-height: 56px; /* M3E-visual: stock row pitch of Shell 51, 4em at the 14 px body size = field height 44 + 2 x 6 */
+}
+.unlock-dialog .login-dialog-prompt-entry-area,
+.login-dialog .login-dialog-prompt-entry-area {
+  margin-top: 6px; /* M3E-visual: (56 row pitch - 44 field height) / 2, the pill centred in the row */
+  margin-bottom: 6px; /* M3E-visual: (56 row pitch - 44 field height) / 2, the pill centred in the row */
+}
+
+/* Password field = Outlined text field drawn as a pill, as on the Android lock screen (PasswordBouncer.kt:
+   OutlinedSecureTextField, RoundedCornerShape(28.dp)); Android sizes at desktop density (dp x 56/72). Outline
+   on_surface_variant at rest (1 px) and at focus (2 px, as on the phone), transparent container. Shell 51 draws its
+   Submit button (and the spinner) inside the field, at the end of the line: it is a trailing icon, so the text stays
+   at the start and the end of the field is kept for it. St counts min-height without the border: 44 px minus twice
+   the border. */
+.unlock-dialog .login-dialog-prompt-entry,
+.unlock-dialog .login-dialog-prompt-entry:hover,
+.unlock-dialog .login-dialog-prompt-entry:focus,
+.unlock-dialog .login-dialog-prompt-entry:insensitive,
+.login-dialog .login-dialog-prompt-entry,
+.login-dialog .login-dialog-prompt-entry:hover,
+.login-dialog .login-dialog-prompt-entry:focus,
+.login-dialog .login-dialog-prompt-entry:insensitive {
+  min-width: 215px; /* M3E-visual: Android keyguard_password_field_width 276 dp x 56/72 */
+  min-height: 42px; /* M3E-visual: field height 44 (OutlinedSecureTextField 56 dp x 56/72) minus twice the 1 px outline */
+  padding: 0 12px; /* M3E-visual: Outlined text field content padding 16 dp x 56/72 */
+  border: 1px solid {{colors.on_surface_variant.dark.hex}}; /* OutlinedTextField.OutlineWidth */
+  border-radius: 22px; /* M3E-visual: pill, half of the 44 px field height (RoundedCornerShape(28.dp) on 56 dp) */
+  background-color: transparent;
+  color: {{colors.on_surface.dark.hex}};
+  box-shadow: none;
+  font-size: 16px; /* OutlinedTextField.InputFont.size */
+  caret-color: {{colors.primary.dark.hex}};
+  selection-background-color: {{colors.primary.dark.hex}};
+  selected-color: {{colors.on_primary.dark.hex}};
+}
+.unlock-dialog .login-dialog-prompt-entry:hover,
+.login-dialog .login-dialog-prompt-entry:hover {
+  background-color: rgba({{colors.on_surface.dark.red}}, {{colors.on_surface.dark.green}}, {{colors.on_surface.dark.blue}}, 0.08); /* State.HoverStateLayerOpacity */
+}
+.unlock-dialog .login-dialog-prompt-entry:focus,
+.unlock-dialog .login-dialog-prompt-entry:focus:hover,
+.login-dialog .login-dialog-prompt-entry:focus,
+.login-dialog .login-dialog-prompt-entry:focus:hover {
+  min-height: 40px; /* M3E-visual: field height 44 minus twice the 2 px focus outline */
+  border-width: 2px; /* OutlinedTextField.FocusOutlineWidth */
+  border-color: {{colors.on_surface_variant.dark.hex}};
+  background-color: transparent;
+  box-shadow: none !important; /* important-exception: the stock sheet draws a 2 px inset focus ring with !important on this field; added to the 2 px focus outline it would double the stroke */
+}
+.unlock-dialog .login-dialog-prompt-entry:insensitive,
+.login-dialog .login-dialog-prompt-entry:insensitive {
+  border-color: rgba({{colors.on_surface.dark.red}}, {{colors.on_surface.dark.green}}, {{colors.on_surface.dark.blue}}, 0.12); /* OutlinedTextField.DisabledOutlineOpacity */
+  background-color: transparent;
+  color: rgba({{colors.on_surface.dark.red}}, {{colors.on_surface.dark.green}}, {{colors.on_surface.dark.blue}}, 0.38); /* OutlinedTextField.DisabledInputOpacity */
+}
+.unlock-dialog .login-dialog-prompt-entry StLabel.hint-text,
+.login-dialog .login-dialog-prompt-entry StLabel.hint-text {
+  color: {{colors.on_surface_variant.dark.hex}};
+}
+
+/* Trailing icon (Shell 51): .login-dialog-default-button-well is laid at the end of .login-dialog-prompt-entry-area,
+   over the field. The field keeps its end for it (after the rules above, to win over "padding"); the stock sheet
+   keeps that room on every descendant of the field instead (".login-dialog-prompt-entry :ltr" with a space: St gives
+   every widget a :ltr or :rtl pseudo-class, so the peek icon and the hint are padded too), which is cancelled so it
+   is not counted twice. The well centres the 24 px icon (.login-dialog-button StIcon above) in that room, inside the
+   outline at rest (the focus outline grows inwards without moving it), and the margin the stock sheet sets on the
+   children of the well is cancelled. Transparent button (stock sheet); icon on_surface_variant like the IconButton of
+   the Android bouncer, also under the pointer (the stock sheet turns it to its light text colour). Both reading
+   directions are written out: nothing here depends on the language. */
+.unlock-dialog .login-dialog-prompt-entry:ltr,
+.login-dialog .login-dialog-prompt-entry:ltr {
+  padding-right: 37px; /* M3E-visual: trailing icon container of a text field, 48 dp x 56/72 */
+}
+.unlock-dialog .login-dialog-prompt-entry:rtl,
+.login-dialog .login-dialog-prompt-entry:rtl {
+  padding-left: 37px; /* M3E-visual: trailing icon container of a text field, 48 dp x 56/72 */
+}
+.unlock-dialog .login-dialog-prompt-entry :ltr,
+.login-dialog .login-dialog-prompt-entry :ltr {
+  padding-right: 0;
+}
+.unlock-dialog .login-dialog-prompt-entry :rtl,
+.login-dialog .login-dialog-prompt-entry :rtl {
+  padding-left: 0;
+}
+.unlock-dialog .login-dialog-default-button-well:ltr,
+.login-dialog .login-dialog-default-button-well:ltr {
+  margin-right: 7px; /* M3E-visual: centres the 24 px icon in the 37 px trailing room inside the 1 px outline, 1 + (37 - 24) / 2 rounded down */
+}
+.unlock-dialog .login-dialog-default-button-well:rtl,
+.login-dialog .login-dialog-default-button-well:rtl {
+  margin-left: 7px; /* M3E-visual: centres the 24 px icon in the 37 px trailing room inside the 1 px outline, 1 + (37 - 24) / 2 rounded down */
+}
+.unlock-dialog .login-dialog-default-button-well :ltr,
+.login-dialog .login-dialog-default-button-well :ltr {
+  margin-right: 0;
+}
+.unlock-dialog .login-dialog-default-button-well :rtl,
+.login-dialog .login-dialog-default-button-well :rtl {
+  margin-left: 0;
+}
+.unlock-dialog .login-dialog-button.next-button,
+.unlock-dialog .login-dialog-button.next-button:hover,
+.unlock-dialog .login-dialog-button.next-button:active,
+.login-dialog .login-dialog-button.next-button,
+.login-dialog .login-dialog-button.next-button:hover,
+.login-dialog .login-dialog-button.next-button:active {
+  color: {{colors.on_surface_variant.dark.hex}};
+}
+/* Insensitive while the prompt waits (AuthPrompt.updateSensitivity): disabled trailing icon of the Outlined text
+   field. */
+.unlock-dialog .login-dialog-button.next-button:insensitive,
+.login-dialog .login-dialog-button.next-button:insensitive {
+  color: rgba({{colors.on_surface.dark.red}}, {{colors.on_surface.dark.green}}, {{colors.on_surface.dark.blue}}, 0.38); /* OutlinedTextField.DisabledTrailingIconOpacity */
+}

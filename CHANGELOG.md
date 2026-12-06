@@ -5,7 +5,33 @@ and the project uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+
+- **`extensions=` in the GDM `greeter.conf`.** Optional comma-separated list of extension UUIDs to enable on the login
+  screen (`[org/gnome/shell] enabled-extensions`). The helper still installs and runs no user code: each extension must
+  already be installed by root and be root-owned and not writable by others, with `gdm` in its `session-modes`, or
+  `apply` refuses. See `docs/gdm.md`.
+
 ### Changed
+
+- **GNOME Shell 51 for the lock and login screens and the GDM helper.** The helper's verified major is 51
+  (`M3E_GDM_TESTED_MAJOR`); with 50 it left a machine upgraded to 51 on the stock login screen (`disabled: yes`), by
+  design. The login rules follow the widgets of 51: the "login options" button (`.login-dialog-auth-menu-button`)
+  that replaced the session menu, "Switch User…" as a labelled Filled tonal button, a prompt row that takes the
+  height of its field (51 fixes it at `4em`, which squeezed the field to about 41 px), and the password field as an
+  Outlined pill (44 px, as on the Android lock screen) that keeps its end for the Submit button 51 draws inside it,
+  in both reading directions. `TARGET_GNOME` is 51. Not ported in this change: the benches in `dev/`, the README
+  screenshots, and the companion extensions, which still declare Shell 50 at the pinned revision (Shell 51 does not
+  load them). GNOME Shell 50 users stay on 0.1.0. See `docs/gdm.md` and `docs/compatibility.md`.
+- **Scalable cursors on the login screen.** GNOME Shell 51 reads cursors only from
+  `icons/<theme>/cursors_scalable/<cursor>/metadata.json` and its SVG frames (no Xcursor fallback), so a cursor theme
+  that has them is now handed to the greeter with them. The root helper accepted no such file (`./install.sh --gdm`
+  stopped on "extension outside the allow-list"); it now accepts exactly that shape, with the JSON limited to the
+  five fields the Shell reads and the frames to files of the same folder (`gdm/curgate.py`).
+- **Every SVG given to the greeter must be inert** (`gdm/svggate.py`, an allow-list checked on parsed XML: no DOCTYPE
+  or entity, no script, style, image or foreign content, references only to fragments of the same document). It
+  replaces a pattern check on `href` that let through embedded data, `<style>` with `@import`, external entities and
+  external `url()` paints. The helper has two more files (13).
 
 - Companion extensions pinned to m3e-gnome-extensions `9f8f5f4`: search terms highlighted without bold, steady
   charging bolt, motion tracks redrawn on every frame.
@@ -29,6 +55,15 @@ and the project uses [Semantic Versioning](https://semver.org/).
 
 ### Fixed
 
+- `m3e-gdm apply --dry-run` (the plan `./install.sh --gdm` prints before asking for sudo) could stop with "the helper
+  refused the plan" on a busy machine: in a dry run the state writer returned without reading its pipe, and the writing
+  side died of SIGPIPE when it lost the race. It now reads its input to the end.
+- `./install.sh --gdm-only` on a system whose login screen was already themed stopped at the plan with
+  `dconf-profile.base: Permission denied`: the plan is computed as the user, and the dry run read a state file only root
+  can read to compose a profile it then did not write. A dry run now composes nothing. (Divert and alternatives
+  mechanisms; in-place systems still fail there for the same kind of reason, see `docs/gdm.md`.)
+- `sudo ./install.sh` answered "not a GNOME session" (sudo's clean environment failed the session check first). The
+  installer now refuses root first and says so.
 - Running GTK 4 applications, Chrome included, now follow the light/dark switch without a restart: the installer
   rewrites Material-Gnome's GTK 4 colour template (`tools/gtk4-two-modes.sh`) so `colors.css` holds the light palette
   and the dark one under `@media (prefers-color-scheme: dark)` (GTK 4.20 and later). `verify.sh` checks it.

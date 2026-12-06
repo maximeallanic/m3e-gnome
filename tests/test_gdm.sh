@@ -45,6 +45,7 @@ common_checks() { # family  (after a successful apply)
     check "[$f] dconf profile adds our database after user-db" bash -c "grep -n . '$GR/etc/dconf/profile/gdm' | sed -n '1,3p' | grep -q 'system-db:m3e-gdm'"
     check "[$f] dconf profile keeps the distribution's lines" grep -q 'greeter-dconf-defaults' "$GR/etc/dconf/profile/gdm"
     check "[$f] keyfile sets the cursor" grep -q "cursor-theme='Googlebook'" "$GR/etc/dconf/db/m3e-gdm.d/00-m3e-gdm"
+    check "[$f] keyfile hides the distribution logo" grep -qx "logo=''" "$GR/etc/dconf/db/m3e-gdm.d/00-m3e-gdm"
     check "[$f] dconf database compiled" test -s "$GR/etc/dconf/db/m3e-gdm"
     check "[$f] icons installed system-wide" test -f "$GR/usr/local/share/icons/Material-Symbols/index.theme"
     check "[$f] cursor installed system-wide" test -f "$GR/usr/local/share/icons/Googlebook/cursors/left_ptr"
@@ -108,6 +109,16 @@ out="$(gdm_run refresh 2>&1)"
 check "refresh with nothing to do is a no-op" grep -q 'up to date' <<<"$out"
 snap >"$T_ROOT/refresh.snap"
 check "…and changes nothing" cmp -s "$T_ROOT/applied-debian.snap" "$T_ROOT/refresh.snap"
+# The installer computes its plan with `apply --dry-run` as the user, before sudo: on a system that is already themed the
+# root-only state (0600 profile base, 0700 backups) is unreadable then. Mode 000 gives the same refusal to this test user.
+st="$GR/var/lib/m3e-gnome/gdm"
+chmod 000 "$st/dconf-profile.base" "$st/backup"
+out="$(gdm_run apply --from "$T_ROOT/data" --dry-run 2>&1)"; rc=$?
+chmod 600 "$st/dconf-profile.base"; chmod 700 "$st/backup"
+if ((rc == 0)); then pass "the plan of a re-apply is computed without reading the root-only state"; else fail "re-apply plan failed without the root-only state (exit $rc): $out"; fi
+check "…and it still names the greeter profile" grep -q 'install /etc/dconf/profile/gdm' <<<"$out"
+snap >"$T_ROOT/replan.snap"
+check "…and changes nothing" cmp -s "$T_ROOT/applied-debian.snap" "$T_ROOT/replan.snap"
 # A package update writes the NEW stock resource to the diverted name.
 gdm_make_stock "$GR/usr/share/gnome-shell/gnome-shell-theme.gresource.distrib" v2
 gdm_ok refresh
@@ -278,6 +289,10 @@ check "profile gets our database and keeps system-db:gdm" bash -c "grep -q 'syst
 gdm_ok restore --remove-helper
 check "the original profile is back, byte for byte" bash -c "[ \"\$(cat '$GR/etc/dconf/profile/gdm')\" = \"\$(printf 'user-db:user\nsystem-db:gdm\nfile-db:/usr/share/gdm/greeter-dconf-defaults')\" ]"
 same_except_stock "the rest is identical too" "$T_ROOT/before-profile.snap"
+
+echo "== dry run: a state write still reads its whole input (the writer must not die of SIGPIPE)"
+# More than a pipe buffer, so the outcome does not depend on which side of the pipe runs first.
+check "a 1 MiB state write passes under pipefail in dry-run mode" bash -c "set -euo pipefail; source '$GDM_SRC/common.sh'; DRY_RUN=1; head -c 1048576 /dev/zero | state_write probe"
 
 echo
 if ((FAILS)); then echo "gdm round trip: $FAILS failure(s)"; exit 1; fi

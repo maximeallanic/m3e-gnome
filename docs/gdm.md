@@ -11,7 +11,8 @@ the install itself: `sudo install` copies the helper from your checkout into a r
 
 *A nested GNOME Shell in `gdm` mode, rendered with the same stylesheet the helper installs. Demo user, no wallpaper (the
 capture has none, so the background is the flat surface colour). The lock screen could not be captured faithfully: the
-bench draws a magenta probe rectangle on it.*
+bench draws a magenta probe rectangle on it. This capture was taken on GNOME Shell 50: on 51 the password field is an
+outlined pill with the Submit arrow inside it, and the session button is the round "login options" cog.*
 
 ## Contents
 
@@ -29,9 +30,9 @@ Everything below is recorded, with its previous state, in `/var/lib/m3e-gnome/gd
 | `/usr/local/libexec/m3e-gnome/gdm/` (root-owned, 0755, files 0644/0755) and the link `/usr/local/sbin/m3e-gdm` | The helper. Copied from your checkout at install time; never run from `$HOME` or the git checkout |
 | `/var/lib/m3e-gnome/gdm/` | State: `manifest`, `mech`, `data/` (the validated copy of the data), `data.sha256`, `stock.sha256`, `built.sha256`, backups |
 | the stock gresource, by mechanism | see [below](#mechanism-and-per-distribution-status) |
-| `/usr/local/share/icons/Material-Symbols`, `/usr/local/share/icons/Googlebook` (or `-White`), `/usr/local/share/fonts/GoogleSansFlex` | The greeter runs as the `gdm` user and cannot see your home |
+| `/usr/local/share/icons/Material-Symbols`, `/usr/local/share/icons/Googlebook` (or `-White`, with `cursors/` and, for GNOME Shell 51, `cursors_scalable/`), `/usr/local/share/fonts/GoogleSansFlex` | The greeter runs as the `gdm` user and cannot see your home |
 | `/usr/local/share/m3e-gnome/gdm/background.png` | The blurred wallpaper |
-| `/etc/dconf/profile/gdm`, `/etc/dconf/db/m3e-gdm.d/00-m3e-gdm`, `/etc/dconf/db/m3e-gdm` | Greeter settings (icon theme, cursor, font, dark scheme). Our database is added to the `gdm` profile after `user-db:`; the distribution's lines are kept. A pre-existing `/etc/dconf/profile/gdm` is backed up |
+| `/etc/dconf/profile/gdm`, `/etc/dconf/db/m3e-gdm.d/00-m3e-gdm`, `/etc/dconf/db/m3e-gdm` | Greeter settings (icon theme, cursor, font, dark scheme, no distribution logo under the prompt). Our database is added to the `gdm` profile after `user-db:`; the distribution's lines are kept. A pre-existing `/etc/dconf/profile/gdm` is backed up |
 | `/etc/apt/apt.conf.d/99m3e-gdm`, or `/etc/pacman.d/hooks/m3e-gdm.hook`, or the DNF action files | Rebuild hook after package updates. Hooks run the helper by its `libexec` path, not the `/usr/local/sbin` link (on Debian `/usr/local/sbin` is `root:staff 2775`) |
 
 The Debian dpkg database is touched through `dpkg-divert` only (it keeps `diversions-old`, as dpkg always does).
@@ -58,8 +59,26 @@ In plain words:
      chunk by chunk (`pnggate.py`: every CRC, IHDR sanity, IDAT present, IEND last, nothing after it), never inflated,
      and capped at 4096x2304 for the background (a blur is 1920 wide) and 512x512 for icons; names from a restricted
      alphabet and extensions from an allow-list; **theme directories only `Material-Symbols`, `Googlebook`,
-     `Googlebook-White` and `GoogleSansFlex`** (nothing that could shadow `default`, `hicolor` or `Adwaita`); cursor
-     files must start with `Xcur`, fonts with a font magic, SVG with no external `href`;
+     `Googlebook-White`, `GoogleSansFlex` and `RobotoVariable`** (nothing that could shadow `default`, `hicolor` or `Adwaita`); cursor
+     files must start with `Xcur`, fonts with a font magic;
+   - **every SVG must be inert** (`svggate.py`, an allow-list, for the icons and the cursor frames alike): UTF-8,
+     well-formed XML, no DOCTYPE (so no entity and no DTD), no processing instruction; only static shapes, groups,
+     gradients, clips and `use`, all in the SVG namespace (no `script`, `style`, `image`, `foreignObject`, `a`,
+     animation, filter, text, XInclude); no attribute of another namespace except `xlink:href`, no `on...` handler;
+     `href` and every `url()` only to a fragment of the same document; bounded depth and element count. An earlier
+     version only looked for `href="` followed by something other than `#` or `data:`, which let through embedded
+     data, `<style>` with `@import`, external entities and external `url()` paints;
+   - **scalable cursors** (`curgate.py`). GNOME Shell 51 draws the pointer from
+     `icons/<theme>/cursors_scalable/<cursor>/metadata.json` and the SVG frames it names, and from nothing else: no
+     Xcursor fallback, so without them the login screen shows the Adwaita pointer. The Shell trusts that file (a
+     missing `filename` or a zero `nominal_size` crashes it, and `filename` may be any relative path), so the helper
+     accepts exactly that shape: `cursors_scalable/<cursor>/` holding `metadata.json` (64 KiB at most) and plain
+     `.svg` frames (256 KiB each) and nothing else, no deeper folder; the JSON is an array of 1 to 256 objects with
+     only the five keys the Shell reads (`filename`, `hotspot_x`, `hotspot_y`, `nominal_size`, `delay`), no repeated
+     key, no `NaN`; `filename` is a plain file name of the same folder that is present in the data; `nominal_size` is
+     an integer from 1 to 512, the hotspot lies between 0 and it, `delay` is 0 to 60000 ms and at least 1 on every
+     frame of an animation. Cursor aliases are symbolic links in the theme: the user step copies them as files
+     (`cp -rL`), the helper refuses any link;
    - the stylesheet is **tokenized** (`cssgate.py`: strings, comments, `url()`, functions, at-rules, brackets) and every
      check runs on the tokens. An earlier version stripped comments with a regex first; comment markers hidden in two
      different string literals made it delete real code, and a `url(file:///...)` or `@import` between them bypassed the
@@ -70,7 +89,14 @@ In plain words:
      and drops the declarations whose `url()` is relative: those name files next to the session stylesheet
      (`~/.themes/M3E-Shell/gnome-shell/assets/`, the palette-rendered calendar event dots) that the stock resource does
      not hold, so the greeter keeps the stock rule there (no calendar events on the login screen anyway);
-   - `greeter.conf` accepts four keys and values without quotes, brackets, `$`, `;` or control characters.
+   - `greeter.conf` accepts four required-or-usual keys and one optional one, with values free of quotes, brackets,
+     `$`, `;` or control characters. The optional `extensions=<uuid>[,<uuid>...]` (at most 8, distinct, each matching
+     `^[A-Za-z0-9._@-]{1,128}$`, not made only of dots) enables GNOME Shell extensions on the login screen. **Trust rule:** the helper never
+     installs or runs user code. Each UUID must already be installed by root under
+     `/usr/local/share/gnome-shell/extensions/` or `/usr/share/gnome-shell/extensions/`: the directory and everything
+     in it, and every folder above it up to `/`, owned by root, no symbolic link, nothing writable by group or others, and a `metadata.json` whose
+     `session-modes` lists `gdm`. Otherwise `apply` refuses, naming the path, before writing anything. With the key,
+     the keyfile gains `[org/gnome/shell]` `enabled-extensions=['uuid', ...]`; without it there is no such section.
    What passes is **copied** (not moved) into the root-owned `/var/lib/m3e-gnome/gdm/data`; only that copy is used from
    then on, so editing your directory later changes nothing (a test checks it), and the package hooks need no user
    session.
@@ -86,16 +112,22 @@ In plain words:
    can be pointed at a fake root only with `M3E_GDM_TEST=1` plus `M3E_GDM_ROOT`, and only when `$EUID` is not 0; as root the
    mere presence of either variable is fatal. The directory of the helper **and every ancestor up to `/`** must be owned by
    root and not group/world-writable; the installer checks the same before `sudo install`.
-5b. **Root parses no font or icon bytes.** Earlier the helper ran `fc-cache` and `gtk-update-icon-cache` over the staged
-   assets, which makes root parse attacker-influenced files with large parsers. Both are gone: fontconfig builds its
-   cache on demand for the greeter, and the greeter works without an icon cache (icon lookups are slightly slower at
-   greeter start). A cache built in the user step and validated as data would be the next step if that ever matters.
+5b. **Root renders nothing and parses as little as it can.** Earlier the helper ran `fc-cache` and
+   `gtk-update-icon-cache` over the staged assets, which makes root parse attacker-influenced files with large parsers.
+   Both are gone: fontconfig builds its cache on demand for the greeter, and the greeter works without an icon cache
+   (icon lookups are slightly slower at greeter start). A cache built in the user step and validated as data would be
+   the next step if that ever matters. What root does parse, with the Python standard library only: the stylesheet
+   (our tokenizer), PNG chunk headers (never inflated), `metadata.json` of the scalable cursors (`json`), and the XML
+   of every SVG (expat, with the DOCTYPE refused before anything can be expanded). Font files are only checked for
+   their magic number; no SVG is rendered by root.
 5c. **One run at a time** (`flock` on `/run/m3e-gdm.lock`, root-only), state files replaced by rename, and an identity record
    written *before* the swap so a crash leaves the live file recognisable by `restore`.
 6. Removal is by manifest, through an allow-list of path prefixes; no path is removed by pattern.
 
 Residual risks, stated plainly:
 
+- **The greeter renders the SVG icons and cursor frames with librsvg**, as the `gdm` user. The gate leaves it only
+  static, self-contained drawings, but it does not prove librsvg has no bug in drawing a path or a gradient.
 - **We do not control what GNOME Shell's stylesheet parser (St, libcroco) does with a hostile sheet.** Our allow-list
   is conservative and token-based, but "what St would resolve a given construct to" has not been verified against its source;
   the defence is to accept so little (no at-rules, no escapes, only two `url()` forms) that there is little left to
@@ -112,7 +144,8 @@ repository you installed from, and you running `sudo` on something else. The cop
 `/usr/local/libexec` reads files from your checkout as root (`sudo install`), exactly like `sudo make install`: review
 what you install, as always.
 
-Tested (see `tests/test_gdm_input.sh`): symlinked, oversized, non-PNG, absurd-dimension and truncated inputs; CSS with
+Tested (see `tests/test_gdm_input.sh` and `tests/test_gdm_cursors.sh`, the second for the scalable cursors and the SVG
+gate: about 80 hostile variants, each refused for its own reason): symlinked, oversized, non-PNG, absurd-dimension and truncated inputs; CSS with
 `@import`, network URLs, `file:` URLs, escaped `url(`, NUL, invalid UTF-8, unrendered placeholders; hard links, FIFOs,
 world-writable files and directories, unexpected entries; hostile `greeter.conf`; each refusal leaves the fake system
 byte-identical; test hooks refused as (simulated) root; helper directories that are not root-owned, group/world-writable
@@ -120,8 +153,9 @@ or contain a link are refused.
 
 ## Mechanism and per-distribution status
 
-How the greeter's `gnome-shell-theme.gresource` is replaced. Researched on this machine (Debian forky, GNOME Shell and
-GDM 50: no `gdm-theme.gresource` alternative exists, the resource is a plain file of `gnome-shell-common`) and in the
+How the greeter's `gnome-shell-theme.gresource` is replaced. Researched on this machine (Debian forky, GNOME Shell
+51.0 with GDM 50.3, same as with GNOME Shell 50: no `gdm-theme.gresource` alternative exists, the resource is a plain
+file of `gnome-shell-common`) and in the
 documentation and issues of other distributions. We **adopt** the known approach of
 [gdm-settings](https://github.com/gdm-settings/gdm-settings) (extract the stock gresource, add the stylesheet, recompile;
 settings through `/etc/dconf/db/gdm.d`-style databases) and **build** the rest: its privileged part is a GUI app
@@ -141,9 +175,28 @@ the same file; the user theme is loaded on top). The login sheet therefore also 
 Shell theme is not M3E-Shell. The installer warns when your Shell theme is not M3E-Shell. Ubuntu's alternative does not
 have this limit.
 
-GNOME Shell major: the helper was verified with **50**. `apply` refuses another major without `--force` (`--gdm-force` on
-the installer). When a package update brings another major, `refresh` puts the stock sheet back in service and warns
-instead of building against a layout nobody checked.
+GNOME Shell major: the helper was verified with **51** (51.0). `apply` refuses another major without `--force`
+(`--gdm-force` on the installer). When a package update brings another major, `refresh` puts the stock sheet back in
+service and warns instead of building against a layout nobody checked.
+
+What "verified with 51" covers, and how to redo it for the next major (it is one value, `M3E_GDM_TESTED_MAJOR` in
+`gdm/common.sh`, on purpose):
+
+- **The resource layout the build relies on.** The stock resource of 51 still holds `gnome-shell-light.css` and
+  `gnome-shell-dark.css` under `/org/gnome/shell/theme`; the helper was run in a fake root holding a copy of the real
+  51 resource (dry run, apply, status, refresh, restore), and the build's own checks passed: same resource list, every
+  other resource byte-identical, both stock sheets intact before the marker, the staged sheet verbatim after it.
+- **The login widgets the stylesheet names.** They change between majors, and a rule for a widget that no longer exists
+  fails silently. 51 replaced the session menu with a "login options" button (`.login-dialog-auth-menu-button`), made
+  "Switch User…" a labelled button, fixed the prompt row at `4em` (which squeezed the password field) and drew the
+  Submit button inside the field. `theme/shell/m3e-shell/60-lock-login.css` follows that sheet, and the result was
+  rendered by a nested Shell 51 in `gdm` mode over the stock 51 sheets (user list and password prompt, with no
+  stylesheet error in the Shell log).
+- **Not covered:** a real boot of GDM with the themed resource on 51, and anything on other distributions (table above).
+
+Because the stylesheet follows the widgets of one major, the helper knows a single verified major, not a list: this
+version is not right for GNOME Shell 50 any more (there the field would keep an empty room for a button that is not
+inside it, and "Switch User" would be a wide pill around an icon). On GNOME Shell 50, stay on m3e-gnome 0.1.0.
 
 ## Install, update, uninstall
 
@@ -158,7 +211,10 @@ instead of building against a layout nobody checked.
 
 The colours are **frozen** at install time (the sheet is rendered once, dark palette, from the chosen seed). To change the
 seed or the wallpaper background, run `./install.sh --gdm-only` again (idempotent: a second run leaves the system
-byte-identical when nothing changed). After a gnome-shell package update the hook runs `m3e-gdm refresh` by itself;
+byte-identical when nothing changed). On in-place systems (Fedora, Arch, others) that second run does not work yet: the
+plan is computed as your user and cannot read the root-only copy of the stock resource in `/var/lib/m3e-gnome/gdm/stock`,
+so it stops with "already carries the m3e-gnome marker". What is missing: a stock copy the planning user can read (and
+the migration of existing ones), or a plan computed through sudo. Until then, `./uninstall.sh --gdm` first. After a gnome-shell package update the hook runs `m3e-gdm refresh` by itself;
 `./verify.sh` tells you if it did not.
 
 ## Recovery from a TTY
@@ -196,13 +252,19 @@ still there. Re-running `./install.sh --gdm-only` afterwards is safe.
 
 **The login screen did not change.** It is read when GDM starts: reboot, or `sudo systemctl restart gdm`. **The second
 ends your graphical session and every unsaved document in it: save first.** Then `./verify.sh`; if the mechanism line or the
-"live resource" line fails, run `sudo /usr/local/sbin/m3e-gdm refresh`. Check also that `gnome-shell --version` is 50.
+"live resource" line fails, run `sudo /usr/local/sbin/m3e-gdm refresh`. Check also that `gnome-shell --version` is 51.
 
 **Verify says the stock resource changed.** A package update replaced the stock resource and the hook did not run; the login
 screen still shows the previous build. `sudo /usr/local/sbin/m3e-gdm refresh`.
 
 **The login screen is unthemed after an update.** The package replaced the resource and the hook did not run (or your
 distribution has none): `sudo /usr/local/sbin/m3e-gdm refresh`.
+
+**The login screen went back to the stock one after GNOME Shell moved to a new major version.** That is the major guard:
+`sudo /usr/local/sbin/m3e-gdm status` prints `disabled: yes`. `refresh` cannot fix it (the installed helper only knows
+the major it was verified with, and so does the package hook, which would put the stock sheet back after every package
+transaction even after a forced rebuild). Update the checkout to a version verified with your major and run
+`./install.sh --gdm-only`: it reinstalls the helper and applies again.
 
 **Is my wallpaper used?** Only a plain image (`png jpg webp bmp`) set as `picture-uri-dark`; XML, SVG and video wallpapers
 fall back to the seed colour and a flat background. Blurred with ffmpeg (1920 px wide, Gaussian sigma 30).

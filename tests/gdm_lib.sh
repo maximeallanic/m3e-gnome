@@ -20,7 +20,7 @@ gdm_setup() {
     export PATH="$T_ROOT/bin:/usr/bin:/bin"
 }
 
-# Stock resource with the layout of GNOME Shell 50 (two stylesheets, an asset, an unrelated stylesheet).
+# Stock resource with the layout of GNOME Shell 51 (two stylesheets, an asset, an unrelated stylesheet).
 gdm_make_stock() { # out-file tag
     local d="$T_ROOT/stock-src.$2"
     mkdir -p "$d"
@@ -96,6 +96,12 @@ EOT
     printf '<svg xmlns="http://www.w3.org/2000/svg"/>\n' >"$d/assets/icons/Material-Symbols/symbolic/actions/go-next-symbolic.svg"
     printf 'Xcur\0\0\0\0fixture' >"$d/assets/icons/Googlebook/cursors/left_ptr"
     printf '[Icon Theme]\nName=Googlebook\n' >"$d/assets/icons/Googlebook/index.theme"
+    # Scalable cursors, the only format GNOME Shell 51 reads (StCursor): one still cursor, one animated.
+    local c="$d/assets/icons/Googlebook/cursors_scalable" svg='<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path d="M4 4h8v8z" fill="#000" fill-opacity="1"/></svg>'
+    mkdir -p "$c/default" "$c/wait"
+    printf '%s\n' "$svg" | tee "$c/default/default.svg" "$c/wait/wait-01.svg" >"$c/wait/wait-02.svg"
+    printf '[\n    {"filename": "default.svg", "hotspot_x": 4.5, "hotspot_y": 3.5, "nominal_size": 24}\n]' >"$c/default/metadata.json"
+    printf '[{"filename": "wait-01.svg", "hotspot_x": 12.0, "hotspot_y": 12.0, "nominal_size": 24, "delay": 32},\n {"filename": "wait-02.svg", "hotspot_x": 12.0, "hotspot_y": 12.0, "nominal_size": 24, "delay": 32}]\n' >"$c/wait/metadata.json"
     printf '\0\1\0\0fixture-font' >"$d/assets/fonts/GoogleSansFlex/GoogleSansFlex[GRAD,ROND].ttf"
     printf 'SIL OFL fixture\n' >"$d/assets/fonts/GoogleSansFlex/OFL.txt"
 }

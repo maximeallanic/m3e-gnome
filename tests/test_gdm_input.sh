@@ -141,10 +141,58 @@ for n in default hicolor Adwaita Papirus Yaru; do
     fresh; cp -r "$T_ROOT/data/assets/icons/Googlebook" "$T_ROOT/data/assets/icons/$n"; rejects "asset theme named $n"
 done
 fresh; cp -r "$T_ROOT/data/assets/fonts/GoogleSansFlex" "$T_ROOT/data/assets/fonts/DejaVu"; rejects "font directory with a name outside the set"
+fresh; mv "$T_ROOT/data/assets/fonts/GoogleSansFlex" "$T_ROOT/data/assets/fonts/RobotoVariable"
+check "RobotoVariable is in the set" "${INGEST[@]}" check "$T_ROOT/data"
 fresh; rm -rf "$T_ROOT/data/assets/icons/Googlebook"; cp -r "$T_ROOT/data/assets/icons/Material-Symbols" "$T_ROOT/data/assets/icons/Googlebook-White"
 check "Googlebook-White is in the set" "${INGEST[@]}" check "$T_ROOT/data"
 fresh; printf "icon_theme=Material-Symbols\ncursor_theme=x'; rm -rf /\nfont_name=a\nseed=image\n" >"$T_ROOT/data/greeter.conf"; rejects "quote in greeter.conf"
 fresh; printf 'icon_theme=Material-Symbols\ncursor_theme=Googlebook\n' >"$T_ROOT/data/greeter.conf"; rejects "greeter.conf without font_name"
+
+echo "== greeter.conf extensions= (syntax, then the trust rule at apply time)"
+EXT=m3e-login@example.local
+EXT_DIR="$GR/usr/local/share/gnome-shell/extensions"
+ext_make() { # uuid [modes-json]   (the test user stands for root: the helper's test seam trusts its own uid)
+    mkdir -p "$EXT_DIR/$1"; printf '{"uuid":"%s","session-modes":%s}\n' "$1" "${2:-[\"user\",\"gdm\"]}" >"$EXT_DIR/$1/metadata.json"
+    printf '// code\n' >"$EXT_DIR/$1/extension.js"; chmod -R go-w "$EXT_DIR/$1"
+}
+# The trust rule needs the installed tree, so it is enforced by the helper at apply time, not by ingest.py (which only
+# sees the staged data). The fixture extension lives in the fake root, so it is left out of the untouched-system check.
+rejects_apply() { # description
+    local out rc
+    out="$(gdm_run apply --from "$T_ROOT/data" 2>&1)"; rc=$?
+    if ((rc != 0)) && grep -q 'extensions:' <<<"$out"; then pass "helper apply refuses: $1"; else fail "helper apply accepted or failed otherwise: $1 (rc=$rc: $out)"; fi
+    if ((rc == 0)); then gdm_run restore >/dev/null 2>&1; fi
+    gdm_snapshot "$GR" | grep -v 'diversions-old\|run/m3e-gdm.lock\|gnome-shell/extensions\| usr/local/share$\| usr/local/share/gnome-shell$' >"$T_ROOT/now.snap"
+    if cmp -s "$T_ROOT/clean.snap" "$T_ROOT/now.snap"; then pass "…and the system is untouched"
+    else fail "refused extension still changed the system: $1"; diff "$T_ROOT/clean.snap" "$T_ROOT/now.snap" | head -5; fi
+}
+ext_conf() { printf '%s\nextensions=%s\n' "$(cat "$T_ROOT/data/greeter.conf")" "$1" >"$T_ROOT/data/greeter.conf"; }
+fresh; ext_conf '../x'; rejects "extensions=../x"
+fresh; ext_conf 'a b'; rejects "extensions with a space"
+fresh; ext_conf "$EXT,$EXT"; rejects "duplicate extension"
+fresh; ext_conf "a'b"; rejects "quote in extensions"
+for bad in . .. ...; do fresh; ext_conf "$bad"; rejects "extensions=$bad"; done
+fresh; ext_conf "$EXT"; rm -rf "$EXT_DIR"; rejects_apply "extension that is not installed"
+fresh; ext_conf "$EXT"; ext_make "$EXT"; chmod o+w "$EXT_DIR/$EXT"; rejects_apply "world-writable extension directory"
+out="$(gdm_run apply --from "$T_ROOT/data" 2>&1)"
+check "…the refusal names the path" grep -q "usr/local/share/gnome-shell/extensions/$EXT" <<<"$out"
+fresh; ext_conf "$EXT"; ext_make "$EXT"; chmod g+w "$EXT_DIR/$EXT/extension.js"; rejects_apply "group-writable file inside the extension"
+fresh; ext_conf "$EXT"; ext_make "$EXT"; ln -s /etc/passwd "$EXT_DIR/$EXT/link.js"; rejects_apply "symlink inside the extension"
+fresh; ext_conf "$EXT"; ext_make "$EXT"; chmod g+w "$GR/usr/local/share/gnome-shell"; rejects_apply "group-writable folder above the extensions folder"
+chmod g-w "$GR/usr/local/share/gnome-shell"
+check "a refused extension left no state directory and no assets" bash -c "[ ! -e '$GR/var/lib/m3e-gnome/gdm/manifest' ] && [ ! -e '$GR/usr/local/share/icons/Material-Symbols' ] && [ ! -e '$GR/etc/dconf/db/m3e-gdm.d' ]"
+fresh; ext_conf "$EXT"; rm -rf "${EXT_DIR:?}/$EXT"; ext_make "$EXT" '["user"]'; rejects_apply "extension without the gdm session mode"
+fresh; ext_conf "$EXT"; rm -rf "${EXT_DIR:?}/$EXT"; ext_make "$EXT"
+check "check accepts a well-formed extensions line" "${INGEST[@]}" check "$T_ROOT/data"
+gdm_ok apply --from "$T_ROOT/data"
+check "a trusted extension is enabled on the login screen" grep -qx "enabled-extensions=\['$EXT'\]" "$GR/etc/dconf/db/m3e-gdm.d/00-m3e-gdm"
+check "…under [org/gnome/shell]" grep -qx '\[org/gnome/shell\]' "$GR/etc/dconf/db/m3e-gdm.d/00-m3e-gdm"
+gdm_ok restore
+rm -rf -- "$EXT_DIR" "$GR/usr/local/share/gnome-shell"
+fresh
+gdm_ok apply --from "$T_ROOT/data"
+check "no extensions key: no [org/gnome/shell] section" bash -c "! grep -q 'org/gnome/shell\]' '$GR/etc/dconf/db/m3e-gdm.d/00-m3e-gdm'"
+gdm_ok restore
 
 echo "== the helper never follows or runs what the user controls"
 fresh

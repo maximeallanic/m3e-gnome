@@ -83,6 +83,7 @@ cmd_apply() {
     say "mechanism: $MECH"
     # Refuse bad input before anything exists on disk (the ingest below validates again what it actually copies).
     python3 -I -B "$HERE/ingest.py" check "$from" || die "the input data was refused"
+    extensions_check_source "$from"   # before any write; dconf_apply checks the staged copy again
     state_init
     register_helper
     stage_ingest "$from"

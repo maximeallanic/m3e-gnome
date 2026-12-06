@@ -22,7 +22,7 @@ echo "== syntax"
 while IFS= read -r f; do
     bash -n "$REPO/$f" || { echo "syntax error: $f"; status=1; }
 done < <(shell_files)
-python3 -m py_compile "$REPO/lib/enabled_extensions.py" "$REPO"/gdm/{ingest,cssgate,pnggate}.py "$HERE/snapshot.py" "$HERE"/shims/{_fake.py,gsettings,dconf,gnome-extensions,systemctl} ||
+python3 -m py_compile "$REPO/lib/enabled_extensions.py" "$REPO"/gdm/{ingest,cssgate,pnggate,svggate,curgate}.py "$HERE/snapshot.py" "$HERE"/shims/{_fake.py,gsettings,dconf,gnome-extensions,systemctl} ||
     status=1
 find "$REPO/lib" "$REPO/gdm" "$HERE" -name __pycache__ -type d -prune -exec rm -rf {} + 2>/dev/null
 
@@ -39,7 +39,7 @@ else
     echo "shellcheck not installed: skipped (apt install shellcheck / pip install shellcheck-py)"
 fi
 
-for t in roundtrip test_guards test_gdm_input test_gdm test_deb; do
+for t in roundtrip test_guards test_gdm_input test_gdm_cursors test_gdm test_deb; do
     echo
     echo "== $t"
     bash "$HERE/$t.sh" || status=1

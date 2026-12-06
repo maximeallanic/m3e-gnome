@@ -48,7 +48,7 @@ CURSOR_STYLE=black
 EXTENSIONS_DIR=''
 SESSION_CHECK=1
 USER_THEME_MISSING=0
-TARGET_GNOME=50
+TARGET_GNOME=51
 ONLY_EXTENSIONS=0
 WANT_GDM=0
 GDM_ONLY=0
@@ -124,6 +124,9 @@ summary() {
 
 main() {
     parse_args "$@"
+    # bash's own EUID, not `id`: before the session check, which under sudo's clean environment fails first and blames
+    # the session instead of the real cause.
+    ((EUID != 0)) || die "run this as your own user, not as root (no sudo in front): it changes your home directory, and the GDM step asks for sudo itself"
     init_paths
     ((DRY_RUN)) && msg_info "dry run: nothing will be changed"
     if ((GDM_ONLY)); then

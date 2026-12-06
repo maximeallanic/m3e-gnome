@@ -7,13 +7,17 @@ anything from the input.
 
     ingest.py check  SRC          validate SRC, print nothing, exit 0 when acceptable
     ingest.py ingest SRC DST      validate SRC, write a clean copy to DST (DST must not exist)
+    ingest.py extensions SRC     validate SRC, print the extension UUIDs of greeter.conf, one per line
     ingest.py hash   DIR          print "<sha256>  <relative path>" for every file of DIR, sorted
 
 Layout accepted (anything else is refused):
     theme.css          required  UTF-8 Shell stylesheet, url() limited to an allow-list, no @import
-    greeter.conf       required  key=value lines: icon_theme, cursor_theme, font_name, seed
+    greeter.conf       required  key=value lines: icon_theme, cursor_theme, font_name, seed;
+                       optional extensions=uuid[,uuid...] (checked again by the helper at apply time)
     background.png     optional  PNG, magic + IHDR + IEND checked, dimensions bounded
-    assets/icons/NAME/...   icon or cursor theme: regular files with allowed extensions only
+    assets/icons/NAME/...   icon or cursor theme: regular files with allowed extensions only; SVG must be inert
+                            (svggate); cursors/ holds Xcursor files; cursors_scalable/CURSOR/ holds metadata.json
+                            and its SVG frames, the only cursor format GNOME Shell 51 reads (curgate)
     assets/fonts/NAME/...   fonts and licences
 
 Rules for every entry: opened with O_NOFOLLOW relative to its parent directory descriptor, regular files and
@@ -29,7 +33,9 @@ import sys
 sys.dont_write_bytecode = True
 sys.path.insert(0, os.path.dirname(os.path.realpath(__file__)))
 import cssgate  # noqa: E402
+import curgate  # noqa: E402
 import pnggate  # noqa: E402
+import svggate  # noqa: E402
 
 MAX_CSS = 3 * 1024 * 1024
 MAX_PNG = 24 * 1024 * 1024
@@ -45,8 +51,10 @@ NAME_RE = re.compile(r"^[A-Za-z0-9_+,=@\[\]-][A-Za-z0-9 ._+,=@\[\]-]{0,127}$")
 THEME_NAME_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$")
 EXT_ALLOWED = {".png", ".svg", ".ttf", ".otf", ".txt", ".theme"}
 # Theme directories we may install: nothing that could shadow a system default (default, hicolor, Adwaita, ...).
-ASSET_THEMES = {"icons": {"Material-Symbols", "Googlebook", "Googlebook-White"}, "fonts": {"GoogleSansFlex"}}
-KEYS = ("icon_theme", "cursor_theme", "font_name", "seed")
+ASSET_THEMES = {"icons": {"Material-Symbols", "Googlebook", "Googlebook-White"}, "fonts": {"GoogleSansFlex", "RobotoVariable"}}
+KEYS = ("icon_theme", "cursor_theme", "font_name", "seed", "extensions")
+EXT_UUID_RE = re.compile(r"^[A-Za-z0-9._@-]{1,128}$")
+MAX_EXTENSIONS = 8
 VALUE_FORBIDDEN = re.compile(r"[\x00-\x1f\x7f'\"\\\[\]{}<>$`;|&]")
 
 
@@ -203,15 +211,39 @@ def validate_conf(data):
         key, sep, value = line.partition("=")
         if not sep or key not in KEYS or key in seen:
             reject(f"greeter.conf line {n}: unexpected or repeated key")
-        if not value or len(value) > 80 or VALUE_FORBIDDEN.search(value):
+        if not value or len(value) > (1100 if key == "extensions" else 80) or VALUE_FORBIDDEN.search(value):
             reject(f"greeter.conf line {n}: invalid value for {key}")
         if key in ("icon_theme", "cursor_theme") and not THEME_NAME_RE.match(value):
             reject(f"greeter.conf line {n}: {key} is not a plain theme name")
+        if key == "extensions":
+            uuids = value.split(",")
+            if (len(uuids) > MAX_EXTENSIONS or len(set(uuids)) != len(uuids) or not all(EXT_UUID_RE.match(u) for u in uuids)
+                    or any(not u.strip(".") for u in uuids)):
+                reject(f"greeter.conf line {n}: extensions must be distinct extension UUIDs (letters, digits, . _ @ -) separated by commas")
         seen[key] = value
     for key in ("icon_theme", "cursor_theme", "font_name"):
         if key not in seen:
             reject(f"greeter.conf: {key} missing")
     return seen
+
+
+def validate_svg(path, data):
+    try:
+        svggate.check_svg(data, path)
+    except svggate.SvgRejected as e:
+        reject(str(e))
+
+
+def validate_scalable_cursor(parts, path, data):
+    """assets/icons/NAME/cursors_scalable/...: metadata.json (checked with its folder in validate) or an SVG frame."""
+    try:
+        kind = curgate.check_path(parts, path)
+    except curgate.CursorRejected as e:
+        reject(str(e))
+    if kind == "frame":
+        if len(data) > curgate.MAX_FRAME:
+            reject(f"{path}: {len(data)} bytes exceeds the limit of {curgate.MAX_FRAME}")
+        validate_svg(path, data)
 
 
 def validate_asset(path, data):
@@ -226,6 +258,11 @@ def validate_asset(path, data):
         if data[:4] != b"Xcur":
             reject(f"{path}: not an Xcursor file")
         return
+    if "cursors_scalable" in parts:
+        if parts[1] != "icons" or parts[3] != "cursors_scalable":
+            reject(f"{path}: cursors_scalable is only accepted as assets/icons/NAME/cursors_scalable")
+        validate_scalable_cursor(parts, path, data)
+        return
     if ext not in EXT_ALLOWED:
         reject(f"{path}: extension outside the allow-list")
     if ext == ".png":
@@ -233,15 +270,15 @@ def validate_asset(path, data):
     elif ext in (".ttf", ".otf"):
         if data[:4] not in (b"\x00\x01\x00\x00", b"OTTO", b"true", b"ttcf"):
             reject(f"{path}: not a font file")
-    elif ext in (".svg", ".txt", ".theme"):
+    elif ext == ".svg":
+        validate_svg(path, data)
+    elif ext in (".txt", ".theme"):
         if b"\x00" in data:
             reject(f"{path}: NUL byte")
         try:
-            text = data.decode("utf-8")
+            data.decode("utf-8")
         except UnicodeDecodeError:
             reject(f"{path}: not valid UTF-8")
-        if ext == ".svg" and re.search(r"href\s*=\s*[\"'](?!#|data:)", text, re.I):
-            reject(f"{path}: external reference in SVG")
 
 
 def validate(tree):
@@ -255,6 +292,10 @@ def validate(tree):
     for path, data in tree.items():
         if path.startswith("assets/"):
             validate_asset(path, data)
+    try:
+        curgate.check_folders(tree)
+    except curgate.CursorRejected as e:
+        reject(str(e))
     return conf
 
 
@@ -281,6 +322,9 @@ def main(argv):
     try:
         if len(argv) == 3 and argv[1] == "check":
             validate(load_tree(argv[2]))
+        elif len(argv) == 3 and argv[1] == "extensions":
+            # Print the validated extension UUIDs, one per line, so the root side never reads the user's directory itself.
+            print("\n".join(validate(load_tree(argv[2])).get("extensions", "").split(",")).strip())
         elif len(argv) == 4 and argv[1] == "ingest":
             if os.path.lexists(argv[3]):
                 reject(f"destination exists: {argv[3]}")

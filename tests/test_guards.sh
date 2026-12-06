@@ -20,6 +20,15 @@ check "message says it is not GNOME" grep -q 'not a GNOME session' <<<"$out"
 out="$(M3E_FAKE_GNOME_VERSION=48.1 "${INSTALL[@]}" --dry-run 2>&1)"; rc=$?
 check "another GNOME major only warns" test "$rc" -eq 0
 check "warning names the detected major" grep -q 'GNOME Shell 48 detected' <<<"$out"
+# `sudo ./install.sh` resets the environment, so the first check to fail used to be the session one: "not a GNOME
+# session", which does not say what is wrong. Root is refused first, by name (fakeroot: bash sees EUID 0).
+if command -v fakeroot >/dev/null 2>&1; then
+    out="$(env -u XDG_CURRENT_DESKTOP fakeroot -- bash "$REPO/install.sh" --gdm-only 2>&1)"; rc=$?
+    check "the installer refuses to run as root" test "$rc" -ne 0
+    check "…and says so, whatever the environment" grep -q 'not as root' <<<"$out"
+else
+    echo "  skip  root refusal (fakeroot not installed)"
+fi
 out="$(XDG_CONFIG_HOME="$HOME/cfg" "${INSTALL[@]}" --dry-run 2>&1)"; rc=$?
 check "custom XDG_CONFIG_HOME is refused" test "$rc" -ne 0
 check "…with a reason" grep -q 'not supported' <<<"$out"

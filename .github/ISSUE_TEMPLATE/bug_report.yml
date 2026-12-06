@@ -19,7 +19,7 @@ body:
     id: gnome
     attributes:
       label: GNOME Shell version
-      description: Output of `gnome-shell --version`. The theme targets GNOME 50.
+      description: Output of `gnome-shell --version`. The theme targets GNOME 51.
     validations:
       required: true
   - type: input

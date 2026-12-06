@@ -2,11 +2,11 @@
 
 [![CI](https://github.com/maximeallanic/m3e-gnome/actions/workflows/ci.yml/badge.svg)](https://github.com/maximeallanic/m3e-gnome/actions/workflows/ci.yml)
 [![Licence : MIT](https://img.shields.io/badge/licence-MIT-blue.svg)](LICENSE)
-[![GNOME 50](https://img.shields.io/badge/GNOME-50-4a86cf.svg)](docs/compatibility.md)
+[![GNOME 51](https://img.shields.io/badge/GNOME-51-4a86cf.svg)](docs/compatibility.md)
 
 [English](README.md) | Français
 
-Un habillage Material 3 Expressive (M3E) pour GNOME 50. La palette de couleurs est calculée à partir du fond d'écran,
+Un habillage Material 3 Expressive (M3E) pour GNOME 51. La palette de couleurs est calculée à partir du fond d'écran,
 comme le fait Material You sur Android, puis appliquée à GTK 3, GTK 4 / libadwaita, GNOME Shell, aux icônes, au
 curseur, aux sons et à la police. Trois extensions Shell complémentaires ajoutent le mouvement et quelques détails
 façon Android que le CSS ne sait pas faire.
@@ -101,7 +101,7 @@ mouvement d'Android 16 et suivants (surfaces teintées, commandes en pilule, res
 fixe) et que vous les voulez sur le bureau, ce projet le fait sans recompiler mutter ni GNOME Shell : ce sont du CSS,
 des modèles, quelques scripts et des extensions Shell, le tout dans votre dossier personnel.
 
-Il s'adresse à celles et ceux qui utilisent GNOME 50 et acceptent un thème qui suit le fond d'écran, remplace le thème
+Il s'adresse à celles et ceux qui utilisent GNOME 51 et acceptent un thème qui suit le fond d'écran, remplace le thème
 d'icônes, le curseur, le thème sonore et la police d'interface, et change la façon dont le Shell s'anime. Tout ce que
 l'installateur modifie est consigné, et `./uninstall.sh` remet les choses en place.
 
@@ -131,7 +131,8 @@ l'installateur modifie est consigné, et `./uninstall.sh` remet les choses en pl
 
 | | État |
 |---|---|
-| GNOME Shell 50 (validé sur 50.5) | Vérifié |
+| GNOME Shell 51 | Feuille du verrouillage et de la connexion et assistant GDM vérifiés sur 51.0 ; le reste validé pour la dernière fois sur 50.5 ; les extensions compagnes ne se chargent pas encore sur 51 (voir [compatibilité](docs/compatibility.md)) |
+| GNOME Shell 50 | Utiliser m3e-gnome 0.1.0 |
 | Autres versions de GNOME | L'installateur avertit et continue ; non testé |
 | Wayland | Vérifié (Shell imbriqué sans écran des bancs d'essai ; session quotidienne de l'auteur) |
 | Session X11 | Non testé. Le CSS contient des règles pour les cadres de barre de titre X11 de mutter, mais aucune session X11 n'a été vérifiée |
@@ -267,7 +268,9 @@ invite à vous déconnecter et reconnecter. Détails : [docs/troubleshooting.md]
   l'installation.
 - **Applications Flatpak :** rien dans l'installateur ne donne aux applications isolées accès au thème ni aux feuilles
   de style de l'utilisateur. Non testé.
-- Validé sur GNOME 50.5 uniquement ; les extensions modifient des classes privées du Shell.
+- Passage de GNOME 50 à 51 en cours : la feuille du verrouillage et de la connexion et l'assistant GDM sont vérifiés
+  sur 51.0, le reste a été validé pour la dernière fois sur 50.5, et les extensions compagnes (qui modifient des
+  classes privées du Shell) déclarent encore Shell 50 à la révision épinglée : Shell 51 ne les charge donc pas encore.
 - Les animations de libadwaita écrites en dur dans la bibliothèque ne peuvent pas être restylées en CSS.
 - Quelques surfaces du Shell sont des approximations, car St (la boîte à outils du Shell) ne sait pas exprimer la forme
   Material.
@@ -282,7 +285,7 @@ notes de conception, développement, FAQ.
 ## Dépôts liés
 
 - [m3e-gnome-extensions](https://github.com/maximeallanic/m3e-gnome-extensions) : M3E Motion, M3E for Extensions et
-  Status Bar (GNOME Shell 50).
+  Status Bar (GNOME Shell 50 à la révision épinglée ; pas encore portées vers 51).
 
 ## Langue
 

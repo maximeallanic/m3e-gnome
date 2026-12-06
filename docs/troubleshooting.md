@@ -21,8 +21,8 @@ The Shell theme needs the **User Themes** extension. The installer warns when it
 - Check the state: `gnome-extensions list --enabled` and `gnome-extensions info <uuid>`.
 - Look for errors: `journalctl --user -b -o cat /usr/bin/gnome-shell | grep -E "m3e|status-bar"`. Messages are
   prefixed with the extension name.
-- The extensions target GNOME Shell 50 only (`"shell-version": ["50"]`). On another version the Shell will not load
-  them.
+- At the revision pinned in `lib/pins.sh` the extensions declare GNOME Shell 50 only (`"shell-version": ["50"]`). On
+  another version, 51 included, the Shell will not load them (`gnome-extensions info <uuid>` says `OUT OF DATE`).
 - Another extension that replaces the same Shell methods (window animations, overview) conflicts: enable one at a time.
 - The extensions follow GNOME's *enable-animations* setting; with animations off nothing moves.
 - If Blur my Shell is enabled the installer warns: this theme uses tinted surfaces instead of blur and the two can

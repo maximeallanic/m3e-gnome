@@ -62,7 +62,7 @@ session_check() { # a GNOME session with a reachable settings backend
     ver="$(gnome-shell --version 2>/dev/null | sed -n 's/^GNOME Shell \([0-9][0-9]*\).*/\1/p')"
     major="${ver:-?}"
     if [[ "$major" != "$TARGET_GNOME" ]]; then
-        msg_warn "GNOME Shell $major detected; this theme and its extensions target GNOME $TARGET_GNOME (validated on 50.5): continuing"
+        msg_warn "GNOME Shell $major detected; this theme targets GNOME $TARGET_GNOME (docs/compatibility.md): continuing"
     else
         msg_info "GNOME Shell $major"
     fi

@@ -64,7 +64,7 @@ cd m3e-gnome
 ```
 
 The installer refuses to run outside a GNOME session (`--no-session-check` overrides this for packaging). On a GNOME
-version other than 50 it warns and continues.
+version other than 51 it warns and continues.
 
 Options are listed in the [README](../README.md#install) and in `./install.sh --help`. Examples:
 

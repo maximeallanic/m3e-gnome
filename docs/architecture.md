@@ -63,7 +63,8 @@ M3E rules use `:not(#m3e)` to get identifier-level specificity (GTK does not cou
 
 ## Extensions
 
-The companion repository `m3e-gnome-extensions` provides three GNOME Shell 50 extensions (UUIDs end in
+The companion repository `m3e-gnome-extensions` provides three GNOME Shell extensions (they declare Shell 50 at the
+pinned revision and are not ported to 51 yet; UUIDs end in
 `@maximeallanic.github.io`):
 
 - `m3e-motion`: spring-driven choreographies (container transform, shared axis, fade), and M3E switch, slider, menu and
