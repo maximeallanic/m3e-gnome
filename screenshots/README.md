@@ -2,7 +2,7 @@
 
 The images of the README files (`../README.md`, `../README.fr.md`) and of the
 [extensions repository](https://github.com/maximeallanic/m3e-gnome-extensions). They are generated, not hand-made: a
-headless GNOME Shell 50 started with `dev/screenshots/capture.sh` runs the theme (dark and light), opens real GTK 4 /
+headless, stock GNOME Shell 51 started with `dev/screenshots/capture.sh` runs the theme (dark and light), opens real GTK 4 /
 libadwaita applications (Settings, Files, Ptyxis) and the Shell surfaces, and captures the virtual 1920 x 1080 screen at
 scale 1.
 

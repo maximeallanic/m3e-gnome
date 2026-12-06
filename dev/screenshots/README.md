@@ -10,9 +10,10 @@ dev/screenshots/make-screenshots.sh [--work DIR] [--out DIR]   # everything, abo
 dev/screenshots/capture.sh --out /tmp/shots --modes dark --scenarios shell   # raw captures only
 ```
 
-Requirements: `uv`, `python3-dbus`, `python3-gi`, `pipewire` + `pipewire-pulse`, `dbus-daemon`, `matugen`, the installed
-base theme `~/.themes/Material-Gnome`, the Papirus icons, Google Sans Flex and Adwaita Mono (what `install.sh` puts under
-`~/.local/share`; `stage.py --icons-src/--font-dir/--mono-font-dir` point elsewhere), GNOME Settings, Files, Ptyxis, and the
+Requirements: `uv`, `python3-dbus`, `python3-gi`, `pipewire` + `pipewire-pulse`, `dbus-daemon`, `notify-send` (libnotify-bin), `matugen`, the installed
+base theme `~/.themes/Material-Gnome`, the Papirus icons, Roboto (what `install.sh` puts under `~/.local/share`) and Adwaita Mono
+(from GNOME's adwaita-fonts, SIL OFL; not installed by `install.sh`: put `AdwaitaMono-Regular.ttf` and `AdwaitaMono-Italic.ttf` in
+`~/.local/share/fonts/adwaita-mono`). `stage.py --icons-src/--font-dir/--mono-font-dir` point elsewhere, GNOME Settings, Files, Ptyxis, and the
 `m3e-gnome-extensions` checkout next to this repository (or `$M3E_EXTENSIONS_REPO`). Read only: none of them is modified.
 
 | File | Role |

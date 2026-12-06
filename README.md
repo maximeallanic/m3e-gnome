@@ -126,7 +126,7 @@ changes is recorded, and `./uninstall.sh` puts it back.
 
 | | Status |
 |---|---|
-| GNOME Shell 51 | Lock and login stylesheet and the GDM helper verified on 51.0; the rest last validated on 50.5; the companion extensions do not load on 51 yet (see [compatibility](docs/compatibility.md)) |
+| GNOME Shell 51 | Target. Installs and loads on a stock Shell 51.0, extensions included (see [compatibility](docs/compatibility.md)) |
 | GNOME Shell 50 | Use m3e-gnome 0.1.0 |
 | Other GNOME versions | The installer warns and continues; untested |
 | Wayland | Verified (nested headless Shell for benches; the author's daily session) |

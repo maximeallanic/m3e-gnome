@@ -34,7 +34,7 @@ use_system_extensions() { [[ -z "${EXTENSIONS_DIR:-}" ]] && system_extensions_di
 PREBUILT_PALETTE_REL=tools/material-palette/dist/palette.mjs
 has_prebuilt_palette() { [[ -n "${REPO_ROOT:-}" && -f "$REPO_ROOT/$PREBUILT_PALETTE_REL" ]]; }
 
-M3E_VERSION=0.1.0
+M3E_VERSION=0.2.0
 DRY_RUN=0
 WARNINGS=0
 

@@ -11,8 +11,14 @@ do_uninstall() {
     msg_info "this removes the files listed in $MANIFEST and restores your previous settings"
     if ((! DRY_RUN)) && ! confirm "Continue?"; then die "aborted (use --yes to skip this question)"; fi
 
+    local user_systemd=0
+    if have systemctl && systemctl --user show-environment >/dev/null 2>&1; then user_systemd=1; fi
     if [[ "$(state_get service)" == enabled ]]; then
-        run systemctl --user disable --now material-sync.service
+        if ((user_systemd || DRY_RUN)); then
+            run systemctl --user disable --now material-sync.service
+        else
+            msg_warn "the systemd user manager is not reachable: material-sync.service is not stopped (its unit file is removed below)"
+        fi
     fi
     local added
     added="$(state_get added_extensions)"
@@ -21,7 +27,7 @@ do_uninstall() {
         run python3 "$EXT_HELPER_PY" remove $added >/dev/null
     fi
     m_remove_all
-    if have systemctl; then run systemctl --user daemon-reload; fi
+    if ((user_systemd)); then run systemctl --user daemon-reload; fi
 
     local restore_failed=0
     if [[ -n "$BACKUP_DIR" && -x "$BACKUP_DIR/restore.sh" ]]; then

@@ -3,7 +3,7 @@
 All notable changes are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 and the project uses [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [0.2.0] - 2026-12-07
 
 ### Added
 
@@ -72,6 +72,12 @@ and the project uses [Semantic Versioning](https://semver.org/).
 
 ### Fixed
 
+- `./uninstall.sh` stopped at the first `systemctl --user` call when no systemd user manager was reachable (a container,
+  a TTY login), leaving the files in place. It now warns, skips the service and removes everything it recorded.
+- A failed download of the Googlebook cursor (offline, rate limit) no longer aborts the installation: the step warns,
+  and the cursor theme setting is left alone.
+- `dev/screenshots` runs on a stock Shell 51 (seat lookup, GNOME Settings under `XDG_CURRENT_DESKTOP`), and has a
+  `--stock` mode for before/after captures.
 - `m3e-gdm apply --dry-run` (the plan `./install.sh --gdm` prints before asking for sudo) could stop with "the helper
   refused the plan" on a busy machine: in a dry run the state writer returned without reading its pipe, and the writing
   side died of SIGPIPE when it lost the race. It now reads its input to the end.
@@ -171,5 +177,5 @@ First public release (pre-release: the installer was run for real on the author'
 - matugen release binaries exist for x86_64 only; other architectures must `cargo install matugen --version 4.2.0
   --locked` first.
 
-[Unreleased]: https://github.com/maximeallanic/m3e-gnome/compare/v0.1.0...HEAD
+[0.2.0]: https://github.com/maximeallanic/m3e-gnome/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/maximeallanic/m3e-gnome/releases/tag/v0.1.0

@@ -1,7 +1,7 @@
 ## Tested on
 
-- Debian (testing) with GNOME Shell 50.5, on the author's machine, plus installer round trips in a temporary home with
-  fake GNOME tools and nested headless Shells. Nothing else has been tried: other distributions, GNOME versions, X11
+- Debian (testing) with GNOME Shell 51, on the author's machine (which also runs patched packages), and a clean Debian
+  testing container with stock GNOME Shell 51.0 where the installer, the verifier and the uninstaller were run. Nothing else has been tried: other distributions, GNOME versions, X11
   and non-x86_64 machines are untested. The GDM login-screen step was verified in a fake root and a nested Shell only.
 - The `.deb` was verified by unpacking it and running the installer from the unpacked, read-only tree, not by
   installing it with `dpkg` on a live system.

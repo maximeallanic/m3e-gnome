@@ -9,7 +9,7 @@ Writes, under DIR (nothing outside it; the real home, dconf and ~/.config are on
   stage/gnome-shell.css the rendered Shell theme (loaded by the m3e-shots extension, like user-theme)
   stage/data/           XDG_DATA_DIRS entry: themes/Material-Gnome, icons/ (Material-Symbols + Papirus), applications/
   stage/overlay/        config and data copied by the extension into the nested Shell's private XDG directories
-  stage/fonts.conf      fontconfig file (Google Sans Flex copy), exported as FONTCONFIG_FILE
+  stage/fonts.conf      fontconfig file (Roboto copy), exported as FONTCONFIG_FILE
   stage/ext/            m3e-gnome-extensions installed with its own scripts/install.sh --dest
   home/demo/            fake home (demohome.py)
   settings.keyfile      dconf settings of the session (merged into the PRIVATE dconf by nested.sh)
@@ -110,21 +110,21 @@ def stage_driver(repo, stage):
         shutil.copy(shared / name, dst / name)
 
 
-def write_settings(path, mode, accent, wallpaper):
+def write_settings(path, mode, accent, wallpaper, stock=False):
     # "default" would make the Shell load its DARK stock sheet (GNOME 48+); prefer-light selects the light one, which the
     # light palette of the theme is written against.
     scheme = "prefer-dark" if mode == "dark" else "prefer-light"
     favorites = ", ".join(f"'{a}'" for a in demohome.FAVORITES)
     path.write_text(f"""[org/gnome/desktop/interface]
 color-scheme='{scheme}'
-gtk-theme='Material-Gnome'
-icon-theme='Material-Symbols'
-cursor-theme='Googlebook'
-cursor-size=24
-font-name='Google Sans Flex 10.5'
+gtk-theme='{"Adwaita" if stock else "Material-Gnome"}'
+icon-theme='{"Adwaita" if stock else "Material-Symbols"}'
+cursor-theme='{"Adwaita" if stock else "Googlebook"}'
+cursor-size={24 if not stock else 24}
+font-name='{"Adwaita Sans 11" if stock else "Roboto 10.5"}'
 monospace-font-name='Adwaita Mono 11'
 document-font-name='Adwaita Sans 12'
-accent-color='{accent}'
+accent-color='{"blue" if stock else accent}'
 clock-format='24h'
 clock-show-weekday=true
 enable-animations=true
@@ -180,12 +180,15 @@ def main(argv):
     p.add_argument("--mode", required=True, choices=["dark", "light"])
     p.add_argument("--wallpaper", default="dunes", choices=sorted(wallpapers.SCENES))
     p.add_argument("--icons-src", default=str(Path.home() / ".local/share/icons"))
-    p.add_argument("--font-dir", default=str(Path.home() / ".local/share/fonts/GoogleSansFlex"))
+    p.add_argument("--font-dir", default=str(Path.home() / ".local/share/fonts/RobotoVariable"))
     p.add_argument("--mono-font-dir", default=str(Path.home() / ".local/share/fonts/adwaita-mono"))
     p.add_argument("--seed-from-image", action="store_true",
                    help="derive the seed from the wallpaper instead of the pinned one (the quantizer is randomised)")
     p.add_argument("--stock-gtk", action="store_true",
                    help="write no GTK 3/4 user stylesheet (stock libadwaita look, to tell theme defects from stock behaviour)")
+    p.add_argument("--stock", action="store_true",
+                   help="the same session with nothing of the theme (stock Shell, libadwaita, Adwaita icons, no extension): "
+                        "the 'before' of a before/after")
     p.add_argument("--base-theme")
     p.add_argument("--extensions-repo",
                    default=os.environ.get("M3E_EXTENSIONS_REPO") or str(REPO.parent / "m3e-gnome-extensions"))
@@ -210,7 +213,7 @@ def main(argv):
     gtk.write_stack(stage, theme, css, False)               # stage/config/gtk-{3,4}.0
     overlay = stage / "overlay"
     shutil.move(stage / "config", overlay / "config")
-    if a.stock_gtk:
+    if a.stock_gtk or a.stock:
         shutil.rmtree(overlay / "config" / "gtk-3.0")
         shutil.rmtree(overlay / "config" / "gtk-4.0")
     (overlay / "config" / "m3e-gnome").mkdir()
@@ -219,21 +222,27 @@ def main(argv):
     home.mkdir(parents=True)
     (overlay / "config" / "user-dirs.dirs").write_text(demohome.user_dirs(), encoding="utf-8")
     render_ptyxis(palette, overlay / "data" / "org.gnome.Ptyxis" / "palettes" / "material.palette")
-    shutil.copy(palette / "gnome-shell.css", stage / "gnome-shell.css")
+    if a.stock:
+        (stage / "stock").write_text("no theme\n", encoding="utf-8")   # m3e-shots: do not load a Shell theme
+    else:
+        shutil.copy(palette / "gnome-shell.css", stage / "gnome-shell.css")
 
     stage_icons(stage / "data", a.icons_src)
     demohome.make_applications(stage / "data" / "applications")
     demohome.make_home(home)
     fonts = stage / "fonts"
-    shutil.copytree(a.font_dir, fonts / "GoogleSansFlex")
+    shutil.copytree(a.font_dir, fonts / "RobotoVariable")
     # Adwaita Mono: the terminal font (GNOME default); regular and italic only, they are all the demo uses.
     (fonts / "AdwaitaMono").mkdir()
     for style in ("Regular", "Italic"):
         shutil.copy(Path(a.mono_font_dir) / f"AdwaitaMono-{style}.ttf", fonts / "AdwaitaMono")
     demohome.fonts_conf(stage / "fonts.conf", [fonts], stage / "fc-cache")
-    install_extensions(a.extensions_repo, stage / "ext")
+    if a.stock:
+        (stage / "ext").mkdir()
+    else:
+        install_extensions(a.extensions_repo, stage / "ext")
     stage_driver(a.extensions_repo, stage)
-    write_settings(out / "settings.keyfile", a.mode, accent_for(primary), wall)
+    write_settings(out / "settings.keyfile", a.mode, accent_for(primary), wall, stock=a.stock)
     (out / "env.sh").write_text(
         f'export HOME="{home}" USER=demo LOGNAME=demo\n'
         f'export XDG_DATA_DIRS="{stage / "data"}:/usr/local/share:/usr/share"\n'

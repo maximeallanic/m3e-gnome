@@ -77,7 +77,7 @@ def make_applications(target, system_dirs=("/usr/share/applications", "/usr/loca
 
 
 def fonts_conf(path, font_dirs, cache_dir):
-    """fontconfig file: the system configuration plus the staged Google Sans Flex, own cache (no host font cache)."""
+    """fontconfig file: the system configuration plus the staged Roboto, own cache (no host font cache)."""
     dirs = "".join(f"  <dir>{d}</dir>\n" for d in font_dirs)
     path.write_text(f"""<?xml version="1.0"?>
 <!DOCTYPE fontconfig SYSTEM "urn:fontconfig:fonts.dtd">

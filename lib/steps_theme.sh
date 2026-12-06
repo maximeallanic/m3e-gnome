@@ -48,7 +48,14 @@ step_cursor() {
     local theme=Googlebook
     [[ "$CURSOR_STYLE" == white ]] && theme=Googlebook-White
     claim_tree "$ICONS_DIR/$theme"
-    run python3 "$REPO_ROOT/tools/googlebook-cursors/build.py" "$CURSOR_STYLE" --icons-dir "$ICONS_DIR" >/dev/null
+    # The cursor is drawn from vector files fetched from the Android source tree; a failed download (offline, rate limit)
+    # must not abort an installation whose other steps do not depend on it.
+    if ! run python3 "$REPO_ROOT/tools/googlebook-cursors/build.py" "$CURSOR_STYLE" --icons-dir "$ICONS_DIR" >/dev/null; then
+        msg_warn "the $theme cursor could not be built (download failed): the session keeps its current cursor. Run install.sh again to retry, or pass --skip cursor"
+        CURSOR_BUILT=0
+        return 0
+    fi
+    CURSOR_BUILT=1
     # X11 and legacy toolkits read ~/.icons/default.
     put_text "$HOME/.icons/default/index.theme" 644 <<<"[Icon Theme]
 Inherits=$theme"

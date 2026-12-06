@@ -9,8 +9,8 @@ partly verified, as the table says line by line.
 | | Status | Notes |
 |---|---|---|
 | GNOME Shell 51.0: lock and login stylesheet, GDM helper | Verified | Login screen rendered by a nested Shell 51 in `gdm` mode over the stock 51 sheets; the helper run against the real 51 resource in a fake root. See [gdm.md](gdm.md) |
-| GNOME Shell 51.0: the rest of the Shell stylesheet, GTK, icons | Untested here | Last validated on 50.5. The benches in `dev/` (stock sheets of 50.5 in `dev/reference/shell-stock/`, a bench extension that declares 50) have not been ported to 51 |
-| GNOME Shell 51.0: companion extensions | Not loaded | At the revision pinned in `lib/pins.sh` they declare `"shell-version": ["50"]`, so Shell 51 refuses them until the companion repository is ported and the pin moved. They patch private Shell classes |
+| GNOME Shell 51.0: the rest of the Shell stylesheet, GTK, icons | Verified on stock | Installed in a clean Debian testing container (stock GNOME Shell 51.0, GTK 4.22, libadwaita): the Shell loads the generated stylesheet as its user theme, and the GTK 3 and GTK 4 sheets parse without error. Nothing was tried on a real session, see below |
+| GNOME Shell 51.0: companion extensions | Verified on stock | m3e-gnome-extensions 0.2.0 declares Shell 51; its three extensions reach the ACTIVE state in a headless stock Shell 51.0 |
 | GNOME Shell 50 | Use m3e-gnome 0.1.0 | The lock and login rules now follow the widgets of 51; the GDM helper refuses 50 without `--gdm-force` |
 | Other GNOME versions | Untested | The installer warns and continues; the extensions will not load on other Shell versions |
 | Wayland session | Verified | Real session and nested headless Shell (1920x1080, 60 Hz, scale 1) |
@@ -42,7 +42,7 @@ partly verified, as the table says line by line.
 | Item | Status |
 |---|---|
 | Top bar, menus, quick settings, calendar, notifications, overview, app grid, dialogs, OSD, screenshot UI, on-screen keyboard | Verified in the nested Shell bench (dark and light) |
-| Lock screen | Always dark. Its prompt shares the rules of the login prompt (verified on 51 in the login screen); the lock screen itself was last checked in a nested Shell 50 |
+| Lock screen | Always dark. Its prompt shares the rules of the login prompt (verified on 51 in the login screen); the lock screen itself is not re-checked on 51 |
 | GDM login screen | Opt-in (`--gdm`), GNOME Shell 51. Debian family verified in a fake root and a nested Shell; Fedora, Arch, Ubuntu untested on real systems; openSUSE needs a contributor. See [gdm.md](gdm.md) |
 | Dash to Dock | Optional; restyled and its slide animation moved by `m3e-extensions`. The installer sets `apply-custom-theme` to false so the dock takes its surface from the theme |
 | GSConnect | Its stylesheet hooks are in the extension stylesheet; behaviour not separately verified |

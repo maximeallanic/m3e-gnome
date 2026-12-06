@@ -41,6 +41,8 @@ export function stageOverlay() {
 
 // Same two calls as the user-theme extension.
 export function loadShellTheme() {
+    if (Gio.File.new_for_path(`${GLib.getenv('M3E_SHOTS_STAGE')}/stock`).query_exists(null))
+        return;   // stage.py --stock: the Shell keeps its own theme
     const sheet = Gio.File.new_for_path(`${GLib.getenv('M3E_SHOTS_STAGE')}/gnome-shell.css`);
     if (!sheet.query_exists(null))
         throw new Error(`Shell theme missing: ${sheet.get_path()}`);

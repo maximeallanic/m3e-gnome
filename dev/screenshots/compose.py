@@ -111,7 +111,7 @@ def main():
             img = img.resize((img.width * STATUS_SCALE, img.height * STATUS_SCALE), Image.LANCZOS)
             print(f"status-bar-{mode}.png {save(img, out / f'status-bar-{mode}.png') // 1024} KB")
     if a.palette_raw:
-        font = next(Path(a.palette_raw).glob("*/dark/stage/fonts/GoogleSansFlex/*.ttf"))
+        font = next(Path(a.palette_raw).glob("*/dark/stage/fonts/RobotoVariable/*.ttf"))
         print(f"palette-from-wallpaper.png {palette_montage(a.palette_raw, out, font) // 1024} KB")
 
 

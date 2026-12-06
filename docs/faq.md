@@ -4,9 +4,8 @@
 `--install-deps` (your package manager) or `--gdm` (the opt-in login-screen theming, [docs/gdm.md](gdm.md)), after showing
 the exact plan or command and asking.
 
-**Which GNOME versions work?** GNOME 51 is the target: the lock and login stylesheet and the GDM helper are verified on
-51.0, the rest was last validated on 50.5, and the companion extensions do not load on 51 yet (at the pinned revision
-they declare Shell 50 only). On GNOME 50 use m3e-gnome 0.1.0. Other versions get a warning. See
+**Which GNOME versions work?** GNOME 51 is the target, on stock packages: the theme and the companion extensions install and
+load on a stock Shell 51.0 (see [compatibility](compatibility.md) for what was checked). On GNOME 50 use m3e-gnome 0.1.0. Other versions get a warning. See
 [compatibility](compatibility.md).
 
 **Does it work on X11, Fedora, Arch, Ubuntu?** Untested. Debian was the verified distribution; the package names for

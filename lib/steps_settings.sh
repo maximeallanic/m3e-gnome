@@ -26,7 +26,7 @@ step_settings() {
         gs_set org.gnome.desktop.wm.preferences button-layout "'appmenu:minimize,maximize,close'"
     fi
     step_enabled icons && gs_set $I icon-theme "'Material-Symbols'"
-    if step_enabled cursor; then
+    if step_enabled cursor && ((${CURSOR_BUILT:-1})); then
         gs_set $I cursor-theme "'$cursor'"
         gs_set $I cursor-size 24
     fi

@@ -7,10 +7,13 @@ live in forks, one branch per Debian version:
 
 | Package | Fork | Branch |
 |---|---|---|
-| GTK 4 | <https://github.com/maximeallanic/gtk> | `m3e/<version>` |
-| libadwaita | <https://github.com/maximeallanic/libadwaita> | `m3e/<version>` |
-| GNOME Shell | <https://github.com/maximeallanic/gnome-shell> | `m3e/<version>` |
-| Mutter | <https://github.com/maximeallanic/mutter> | `m3e/<version>` |
+| GTK 4 | <https://github.com/maximeallanic/gtk> | `m3e/4.24.1+ds-1` |
+| libadwaita | <https://github.com/maximeallanic/libadwaita> | `m3e/1.10.0-2` |
+| GNOME Shell | <https://github.com/maximeallanic/gnome-shell> | `m3e/51.0-3` |
+| Mutter | <https://github.com/maximeallanic/mutter> | `m3e/51.0-3` |
+| GJS | <https://github.com/maximeallanic/gjs> | `m3e/1.90.1-1` |
+
+The branch name is the Debian version it applies to (checked on 2026-12-06).
 
 Each branch carries its patches as commits on the matching upstream tag, with a README at the top that says what the
 branch holds and why it is not upstream. Some of the patches are also sent upstream as merge requests; the branch README

@@ -12,8 +12,8 @@ Writes, under DIR (the bench output directory of the mode):
   settings.keyfile    fixed neutral dconf settings of the applications (nothing read from the real session)
 The extension installs stage/config and stage/data into the PRIVATE XDG directories of the nested Shell at enable().
 
-GTK 4 stack (gtk.css and gtk-dark.css, same order as the installer): Material-Gnome gtk-4.0/<file>, m3e-gtk4-motion,
-m3e-gtk4, window-buttons-gtk4, no-bold-gtk4, then the Ptyxis active-tab sheet. GTK 3 (gtk.css): m3e-gtk3 (which
+GTK 4 stack (gtk.css and gtk-dark.css, same order as the installer): Material-Gnome gtk-4.0/<file>, m3e-gtk4
+(springs included), window-buttons-gtk4, no-bold-gtk4, then the Ptyxis active-tab sheet. GTK 3 (gtk.css): m3e-gtk3 (which
 imports its parts and the motion table), window-buttons-gtk3, no-bold-gtk3.
 Bold is also removed from the copy of the theme's GTK 4 sheets, like the installer: they are imported at the same
 priority as no-bold-gtk4.css, whose `*` rule would otherwise lose against their .title-1, .heading...
@@ -90,7 +90,7 @@ def write_stack(stage, theme, css, with_ptyxis):
     cfg4.mkdir(parents=True)
     cfg3.mkdir(parents=True)
     for f in ("gtk.css", "gtk-dark.css"):
-        imports = [theme / "gtk-4.0" / f, css / "m3e-gtk4-motion.css", css / "m3e-gtk4.css",
+        imports = [theme / "gtk-4.0" / f, css / "m3e-gtk4.css",
                    css / "window-buttons-gtk4.css", css / "no-bold-gtk4.css"]
         if with_ptyxis:
             imports.append(css / "ptyxis-active-tab.css")

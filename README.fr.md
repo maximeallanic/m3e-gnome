@@ -131,7 +131,7 @@ l'installateur modifie est consigné, et `./uninstall.sh` remet les choses en pl
 
 | | État |
 |---|---|
-| GNOME Shell 51 | Feuille du verrouillage et de la connexion et assistant GDM vérifiés sur 51.0 ; le reste validé pour la dernière fois sur 50.5 ; les extensions compagnes ne se chargent pas encore sur 51 (voir [compatibilité](docs/compatibility.md)) |
+| GNOME Shell 51 | Cible. S'installe et se charge sur un Shell 51.0 standard, extensions comprises (voir [compatibilité](docs/compatibility.md)) |
 | GNOME Shell 50 | Utiliser m3e-gnome 0.1.0 |
 | Autres versions de GNOME | L'installateur avertit et continue ; non testé |
 | Wayland | Vérifié (Shell imbriqué sans écran des bancs d'essai ; session quotidienne de l'auteur) |
