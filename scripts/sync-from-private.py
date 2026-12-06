@@ -27,7 +27,7 @@ REPO = Path(__file__).resolve().parents[1]
 
 # Private fragments that ship (file names of shell/src, shell/src-extensions and overrides/src/*). Everything else is
 # left out: it styles a private extension (insert panel, launcher, shelf, tablet mode) or a machine-specific tile.
-SHELL_PARTS = """00-base 01-stage 10-top-bar 12-top-bar-2 20-menus 30-quick-settings-panel
+SHELL_PARTS = """00-base 01-stage 10-top-bar 11-status-bar-battery 12-top-bar-2 20-menus 30-quick-settings-panel
 31-quick-settings-tiles 32-sliders 33-tile-menu 34-system-buttons 35-switches 36-background-apps 40-calendar
 41-world-clocks-weather 50-notifications 60-overview-search 61-search-results 62-app-grid 63-window-previews
 64-overview-dash 70-dialogs 71-osd 72-alt-tab-workspaces 73-tooltips 80-lock-gdm 81-screenshot 82-osk 83-lock-screen
@@ -130,6 +130,17 @@ def render(emit, contract, dialect, src, name):
     return emit.expand(text, contract, dialect, filename=str(f))
 
 
+def status_bar_battery(text):
+    """The only rule of the private status-bar sheet that the public extension reads (battery pill height and low colour).
+    The private extension spells its properties in French; the charging colours are fixed in the public extension's own sheet."""
+    m = re.search(r"#panel \.barre-etat-batterie \{.*?\n\}\n", text, re.S)
+    if not m:
+        sys.exit("11-status-bar-battery: the battery rule is not where the sync expects it")
+    rule = m.group(0).replace(".barre-etat-batterie", ".status-bar-battery")
+    rule = rule.replace("-barre-etat-hauteur", "-status-bar-height").replace("-barre-etat-faible", "-status-bar-low")
+    return ("/* Height and low-battery colour of the status-bar extension's battery pill (read by its battery.js). */\n" + rule)
+
+
 def fragment_names(src):
     return sorted(p.stem for p in src.glob("[0-9][0-9]-*.css"))
 
@@ -149,6 +160,8 @@ def sync_shell(private, emit, contract, written):
         text = render(emit, contract, "st", private / "shell/src", name)
         if text is None:
             continue
+        if name == "11-status-bar-battery":
+            text = status_bar_battery(text)
         write(out / f"{name}.css", clean(text), written)
         names.append(name)
     parts = []

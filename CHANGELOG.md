@@ -72,6 +72,8 @@ and the project uses [Semantic Versioning](https://semver.org/).
 
 ### Fixed
 
+- The Shell theme did not carry the battery pill's height (`-status-bar-height`, `-status-bar-low`), so the status-bar
+  extension drew a pill of zero height on a stock Shell. They are the new part `11-status-bar-battery`.
 - `./uninstall.sh` stopped at the first `systemctl --user` call when no systemd user manager was reachable (a container,
   a TTY login), leaving the files in place. It now warns, skips the service and removes everything it recorded.
 - A failed download of the Googlebook cursor (offline, rate limit) no longer aborts the installation: the step warns,

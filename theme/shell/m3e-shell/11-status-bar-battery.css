@@ -1,0 +1,5 @@
+/* Height and low-battery colour of the status-bar extension's battery pill (read by its battery.js). */
+#panel .status-bar-battery {
+  -status-bar-height: 12.5px;
+  -status-bar-low: {{colors.error.default.hex}};
+}
