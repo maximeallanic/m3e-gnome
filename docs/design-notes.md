@@ -91,8 +91,8 @@ recording at 0.925 damping, stiffness 197; notification and volume springs) come
 values in the generator data each record their origin.
 
 GTK has no spring engine, so each spring is approximated by a cubic-bezier fitted to the spring response over a 40 px
-move, with the spring's settling time as duration (`theme/motion/gtk/`, generated). In GTK 4 these are
-`--m3e-spring-*` variables; GTK 3 has no CSS variables, so the values are written out. Shape morphs use pixel radii
+move, with the spring's settling time as duration. The values are written into the generated sheets (`theme/overrides/m3e-gtk4.css`,
+`m3e-gtk3.css`): GTK 3 has no CSS variables, and the GTK 4 sheet no longer needs them. Shape morphs use pixel radii
 (for example 20) instead of `9999px`, because GTK interpolates the radius value and a huge radius stays "full" until the
 very end of the animation.
 

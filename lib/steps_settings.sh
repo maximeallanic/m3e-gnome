@@ -37,8 +37,8 @@ step_settings() {
         esac
     fi
     if step_enabled font; then
-        gs_set $I font-name "'Google Sans Flex 10.5'"
-        gs_set org.gnome.desktop.wm.preferences titlebar-font "'Google Sans Flex Bold 11'"
+        gs_set $I font-name "'Roboto 10.5'"
+        gs_set org.gnome.desktop.wm.preferences titlebar-font "'Roboto 11'"
     fi
     if step_enabled sounds; then
         gs_set org.gnome.desktop.sound theme-name "'Materia'"

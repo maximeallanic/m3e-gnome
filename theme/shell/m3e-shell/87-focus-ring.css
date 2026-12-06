@@ -1,0 +1,181 @@
+/* == Focus ring == */
+/* One keyboard focus indicator for the whole Shell, from component.focus-ring.* (colour, thickness): the ring that GTK 4,
+   GTK 3, Qt and the extensions draw too. It replaces the stock sheet's ring, an inset shadow in the GNOME accent
+   ("-st-accent-color", a fixed table of nine colours chosen by org.gnome.desktop.interface accent-color, never a role of
+   the palette), and it is drawn on every focusable target, the ones the stock sheet leaves without a ring (bar,
+   dash) included.
+   How St can draw it (st-theme-node-drawing.c, GNOME Shell 51):
+   - `outline` is painted as four square bands just outside the allocation, without radius or offset: no rounded ring
+     with component.focus-ring.offset can be drawn outside a control. The ring is therefore an inner ring, an inset
+     box-shadow of the ring thickness, as the stock sheet's;
+   - St keeps one box-shadow per actor: on a focused target the ring owns it. A state layer still visible under the
+     ring is a background (alpha, or st-mix into a filled container), which the fragments already use on :focus; a
+     hover or press layer written as a full inset shadow (`component.state-layer.spread`) yields to the ring while the
+     target has the focus, as it already did to the stock ring;
+   - an inset shadow is only painted through the cairo prerender, which needs a non-transparent background, a border
+     or corners larger than half a side (st_theme_node_maybe_prerender_background). A target that stays transparent on
+     focus carries the ring on a background at component.focus-ring.st-carrier-opacity (invisible).
+   Precedence: the stock rings are "!important" in the default (user agent) stylesheet; an "!important" of the theme
+   sheet (user origin) comes after it whatever the specificity (st-theme.c, compare_declarations), and before the
+   theme's own state rules. In the GDM theme both sheets are one default stylesheet: there the later rule wins only at
+   equal or higher specificity, hence the stock selectors repeated below (checked tile, today, default and flat
+   buttons, login buttons). Extension sheets come after both: the dock and the extensions' targets carry their ring in
+   shell/src-extensions/95-focus-ring.css.
+   St has no :focus-visible. In GNOME Shell 51 a pointer press does not move the key focus (StButton has no focus
+   grab; a menu opened with the pointer does not focus an item), except over a popup menu item, whose focus follows
+   the hover (PopupBaseMenuItem binds hover to active, which grabs the key focus): menu rows keep their focus layer
+   (20-menus.css) and no ring, else every hovered row would be ringed; the bench's focus invariant knows it from the
+   matrix (shell.popup-menu, focus_follows_hover). A ring there needs the input modality (keyboard or pointer) as a
+   pseudo-class the sheet can select on, which only code can set (follow-up for m3e-motion: a captured-event
+   handler on the stage, keyboard on a navigation key, pointer on motion, as GTK's focus-visible). Fields keep their own M3 indicator (active
+   indicator or outline, 60-overview-search.css, 70-dialogs.css, 83-lock-screen.css), not a ring. */
+
+/* Session targets. */
+#panel .panel-button:focus,
+#panel:overview .panel-button:focus,
+#panel .panel-button.clock-display:focus .clock,
+#panel:overview .panel-button.clock-display:focus .clock,
+.controls-manager #dash .dash-item-container .show-apps:focus .overview-icon,
+.controls-manager #dash .dash-item-container .overview-tile:focus .overview-icon,
+.button:focus,
+.button.flat:focus,
+.button.default:focus,
+.icon-button:focus,
+.icon-button.flat:focus,
+.icon-button.default:focus,
+.modal-dialog .modal-dialog-button-box .modal-dialog-button:focus,
+.quick-toggle:focus,
+.quick-toggle:focus:checked,
+.quick-settings .quick-toggle-has-menu .quick-toggle-menu-button:focus,
+.quick-settings .quick-toggle-has-menu .quick-toggle-menu-button:checked:focus,
+.quick-toggle-menu:focus,
+.quick-slider .slider-bin:focus,
+.datemenu-today-button:focus,
+.calendar .calendar-month-header .pager-button:focus,
+.calendar .calendar-month-header .calendar-month-label:focus,
+.calendar .calendar-day:focus,
+.calendar .calendar-day.calendar-today:focus,
+.events-button:focus,
+.world-clocks-button:focus,
+.weather-button:focus,
+.message:focus,
+.message .message-header .message-close-button:focus,
+.message .message-header .message-expand-button:focus,
+.message .message-header .message-group-count:focus,
+.message-notification-group .message-collapse-button:focus,
+.notification-button:focus,
+.message-list-controls .message-list-clear-button:focus,
+.list-search-result:focus,
+.search-provider-icon:focus,
+.overview-tile:focus,
+.grid-search-result:focus,
+.app-folder:focus,
+.switcher-list .item-box:focus,
+.screenshot-ui-type-button:focus,
+.screenshot-ui-show-pointer-button:focus,
+.screenshot-ui-shot-cast-button:focus,
+.keyboard-key:focus,
+.word-suggestions StButton:focus {
+  box-shadow: inset 0 0 0 3px {{colors.secondary.default.hex}} !important; /* important: replaces the stock sheet's !important accent ring, and stays over every state rule of the theme (hover, pressed, checked) */
+}
+
+/* Targets filled with primary: the inner ring takes their content colour (component.focus-ring.color-on-filled), the
+   secondary ring being at the tone of primary. The split tile's halves are transparent over the tile's primary fill. */
+#panel .panel-button:checked:focus,
+#panel .panel-button:active:focus,
+#panel:overview .panel-button:checked:focus,
+#panel:overview .panel-button:active:focus,
+.modal-dialog .modal-dialog-button-box .modal-dialog-button:default:focus,
+.quick-toggle:focus:checked,
+.quick-toggle-has-menu .quick-toggle:checked:focus,
+.quick-settings .quick-toggle-has-menu .quick-toggle-menu-button:checked:focus,
+.calendar .calendar-day.calendar-today:focus,
+#panel .panel-button.clock-display:checked:focus .clock,
+#panel .panel-button.clock-display:active:focus .clock,
+#panel:overview .panel-button.clock-display:checked:focus .clock,
+#panel:overview .panel-button.clock-display:active:focus .clock,
+.screenshot-ui-capture-button:focus .screenshot-ui-capture-button-circle,
+.screenshot-ui-capture-button .screenshot-ui-capture-button-circle:focus {
+  box-shadow: inset 0 0 0 3px {{colors.on_primary.default.hex}} !important; /* important: same precedence as the ring above, which it replaces on these targets (the open calendar's .clock pill and the shutter's disc are filled with primary, 12-top-bar-2.css, 81-screenshot.css) */
+}
+/* The recording shutter's disc is filled with error: its content colour. Both selector forms of the disc's state layers
+   (81-screenshot.css): the button's focus, and the disc's own pseudo-class. */
+.screenshot-ui-capture-button:cast:focus .screenshot-ui-capture-button-circle,
+.screenshot-ui-capture-button:cast .screenshot-ui-capture-button-circle:focus {
+  box-shadow: inset 0 0 0 3px {{colors.on_error.default.hex}} !important; /* important: same precedence as the ring above */
+}
+/* Light overview: the grid, its closed folders and the grid results lie on the primary background (#overviewGroup,
+   60-overview-search.css) with their content in on_primary (62-app-grid.css): the ring takes that content colour, as
+   on a filled control; the open folder's panel has its own surface and keeps the ring. */
+<* if {{ is_dark_mode }} *><* else *>
+.icon-grid .overview-tile:focus,
+.icon-grid .app-folder:focus,
+.grid-search-results .grid-search-result:focus,
+.grid-search-results .overview-tile:focus {
+  box-shadow: inset 0 0 0 3px {{colors.on_primary.default.hex}} !important; /* important: same precedence as the ring above, which it replaces on these targets */
+}
+.app-folder-dialog .icon-grid .overview-tile:focus,
+.app-folder-dialog .icon-grid .app-folder:focus {
+  box-shadow: inset 0 0 0 3px {{colors.secondary.default.hex}} !important; /* important: same precedence as the ring above */
+}
+<* endif *>
+
+/* The ring of the clock and of the dash items is on their visible shape (the .clock pill, the round .overview-icon),
+   not on the transparent button around it. */
+#panel .panel-button.clock-display:focus,
+#panel:overview .panel-button.clock-display:focus,
+.controls-manager #dash .dash-item-container .show-apps:focus,
+.controls-manager #dash .dash-item-container .overview-tile:focus {
+  box-shadow: none !important; /* important: the ring is on the child shape (above); without it the stock ring or the generic one would add a second ring around the button */
+}
+
+/* Targets that stay transparent on focus: invisible carrier background, so that St paints the inset ring. */
+.datemenu-today-button:focus,
+.calendar .calendar-month-header .calendar-month-label:focus,
+.message .message-header .message-expand-button:focus,
+.message .message-header .message-group-count:focus {
+  background-color: rgba({{colors.on_surface.default.red}}, {{colors.on_surface.default.green}}, {{colors.on_surface.default.blue}}, 0.01);
+}
+.quick-toggle-has-menu .quick-toggle:focus,
+.quick-toggle-has-menu .quick-toggle:checked:focus {
+  background-color: rgba({{colors.on_surface.default.red}}, {{colors.on_surface.default.green}}, {{colors.on_surface.default.blue}}, 0.01);
+}
+.quick-settings .quick-toggle-has-menu .quick-toggle-menu-button:focus,
+.quick-settings .quick-toggle-has-menu .quick-toggle-menu-button:checked:focus,
+.quick-settings .icon-button.flat:focus {
+  background-color: rgba({{colors.on_surface_variant.default.red}}, {{colors.on_surface_variant.default.green}}, {{colors.on_surface_variant.default.blue}}, 0.01);
+}
+
+/* Lock screen and login screen: always dark (83-lock-screen.css), the ring takes the dark role; selectors of the stock
+   sheet (see the GDM note at the top). */
+.login-dialog-button.next-button:focus,
+.login-dialog-button.a11y-button:focus,
+.login-dialog-button.cancel-button:focus,
+.login-dialog-button.switch-user-button:focus,
+.login-dialog-button.login-dialog-session-list-button:focus,
+.login-dialog-button.login-dialog-auth-menu-button:focus,
+.unlock-dialog .login-dialog-button.next-button:focus,
+.unlock-dialog .login-dialog-button.a11y-button:focus,
+.unlock-dialog .login-dialog-button.cancel-button:focus,
+.unlock-dialog .login-dialog-button.switch-user-button:focus,
+.unlock-dialog .login-dialog-button.login-dialog-session-list-button:focus,
+.unlock-dialog .login-dialog-button.login-dialog-auth-menu-button:focus,
+.unlock-dialog .login-button:focus,
+.unlock-dialog .web-login-prompt-button:focus,
+.login-dialog-user-list-view .login-dialog-user-list .login-dialog-user-list-item:focus,
+.login-dialog .login-dialog-auth-list-item:focus,
+.unlock-dialog .login-dialog-auth-list-item:focus,
+.login-dialog-not-listed-button:focus,
+.unlock-dialog-notifications-container .message:focus,
+.unlock-dialog-notifications-container .message .message-header .message-expand-button:focus,
+.unlock-dialog-notifications-container .message .message-header .message-close-button:focus,
+#panel.unlock-screen .panel-button:focus,
+#panel.login-screen .panel-button:focus,
+#panel.unlock-screen .panel-button.clock-display:focus .clock,
+#panel.login-screen .panel-button.clock-display:focus .clock {
+  box-shadow: inset 0 0 0 3px {{colors.secondary.dark.hex}} !important; /* important: replaces the stock sheet's !important ring (accent, or 40 % white on the lock screen) */
+}
+#panel.unlock-screen .panel-button.clock-display:focus,
+#panel.login-screen .panel-button.clock-display:focus {
+  box-shadow: none !important; /* important: the ring is on the .clock pill (above), not on its transparent button */
+}

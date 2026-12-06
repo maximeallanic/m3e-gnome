@@ -1,0 +1,46 @@
+/* == Volume and brightness OSD == */
+
+.osd-window {
+  padding: 4px 10px 4px 4px; /* 4 above and below the 48 px touch targets of the icon and the level (12 dp margins of the Pixel around a 31 px track: 55 px, here 56); the visible insets at the two ends are equal (user's remark 2026-12-06): 4 at the start (the icon's target leaves 12 around its glyph: 16 = (56 - 24) / 2), 10 at the end (the track ends with its target; its last ink, the stop dot, stands 6 further: 16 as the glyph) */
+  spacing: 4px; /* visual: 16 dp between the icon and the level = 4 + the 12 px that the icon's 48 px target leaves around its 24 px glyph */
+  border: none;
+  border-radius: 9999px; /* VolumeDialog: 30 dp corners on a 56 dp width = pill */
+  background-color: {{colors.surface.default.hex}}; /* visual: VolumeDialog : fond materialColorSurface */
+  color: {{colors.on_surface.default.hex}};
+  box-shadow: 0 2px 8px rgba({{colors.shadow.default.red}}, {{colors.shadow.default.green}}, {{colors.shadow.default.blue}}, 0.43); /* Elevation level 3 shadow (Elevation.Level3 = 6 dp); St draws one shadow: the one fitted to both layers of this level (contract/shadow_profile.py) */
+  font-size: 10.5pt;
+}
+.osd-window:rtl {
+  padding: 4px 4px 4px 10px; /* St has no logical padding: the ends swap with the direction */
+}
+.osd-window StIcon {
+  icon-size: 24px; /* 24 dp icon (Dialog.IconSize), instead of the original's 32 */
+  min-width: 48px; /* touch target: the icon is drawn centred in it */
+  min-height: 48px;
+  color: {{colors.on_surface.default.hex}};
+}
+.osd-window .level:ltr {
+  margin-right: 0; /* the stock sheet leaves 6 px after the level (a label's gap): the track ends with its target, so that its end inset is the pill's padding-end */
+}
+.osd-window .level:rtl {
+  margin-left: 0;
+}
+.osd-window .level {
+  /* The stock sheet gives a level 4px of bottom margin and takes it off a level that is the first visible child of its column (`:first-child`).
+     St updates that pseudo-class in an idle source, which the frame clock starves while the entry animates: an OSD without a label (every gauge OSD
+     of the session) was laid out 4px taller (the level's margin) for the whole slide, and dropped to its final height when the animation ended.
+     The margin is set here, so that the level's size never depends on a pseudo-class that arrives late. */
+  margin-bottom: 0;
+  min-height: 48px; /* touch target: the track (-barlevel-height) is drawn centred in it */
+  -barlevel-height: 31px; /* visual: volume slider track 40 dp × 56/72 (same geometry as the BrightnessSlider) */
+  -barlevel-background-color: rgba({{colors.surface_effect_1.default.red}}, {{colors.surface_effect_1.default.green}}, {{colors.surface_effect_1.default.blue}}, {{colors.surface_effect_1.default.opacity}}); 
+  -barlevel-active-background-color: {{colors.primary.default.hex}};
+  -barlevel-overdrive-color: {{colors.error.default.hex}};
+  -barlevel-overdrive-separator-width: 5px; /* visual: 100 % mark of the amplified volume = 6 dp × 56/72 gap between the slider's track and handle, no separator token */
+}
+.osd-monitor-label,
+.osd-break-countdown-label {
+  border-radius: 12px;
+  background-color: {{colors.primary_container.default.hex}};
+  color: {{colors.on_primary_container.default.hex}};
+}

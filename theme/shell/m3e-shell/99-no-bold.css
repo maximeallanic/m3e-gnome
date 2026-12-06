@@ -1,6 +1,14 @@
-/* == No bold == */
-/* No bold anywhere in the Shell (clock, quick settings titles, notifications...). St has no "user" priority level, so
-   !important is the only way to beat the more specific selectors of the stock sheet. */
+/* No bold in the Shell (clock, quick settings titles, notifications…). St has no "user"
+   priority: !important to come before the more specific selectors of the original sheet. */
 * {
   font-weight: normal !important;
+}
+/* Labels of buttons and chips: Medium (decision D5, 2026-11-20), the M3 label-large weight, through the token that
+   carries it. The only weight above 400 of the theme; body text and titles stay regular, bold stays banned. These
+   selectors are more specific than the « * » above, and !important rules compare by specificity. */
+.button,
+.modal-dialog-button,
+.notification-button,
+.m3e-copy-chip StLabel {
+  font-weight: 500 !important;
 }

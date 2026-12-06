@@ -1,0 +1,95 @@
+/* == Overview: the Shell's own dash == */
+
+.controls-manager #dash {
+  padding: 16px 16px 0 16px;
+}
+.controls-manager #dash .dash-background {
+  margin: 0 0 16px 0;
+  padding: 0;
+  border: none;
+  background-color: transparent;
+  box-shadow: none;
+}
+.controls-manager #dash > StBoxLayout {
+  padding: 0 8px;
+}
+.controls-manager #dash .dash-item-container {
+  margin: 0 2px; /* 2 + 2 between two items = FloatingToolbar.ContainerBetweenSpace (4), as the dock */
+}
+.controls-manager #dash .dash-item-container:ltr:first-child,
+.controls-manager #dash .dash-item-container:rtl:last-child {
+  margin-left: 0;
+}
+.controls-manager #dash .dash-item-container:ltr:last-child,
+.controls-manager #dash .dash-item-container:rtl:first-child {
+  margin-right: 0;
+}
+.controls-manager #dash .dash-item-container .show-apps,
+.controls-manager #dash .dash-item-container .overview-tile {
+  margin: 0;
+  padding: 4px 0 20px 0; /* (64 − 56) / 2 at the top; at the bottom 4 + 16 (FloatingToolbar.ContainerExternalPadding), as the dock */
+  border: none;
+  background: none;
+  box-shadow: none;
+}
+.controls-manager #dash .dash-separator {
+  width: 1px; /* 1 dp separator (Divider) between favourites and running apps, as the dock */
+  margin: 0 4px 16px 4px;
+  background-color: {{colors.outline_variant.default.hex}};
+}
+.controls-manager #dash .dash-item-container .show-apps .overview-icon,
+.controls-manager #dash .dash-item-container .overview-tile .overview-icon {
+  padding: 4px; /* (56 − 48) / 2, the dock's round 56 button about its 48 icon */
+  border-radius: 9999px;
+  background-color: transparent;
+  box-shadow: none;
+  color: {{colors.on_surface_variant.default.hex}};
+  transition-duration: 150ms;
+}
+/* Dark: primary button and dots, on_surface layers on the surface background (the dock's colours at rest). */
+.controls-manager #dash .dash-item-container .show-apps .overview-icon {
+  color: {{colors.primary.default.hex}};
+}
+.controls-manager #dash .dash-item-container .show-apps:hover .overview-icon,
+.controls-manager #dash .dash-item-container .overview-tile:hover .overview-icon {
+  background-color: rgba({{colors.on_surface.default.red}}, {{colors.on_surface.default.green}}, {{colors.on_surface.default.blue}}, 0.08);
+}
+.controls-manager #dash .dash-item-container .show-apps:focus .overview-icon,
+.controls-manager #dash .dash-item-container .overview-tile:focus .overview-icon {
+  background-color: rgba({{colors.on_surface.default.red}}, {{colors.on_surface.default.green}}, {{colors.on_surface.default.blue}}, 0.1); /* focus layer under the ring of 87-focus-ring.css; the layer is also what lets St paint the ring: on a round button without a background, St pre-renders an inset shadow as a full disc */
+}
+.controls-manager #dash .dash-item-container .show-apps:active .overview-icon,
+.controls-manager #dash .dash-item-container .overview-tile:active .overview-icon,
+.controls-manager #dash .dash-item-container .show-apps:checked .overview-icon {
+  background-color: rgba({{colors.on_surface.default.red}}, {{colors.on_surface.default.green}}, {{colors.on_surface.default.blue}}, 0.1);
+}
+.controls-manager #dash .dash-item-container .app-grid-running-dot {
+  width: 4px;
+  height: 4px;
+  margin-bottom: 2px; /* visual: Dash to Dock's place of the dot in a bottom dock (its sheet: margin-bottom 2px, offset-y 2px) */
+  border-radius: 9999px;
+  background-color: {{colors.primary.default.hex}};
+  offset-y: 2px; /* visual: see margin-bottom */
+}
+/* Light: on the primary background, on_primary button, dots and layers (the dock's .m3e-on-overview rules). */
+<* if {{ is_dark_mode }} *><* else *>
+.controls-manager #dash .dash-item-container .show-apps .overview-icon {
+  color: {{colors.on_primary.default.hex}};
+}
+.controls-manager #dash .dash-item-container .show-apps:hover .overview-icon,
+.controls-manager #dash .dash-item-container .overview-tile:hover .overview-icon {
+  background-color: rgba({{colors.on_primary.default.red}}, {{colors.on_primary.default.green}}, {{colors.on_primary.default.blue}}, 0.08);
+}
+.controls-manager #dash .dash-item-container .show-apps:focus .overview-icon,
+.controls-manager #dash .dash-item-container .overview-tile:focus .overview-icon {
+  background-color: rgba({{colors.on_primary.default.red}}, {{colors.on_primary.default.green}}, {{colors.on_primary.default.blue}}, 0.1);
+}
+.controls-manager #dash .dash-item-container .show-apps:active .overview-icon,
+.controls-manager #dash .dash-item-container .overview-tile:active .overview-icon,
+.controls-manager #dash .dash-item-container .show-apps:checked .overview-icon {
+  background-color: rgba({{colors.on_primary.default.red}}, {{colors.on_primary.default.green}}, {{colors.on_primary.default.blue}}, 0.1);
+}
+.controls-manager #dash .dash-item-container .app-grid-running-dot {
+  background-color: {{colors.on_primary.default.hex}};
+}
+<* endif *>

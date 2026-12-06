@@ -1,0 +1,316 @@
+/* == Notifications == */
+
+.message-list {
+  border-color: transparent; /* no hairline between the notification column and the calendar (2026-11-14): M3 separates by space and containers; the border keeps its width, the layout does not move */
+}
+.message-list .message-list-placeholder {
+  color: {{colors.on_surface_variant.default.hex}};
+}
+.message,
+.message:focus,
+.message-view .message {
+  padding: 10px; /* content at the card padding from the edge: the header and the body add their own 6 */
+  border-radius: 3px; /* notification_corner_radius_small 4 dp × 56/72 (joint of welded cards) */
+  background-color: {{colors.surface_container_high.default.hex}}; /* visual: one step away from the bubble (2026-12-04: surface_container_high in both modes, it was surface_container_highest in dark, white surface_container_lowest in light on surface_container), like the Pixel's light shade (2026-10-24) */
+  box-shadow: none;
+  color: {{colors.on_surface.default.hex}};
+}
+.message:m3e-first,
+.message-view .message:m3e-first {
+  border-radius: 22px 22px 3px 3px; /* notification_corner_radius 28 dp × 56/72 at the top of the list, 4 dp × 56/72 junction at the bottom */
+}
+.message:m3e-last,
+.message-view .message:m3e-last {
+  border-radius: 3px 3px 22px 22px; /* 4 dp × 56/72 junction at the top, notification_corner_radius 28 dp × 56/72 at the bottom of the list */
+}
+.message:m3e-first:m3e-last,
+.message-view .message:m3e-first:m3e-last {
+  border-radius: 22px; /* notification_corner_radius 28 dp × 56/72 (single message: first and last) */
+}
+.message:hover {
+  background-color: {{colors.surface_container_high.default.hex}};
+  box-shadow: inset 0 0 0 100px rgba({{colors.on_surface.default.red}}, {{colors.on_surface.default.green}}, {{colors.on_surface.default.blue}}, 0.08); /* on_surface state layer at 8 % (State.HoverStateLayerOpacity) as a full inner shadow, St having only one background */
+  color: {{colors.on_surface.default.hex}};
+}
+.message:active,
+.message:active:hover {
+  background-color: {{colors.surface_container_high.default.hex}};
+  box-shadow: inset 0 0 0 100px rgba({{colors.on_surface.default.red}}, {{colors.on_surface.default.green}}, {{colors.on_surface.default.blue}}, 0.1); /* on_surface state layer at 10 % (State.PressedStateLayerOpacity) as a full inner shadow, St having only one background */
+  color: {{colors.on_surface.default.hex}};
+}
+
+.message:second-in-stack,
+.message:lower-in-stack {
+  background-color: {{colors.surface_container_high.default.hex}}; /* visual: see .message */
+  box-shadow: none;
+}
+.message .message-header,
+.message .message-header .message-header-content .event-time {
+  color: {{colors.on_surface_variant.default.hex}};
+}
+.message .message-header {
+  padding-top: 6px; /* the original header has no top padding: the first line sits at the card padding from the top edge, like the sides */
+}
+.message .message-box .message-content .message-title {
+  color: {{colors.on_surface.default.hex}};
+}
+.message .message-box .message-content .message-body {
+  color: {{colors.on_surface_variant.default.hex}};
+}
+.message .message-box .message-icon.message-themed-icon {
+  background-color: {{colors.secondary_container.default.hex}};
+  color: {{colors.on_secondary_container.default.hex}};
+}
+/* Close = Standard icon button XSmall. Minimum height = icon: the list sometimes allocates less than their
+   natural height to the messages, and the header buttons went down to 29 px. */
+.message .message-header .message-close-button {
+  min-height: 20px;
+  margin: 0;
+  padding: 6px;
+  border-radius: 9999px;
+  background-color: transparent;
+  box-shadow: none;
+  color: {{colors.on_surface_variant.default.hex}};
+}
+.message .message-header .message-close-button StIcon {
+  icon-size: 20px;
+}
+.message .message-header .message-close-button:hover {
+  background-color: rgba({{colors.on_surface_variant.default.red}}, {{colors.on_surface_variant.default.green}}, {{colors.on_surface_variant.default.blue}}, 0.08);
+  color: {{colors.on_surface_variant.default.hex}};
+}
+.message .message-header .message-close-button:focus {
+  background-color: rgba({{colors.on_surface_variant.default.red}}, {{colors.on_surface_variant.default.green}}, {{colors.on_surface_variant.default.blue}}, 0.1);
+  color: {{colors.on_surface_variant.default.hex}};
+}
+.message .message-header .message-close-button:active,
+.message .message-header .message-close-button:active:hover {
+  border-radius: 6px;
+  background-color: rgba({{colors.on_surface_variant.default.red}}, {{colors.on_surface_variant.default.green}}, {{colors.on_surface_variant.default.blue}}, 0.1);
+  color: {{colors.on_surface_variant.default.hex}};
+}
+/* Expand button (the Pixel's NotificationExpandButton): the pill is drawn on the icon; the button stays a transparent
+   32 px target (desktop XSmall, like Close), without a shape change on press (the Pixel has none).
+   State layers on the pill, St having only one background per actor. */
+.message .message-header .message-expand-button,
+.message .message-header .message-expand-button:hover,
+.message .message-header .message-expand-button:focus,
+.message .message-header .message-expand-button:active,
+.message .message-header .message-expand-button:active:hover {
+  min-height: 14px; /* notification_2025_expand_button_pill_height 18 dp × 56/72 */
+  margin: 0;
+  padding: 9px 6px; /* 20 × 14 pill centred in the 32 px target (XSmallIconButton.ContainerHeight) */
+  border-radius: 9999px;
+  background-color: transparent;
+  color: {{colors.on_surface.default.hex}}; /* visual: Notification.bindExpandButton: chevron = text colour (onSurface) */
+}
+.message .message-header .message-expand-button StIcon {
+  icon-size: 12px; /* notification_2025_expand_button_icon_size 16 dp × 56/72 */
+  padding: 1px 4px; /* visual: notification_2025_expand_button_vertical_icon_padding 1 dp and horizontal_icon_padding 5 dp × 56/72: 20 × 14 pill (26 × 18 dp × 56/72) */
+  border-radius: 9999px; /* pill (expand_button_pill_bg) */
+  background-color: st-mix({{colors.surface_effect_3.default.hex}}, {{colors.surface_container_high.default.hex}}, {{colors.surface_effect_3.default.opacity}}); /* visual: Notification.bindExpandButton: pill = surfaceEffect3 (getProtectionColor) at its opacity on the card's background */
+  box-shadow: none;
+  color: {{colors.on_surface.default.hex}};
+}
+.message .message-header .message-expand-button:hover StIcon {
+  box-shadow: inset 0 0 0 100px rgba({{colors.on_surface.default.red}}, {{colors.on_surface.default.green}}, {{colors.on_surface.default.blue}}, 0.08); /* on_surface state layer at 8 % (State.HoverStateLayerOpacity) as a full inner shadow on the pill */
+}
+.message .message-header .message-expand-button:focus StIcon,
+.message .message-header .message-expand-button:active StIcon {
+  box-shadow: inset 0 0 0 100px rgba({{colors.on_surface.default.red}}, {{colors.on_surface.default.green}}, {{colors.on_surface.default.blue}}, 0.1); /* on_surface state layer at 10 % (State.PressedStateLayerOpacity, State.FocusStateLayerOpacity) as a full inner shadow on the pill */
+}
+
+.message .message-header .message-group-count,
+.message .message-header .message-group-count:hover,
+.message .message-header .message-group-count:focus,
+.message .message-header .message-group-count:active,
+.message .message-header .message-group-count:active:hover {
+  margin: 0;
+  padding: 9px 6px; /* pill centred in the 32 px target (XSmallIconButton.ContainerHeight), as the expand button */
+  border-radius: 9999px;
+  background-color: transparent;
+  color: {{colors.on_surface.default.hex}}; /* NotificationExpandButton.updateColors: number and chevron in the text colour (onSurface) */
+}
+.message .message-header .message-group-count .message-group-count-pill {
+  min-height: 14px; /* notification_2025_expand_button_pill_height 18 dp × 56/72 */
+  max-height: 14px; /* the number's line box rounds up to 15 px (St, all scales): the pill was 15 high for a 14 token, hidden by the 1 px tolerance at scale 1 */
+  padding: 0 4px; /* notification_2025_expand_button_horizontal_icon_padding 5 dp × 56/72, as the expand button's pill */
+  spacing: 2px; /* between the number and the chevron */
+  border-radius: 9999px; /* pill (expand_button_pill_bg) */
+  background-color: st-mix({{colors.surface_effect_3.default.hex}}, {{colors.surface_container_high.default.hex}}, {{colors.surface_effect_3.default.opacity}}); /* visual: Notification.bindExpandButton: pill = surfaceEffect3 (getProtectionColor) at its opacity on the card's background */
+  box-shadow: none;
+  color: {{colors.on_surface.default.hex}};
+}
+.message .message-header .message-group-count .message-group-count-number {
+  font-size: 9pt; /* notification_subtext_size 12 sp */
+  color: {{colors.on_surface.default.hex}};
+}
+.message .message-header .message-group-count StIcon {
+  icon-size: 12px; /* notification_2025_expand_button_icon_size 16 dp × 56/72 */
+  color: {{colors.on_surface.default.hex}};
+}
+.message .message-header .message-group-count:hover .message-group-count-pill {
+  box-shadow: inset 0 0 0 100px rgba({{colors.on_surface.default.red}}, {{colors.on_surface.default.green}}, {{colors.on_surface.default.blue}}, 0.08); /* on_surface state layer at 8 % (State.HoverStateLayerOpacity) as a full inner shadow on the pill */
+}
+.message .message-header .message-group-count:focus .message-group-count-pill,
+.message .message-header .message-group-count:active .message-group-count-pill {
+  box-shadow: inset 0 0 0 100px rgba({{colors.on_surface.default.red}}, {{colors.on_surface.default.green}}, {{colors.on_surface.default.blue}}, 0.1); /* on_surface state layer at 10 % (State.PressedStateLayerOpacity, State.FocusStateLayerOpacity) as a full inner shadow on the pill */
+}
+/* Collapse the group: the original sheet sets "padding: 4px !important" and a 4 px transparent border (the background
+   stops at the border: reduced inner corners); without a border, 24 px content for the 32 dp container around
+   the 20 icon. */
+.message-notification-group .message-collapse-button {
+  min-width: 24px; /* visual: 32 dp (XSmallIconButton.ContainerHeight) − 2 × 4 (imposed padding, original !important) */
+  min-height: 24px; /* visual: see min-width */
+  border-width: 0;
+  border-radius: 9999px;
+  background-color: {{colors.secondary_container.default.hex}};
+  box-shadow: none;
+  color: {{colors.on_secondary_container.default.hex}};
+}
+.message-notification-group .message-collapse-button StIcon {
+  icon-size: 20px;
+}
+.message-notification-group .message-collapse-button:hover {
+  background-color: {{colors.secondary_container.default.hex}};
+  box-shadow: inset 0 0 0 100px rgba({{colors.on_secondary_container.default.red}}, {{colors.on_secondary_container.default.green}}, {{colors.on_secondary_container.default.blue}}, 0.08); /* on_secondary_container state layer at 8 % (State.HoverStateLayerOpacity) as a full inner shadow, St having only one background */
+  color: {{colors.on_secondary_container.default.hex}};
+}
+.message-notification-group .message-collapse-button:active,
+.message-notification-group .message-collapse-button:active:hover {
+  border-radius: 6px;
+  background-color: {{colors.secondary_container.default.hex}};
+  box-shadow: inset 0 0 0 100px rgba({{colors.on_secondary_container.default.red}}, {{colors.on_secondary_container.default.green}}, {{colors.on_secondary_container.default.blue}}, 0.1); /* on_secondary_container state layer at 10 % (State.PressedStateLayerOpacity) as a full inner shadow, St having only one background */
+  color: {{colors.on_secondary_container.default.hex}};
+}
+.message-notification-group .message-group-header .message-group-title {
+  font-size: 16.5pt;
+  color: {{colors.on_surface.default.hex}};
+}
+/* Actions of a notification = the Pixel's text buttons (NotificationAction: Borderless.Small, textColor
+   materialColorPrimary; notification_material_action: 48 dp high, 4 dp between two). Without a background; primary
+   state layers as a pill (8 / 10 %), without a shape change on press (the Pixel has none). */
+.notification-buttons-bin {
+  spacing: 3px; /* visual: android:layout_marginStart 4 dp × 56/72 between two actions */
+}
+.notification-button {
+  margin: 0; /* visual: gap carried by .notification-buttons-bin (the original adds 4 px on each side) */
+  min-height: 37px; /* visual: notification_2025_action_list_height 48 dp × 56/72 */
+  padding: 0 9px; /* visual: margins of Borderless.Small (8 dp + 4 dp of inset) × 56/72 */
+  border-radius: 9999px; /* pill-shaped state layer */
+  font-size: 10.5pt;
+  background-color: transparent;
+  box-shadow: none;
+  color: {{colors.primary.default.hex}}; /* visual: NotificationAction : textColor materialColorPrimary */
+}
+.notification-button:hover {
+  background-color: rgba({{colors.primary.default.red}}, {{colors.primary.default.green}}, {{colors.primary.default.blue}}, 0.08);
+  color: {{colors.primary.default.hex}};
+}
+.notification-button:focus,
+.notification-button:focus:hover {
+  background-color: rgba({{colors.primary.default.red}}, {{colors.primary.default.green}}, {{colors.primary.default.blue}}, 0.1);
+  color: {{colors.primary.default.hex}};
+}
+.notification-button:active,
+.notification-button:active:hover,
+.notification-button:active:focus {
+  background-color: rgba({{colors.primary.default.red}}, {{colors.primary.default.green}}, {{colors.primary.default.blue}}, 0.1);
+  color: {{colors.primary.default.hex}};
+}
+.notification-button:insensitive {
+  background-color: transparent;
+  color: rgba({{colors.on_surface.default.red}}, {{colors.on_surface.default.green}}, {{colors.on_surface.default.blue}}, 0.38);
+}
+/* "Clear all": Tonal button Small. */
+.message-list-controls .message-list-clear-button {
+  min-height: 40px;
+  padding: 0 16px;
+  border-radius: 9999px;
+  font-size: 10.5pt;
+  background-color: {{colors.secondary_container.default.hex}};
+  box-shadow: none;
+  color: {{colors.on_secondary_container.default.hex}};
+}
+.message-list-controls .message-list-clear-button:hover {
+  background-color: {{colors.secondary_container.default.hex}};
+  box-shadow: inset 0 0 0 100px rgba({{colors.on_secondary_container.default.red}}, {{colors.on_secondary_container.default.green}}, {{colors.on_secondary_container.default.blue}}, 0.08); /* on_secondary_container state layer at 8 % (State.HoverStateLayerOpacity) as a full inner shadow, St having only one background */
+  color: {{colors.on_secondary_container.default.hex}};
+}
+.message-list-controls .message-list-clear-button:focus {
+  background-color: {{colors.secondary_container.default.hex}};
+  color: {{colors.on_secondary_container.default.hex}};
+}
+.message-list-controls .message-list-clear-button:active,
+.message-list-controls .message-list-clear-button:active:hover {
+  border-radius: 6px;
+  background-color: {{colors.secondary_container.default.hex}};
+  box-shadow: inset 0 0 0 100px rgba({{colors.on_secondary_container.default.red}}, {{colors.on_secondary_container.default.green}}, {{colors.on_secondary_container.default.blue}}, 0.1); /* on_secondary_container state layer at 10 % (State.PressedStateLayerOpacity) as a full inner shadow, St having only one background */
+  color: {{colors.on_secondary_container.default.hex}};
+}
+.message-list-controls .message-list-clear-button:insensitive {
+  background-color: rgba({{colors.on_surface.default.red}}, {{colors.on_surface.default.green}}, {{colors.on_surface.default.blue}}, 0.12);
+  box-shadow: none;
+  color: rgba({{colors.on_surface.default.red}}, {{colors.on_surface.default.green}}, {{colors.on_surface.default.blue}}, 0.38);
+}
+/* Buttons of the media message: Standard icon buttons Small (40 dp, 24 icon). */
+.message-media-control {
+  margin: 4px 0; /* visual: the message's row is 48 dp (48 icon) and stretches the button: (48 − 40) / 2 */
+  padding: 8px;
+  border: none;
+  border-radius: 9999px;
+  background-color: transparent;
+  color: {{colors.on_surface_variant.default.hex}};
+}
+.message-media-control StIcon {
+  icon-size: 24px;
+}
+.message-media-control:hover {
+  background-color: rgba({{colors.on_surface_variant.default.red}}, {{colors.on_surface_variant.default.green}}, {{colors.on_surface_variant.default.blue}}, 0.08);
+  color: {{colors.on_surface_variant.default.hex}};
+}
+.message-media-control:active,
+.message-media-control:active:hover {
+  border-radius: 6px;
+  background-color: rgba({{colors.on_surface_variant.default.red}}, {{colors.on_surface_variant.default.green}}, {{colors.on_surface_variant.default.blue}}, 0.1);
+  color: {{colors.on_surface_variant.default.hex}};
+}
+.message-media-control:insensitive {
+  background-color: transparent;
+  color: rgba({{colors.on_surface.default.red}}, {{colors.on_surface.default.green}}, {{colors.on_surface.default.blue}}, 0.38);
+}
+/* Banner: isolated card (radius 22 everywhere, whatever the position pseudo-classes), same opaque background as
+   the list cards, floating over the windows (level 3 shadow, like the level 2 menu of the Menus block). St only
+   draws one shadow: on hover, the banner keeps its shadow and no state layer (limit). Selectors
+   .message.notification-banner: more precise than .message:m3e-first / :m3e-last. */
+.message.notification-banner,
+.message.notification-banner:hover,
+.message.notification-banner:focus,
+.message.notification-banner:m3e-first,
+.message.notification-banner:m3e-last {
+  border-radius: 22px; /* notification_corner_radius 28 dp × 56/72 (isolated card) */
+  background-color: <* if {{ is_dark_mode }} *>{{colors.surface_container_highest.default.hex}}<* else *>{{colors.surface_container_low.default.hex}}<* endif *>; /* visual: see .message */
+  box-shadow: 0 2px 8px rgba({{colors.shadow.default.red}}, {{colors.shadow.default.green}}, {{colors.shadow.default.blue}}, 0.43); /* Elevation level 3 shadow (Elevation.Level3 = 6 dp); St draws one shadow: the one fitted to both layers of this level (contract/shadow_profile.py) */
+  color: {{colors.on_surface.default.hex}};
+}
+.message.notification-banner:active,
+.message.notification-banner:active:hover {
+  border-radius: 22px; /* see .message.notification-banner */
+  background-color: <* if {{ is_dark_mode }} *>{{colors.surface_container_highest.default.hex}}<* else *>{{colors.surface_container_low.default.hex}}<* endif *>;
+  box-shadow: 0 2px 8px rgba({{colors.shadow.default.red}}, {{colors.shadow.default.green}}, {{colors.shadow.default.blue}}, 0.43); /* Elevation level 3 shadow (Elevation.Level3), see .message.notification-banner */
+}
+
+/* State transitions (hover, press, focus, selection): St cross-fades the old rendering into the new one (background, corners,
+   shadow; not the text or the icons of the children). */
+.message,
+.message .message-header .message-close-button,
+.message .message-header .message-expand-button,
+.message .message-header .message-expand-button StIcon, /* the pill and its state layer are drawn on the icon */
+.message .message-header .message-group-count,
+.message .message-header .message-group-count .message-group-count-pill,
+.message-list-controls .message-list-clear-button,
+.message-media-control,
+.message-notification-group .message-collapse-button,
+.notification-button {
+  transition-duration: 150ms;
+}

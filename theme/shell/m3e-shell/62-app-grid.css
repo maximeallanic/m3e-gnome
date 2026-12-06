@@ -1,0 +1,330 @@
+/* == App grid and folders == */
+
+.icon-grid .overview-tile,
+.grid-search-results .grid-search-result,
+.grid-search-results .overview-tile {
+  border-radius: 12px;
+  background-color: transparent;
+  box-shadow: none;
+  color: {{colors.on_surface.default.hex}};
+}
+.icon-grid .overview-tile:hover,
+.grid-search-results .grid-search-result:hover,
+.grid-search-results .overview-tile:hover {
+  background-color: rgba({{colors.on_surface.default.red}}, {{colors.on_surface.default.green}}, {{colors.on_surface.default.blue}}, 0.08);
+  color: {{colors.on_surface.default.hex}};
+}
+.icon-grid .overview-tile:focus,
+.grid-search-results .grid-search-result:focus,
+.grid-search-results .overview-tile:focus,
+.icon-grid .overview-tile:focus:hover,
+.grid-search-results .grid-search-result:focus:hover,
+.grid-search-results .overview-tile:focus:hover {
+  background-color: rgba({{colors.on_surface.default.red}}, {{colors.on_surface.default.green}}, {{colors.on_surface.default.blue}}, 0.1);
+  color: {{colors.on_surface.default.hex}};
+}
+.icon-grid .overview-tile:active,
+.grid-search-results .grid-search-result:active,
+.grid-search-results .overview-tile:active,
+.icon-grid .overview-tile:active:hover,
+.grid-search-results .grid-search-result:active:hover,
+.grid-search-results .overview-tile:active:hover,
+.icon-grid .overview-tile:active:focus,
+.grid-search-results .grid-search-result:active:focus,
+.grid-search-results .overview-tile:active:focus {
+  background-color: rgba({{colors.on_surface.default.red}}, {{colors.on_surface.default.green}}, {{colors.on_surface.default.blue}}, 0.1);
+  color: {{colors.on_surface.default.hex}};
+}
+.icon-grid .overview-tile:highlighted,
+.grid-search-results .grid-search-result:highlighted,
+.grid-search-results .overview-tile:highlighted,
+.icon-grid .overview-tile:selected,
+.grid-search-results .grid-search-result:selected,
+.grid-search-results .overview-tile:selected,
+.icon-grid .overview-tile:checked,
+.grid-search-results .grid-search-result:checked,
+.grid-search-results .overview-tile:checked,
+.icon-grid .overview-tile:selected:hover,
+.grid-search-results .grid-search-result:selected:hover,
+.grid-search-results .overview-tile:selected:hover,
+.icon-grid .overview-tile:selected:active,
+.grid-search-results .grid-search-result:selected:active,
+.grid-search-results .overview-tile:selected:active {
+  background-color: {{colors.secondary_container.default.hex}};
+  color: {{colors.on_secondary_container.default.hex}};
+}
+.icon-grid .overview-tile:insensitive,
+.grid-search-results .grid-search-result:insensitive,
+.grid-search-results .overview-tile:insensitive {
+  background-color: transparent;
+  color: rgba({{colors.on_surface.default.red}}, {{colors.on_surface.default.green}}, {{colors.on_surface.default.blue}}, 0.38); /* visual: disabled label at 38 % (List.ItemDisabledLabelTextOpacity) */
+}
+
+.app-folder .m3e-folder-preview {
+  border-radius: 9999px;
+}
+.icon-grid .app-grid-running-dot {
+  background-color: {{colors.primary.default.hex}};
+}
+/* Page dots (app grid, open folder) = the Pixel's PagerDots (SystemUI PagerDots.kt: 6 dp dot, current
+   page as a 12 dp pill, 4 dp between two, onSurfaceVariant, inactive at 0.5), lengths × 56/72. St cannot
+   stretch the current dot: pageIndicators.js sets no class on the current page, it puts the other pages at
+   scale 2/3 and opacity 128/255 (≈ 0.5, the Pixel's value). The dot therefore measures 7 px (current page, round instead
+   of a 9 × 5 pill) and 4.7 px on the other pages (6 dp × 56/72 = 4.7: the Pixel's size). */
+.page-indicator {
+  padding: 6px 1px 0; /* visual: 1 px on each side: 3 px between the current page and its neighbour (4 dp × 56/72), 4.3 px between two non-current pages; 6 px at the top like the original */
+}
+.page-indicator .page-indicator-icon {
+  width: 7px; /* visual: PagerDots 6 dp × 56/72 = 4.7 px at the 2/3 scale of the non-current pages (pageIndicators.js) */
+  height: 7px; /* visual: see width */
+  border-radius: 9999px; /* round dot (PagerDots: CircleShape) */
+  background-color: {{colors.on_surface_variant.default.hex}}; /* visual: PagerDots: onSurfaceVariant (0.5 on the non-current pages, opacity set by pageIndicators.js) */
+}
+/* Light overview: primary background (#overviewGroup), hence labels, state layers, running-app dots and
+   page indicators of the grid in on_primary (layers 8 / 10 / 10 %, disabled 38 %), closed folders included; the
+   open folder (.app-folder-dialog, same .icon-grid on its own background) has its own colours below. The list results
+   are on .search-section-content (surface_container_high): unchanged. The grid results are not: GridSearchResults
+   (ui/search.js) puts .grid-search-results straight in its .search-section, on the overview's background, so their
+   tiles take the grid's on_primary too (on_surface on primary read about 2:1); the selected result keeps its
+   secondary_container, restated after the layers so that a focused selected result stays selected (base order). */
+<* if {{ is_dark_mode }} *><* else *>
+.icon-grid .overview-tile,
+.grid-search-results .grid-search-result,
+.grid-search-results .overview-tile {
+  color: {{colors.on_primary.default.hex}};
+}
+.icon-grid .overview-tile:hover,
+.grid-search-results .grid-search-result:hover,
+.grid-search-results .overview-tile:hover {
+  background-color: rgba({{colors.on_primary.default.red}}, {{colors.on_primary.default.green}}, {{colors.on_primary.default.blue}}, 0.08);
+  color: {{colors.on_primary.default.hex}};
+}
+.icon-grid .overview-tile:focus,
+.grid-search-results .grid-search-result:focus,
+.grid-search-results .overview-tile:focus,
+.icon-grid .overview-tile:focus:hover,
+.grid-search-results .grid-search-result:focus:hover,
+.grid-search-results .overview-tile:focus:hover {
+  background-color: rgba({{colors.on_primary.default.red}}, {{colors.on_primary.default.green}}, {{colors.on_primary.default.blue}}, 0.1);
+  color: {{colors.on_primary.default.hex}};
+}
+.icon-grid .overview-tile:active,
+.grid-search-results .grid-search-result:active,
+.grid-search-results .overview-tile:active,
+.icon-grid .overview-tile:active:hover,
+.grid-search-results .grid-search-result:active:hover,
+.grid-search-results .overview-tile:active:hover,
+.icon-grid .overview-tile:active:focus,
+.grid-search-results .grid-search-result:active:focus,
+.grid-search-results .overview-tile:active:focus {
+  background-color: rgba({{colors.on_primary.default.red}}, {{colors.on_primary.default.green}}, {{colors.on_primary.default.blue}}, 0.1);
+  color: {{colors.on_primary.default.hex}};
+}
+.grid-search-results .grid-search-result:highlighted,
+.grid-search-results .overview-tile:highlighted,
+.grid-search-results .grid-search-result:selected,
+.grid-search-results .overview-tile:selected,
+.grid-search-results .grid-search-result:checked,
+.grid-search-results .overview-tile:checked {
+  background-color: {{colors.secondary_container.default.hex}};
+  color: {{colors.on_secondary_container.default.hex}};
+}
+.icon-grid .overview-tile:insensitive,
+.grid-search-results .grid-search-result:insensitive,
+.grid-search-results .overview-tile:insensitive {
+  color: rgba({{colors.on_primary.default.red}}, {{colors.on_primary.default.green}}, {{colors.on_primary.default.blue}}, 0.38);
+}
+.icon-grid .app-grid-running-dot,
+.page-indicator .page-indicator-icon {
+  background-color: {{colors.on_primary.default.hex}};
+}
+.search-statustext {
+  color: {{colors.on_primary.default.hex}};
+}
+/* Search spinner (ui/animation.js Spinner, an St.SpinnerContent drawn in its widget's foreground colour): the widget
+   has no class of its own and inherited on_surface from stage; its box (.search-statusbox) gives it on_primary. */
+.search-statusbox {
+  color: {{colors.on_primary.default.hex}};
+}
+.app-folder-dialog .icon-grid .overview-tile {
+  color: {{colors.on_surface.default.hex}};
+}
+.app-folder-dialog .icon-grid .overview-tile:hover {
+  background-color: rgba({{colors.on_surface.default.red}}, {{colors.on_surface.default.green}}, {{colors.on_surface.default.blue}}, 0.08);
+  color: {{colors.on_surface.default.hex}};
+}
+.app-folder-dialog .icon-grid .overview-tile:focus,
+.app-folder-dialog .icon-grid .overview-tile:focus:hover {
+  background-color: rgba({{colors.on_surface.default.red}}, {{colors.on_surface.default.green}}, {{colors.on_surface.default.blue}}, 0.1);
+  color: {{colors.on_surface.default.hex}};
+}
+.app-folder-dialog .icon-grid .overview-tile:active,
+.app-folder-dialog .icon-grid .overview-tile:active:hover,
+.app-folder-dialog .icon-grid .overview-tile:active:focus {
+  background-color: rgba({{colors.on_surface.default.red}}, {{colors.on_surface.default.green}}, {{colors.on_surface.default.blue}}, 0.1);
+  color: {{colors.on_surface.default.hex}};
+}
+.app-folder-dialog .icon-grid .overview-tile:insensitive {
+  color: rgba({{colors.on_surface.default.red}}, {{colors.on_surface.default.green}}, {{colors.on_surface.default.blue}}, 0.38);
+}
+.app-folder-dialog .icon-grid .app-grid-running-dot {
+  background-color: {{colors.primary.default.hex}};
+}
+.app-folder-dialog .page-indicator .page-indicator-icon {
+  background-color: {{colors.on_surface_variant.default.hex}}; /* visual: PagerDots : onSurfaceVariant */
+}
+<* endif *>
+.page-navigation-arrow,
+.app-folder-dialog .page-navigation-arrow {
+  border-radius: 9999px; /* round Tonal icon button (SmallIconButton.ContainerShapeRound), GNOME size kept */
+  background-color: {{colors.secondary_container.default.hex}};
+  color: {{colors.on_secondary_container.default.hex}};
+}
+.page-navigation-arrow > StIcon {
+  color: {{colors.on_secondary_container.default.hex}};
+}
+.page-navigation-arrow:hover,
+.app-folder-dialog .page-navigation-arrow:hover {
+  background-color: {{colors.secondary_container.default.hex}};
+  color: {{colors.on_secondary_container.default.hex}};
+  box-shadow: inset 0 0 0 100px rgba({{colors.on_secondary_container.default.red}}, {{colors.on_secondary_container.default.green}}, {{colors.on_secondary_container.default.blue}}, 0.08); /* on_secondary_container state layer at 8 % (State.HoverStateLayerOpacity) as a full inner shadow, St having only one background */
+}
+.page-navigation-arrow:active,
+.app-folder-dialog .page-navigation-arrow:active,
+.page-navigation-arrow:active:hover,
+.app-folder-dialog .page-navigation-arrow:active:hover {
+  background-color: {{colors.secondary_container.default.hex}};
+  color: {{colors.on_secondary_container.default.hex}};
+  box-shadow: inset 0 0 0 100px rgba({{colors.on_secondary_container.default.red}}, {{colors.on_secondary_container.default.green}}, {{colors.on_secondary_container.default.blue}}, 0.1); /* on_secondary_container state layer at 10 % (State.PressedStateLayerOpacity) as a full inner shadow, St having only one background */
+}
+.app-folder-dialog {
+  border: none;
+  border-radius: 22px;
+  background-color: {{colors.surface_container_high.default.hex}};
+  color: {{colors.on_surface.default.hex}};
+  box-shadow: 0 2px 8px rgba({{colors.shadow.default.red}}, {{colors.shadow.default.green}}, {{colors.shadow.default.blue}}, 0.43); /* Elevation level 3 shadow (Dialog.ContainerElevation = 6 dp); St draws one shadow: the one fitted to both layers of this level (contract/shadow_profile.py) */
+}
+.app-folder-dialog .folder-name-container .folder-name-label {
+  font-size: 18pt;
+  color: {{colors.on_surface.default.hex}};
+}
+/* Name field of the folder (visible while editing, in place of the title): the compact filled field (40,
+   component.field.compact-height; top corners 4, 1 dp indicator, 2 dp primary at focus: as the Hub task entry and the
+   filled field of the dialogs), instead of the Shell's 8 px rounded entry with its inset focus ring. The height is
+   that of the field, whatever the headline size: the footer (folders.js) is taller. */
+.app-folder-dialog .folder-name-container .folder-name-entry,
+.app-folder-dialog .folder-name-container .folder-name-entry:hover,
+.app-folder-dialog .folder-name-container .folder-name-entry:focus {
+  min-height: 39px;
+  padding: 0 12px;
+  border: 0 solid {{colors.on_surface_variant.default.hex}};
+  border-bottom-width: 1px;
+  border-radius: 4px 4px 0 0;
+  font-size: 18pt;
+  background-color: {{colors.surface_container_highest.default.hex}};
+  color: {{colors.on_surface.default.hex}};
+  caret-color: {{colors.primary.default.hex}};
+  selection-background-color: rgba({{colors.primary.default.red}}, {{colors.primary.default.green}}, {{colors.primary.default.blue}}, 0.4);
+  selected-color: {{colors.on_surface.default.hex}};
+  box-shadow: none !important; /* important: replaces the Shell focus ring (inset 2 px, !important) */
+}
+.app-folder-dialog .folder-name-container .folder-name-entry:hover {
+  border-color: {{colors.on_surface.default.hex}};
+}
+.app-folder-dialog .folder-name-container .folder-name-entry:focus {
+  min-height: 38px;
+  border-color: {{colors.primary.default.hex}};
+  border-bottom-width: 2px;
+}
+.app-folder-dialog .folder-name-container .folder-name-entry StLabel.hint-text {
+  color: {{colors.on_surface_variant.default.hex}};
+}
+.app-folder-dialog .icon-button {
+  padding: 8px;
+  border-radius: 9999px;
+  background-color: transparent;
+  color: {{colors.on_surface_variant.default.hex}};
+}
+.app-folder-dialog .icon-button:hover {
+  background-color: rgba({{colors.on_surface_variant.default.red}}, {{colors.on_surface_variant.default.green}}, {{colors.on_surface_variant.default.blue}}, 0.08);
+  color: {{colors.on_surface_variant.default.hex}};
+}
+.app-folder-dialog .icon-button:active,
+.app-folder-dialog .icon-button:active:hover,
+.app-folder-dialog .icon-button:active:focus {
+  border-radius: 6px;
+  background-color: rgba({{colors.on_surface_variant.default.red}}, {{colors.on_surface_variant.default.green}}, {{colors.on_surface_variant.default.blue}}, 0.1);
+  color: {{colors.on_surface_variant.default.hex}};
+}
+
+.app-folder-dialog-container.m3e-folder-layer {
+  padding: 0;
+}
+.app-folder-dialog.m3e-folder-panel {
+  background-color: transparent;
+  color: {{colors.on_secondary_container.default.hex}};
+  box-shadow: none;
+}
+.m3e-folder-backdrop {
+  border-radius: 22px;
+  background-color: {{colors.secondary_container.default.hex}};
+}
+.app-folder-dialog.m3e-folder-panel .icon-grid .overview-tile {
+  color: {{colors.on_secondary_container.default.hex}};
+}
+.app-folder-dialog.m3e-folder-panel .icon-grid .overview-tile:hover {
+  background-color: rgba({{colors.on_secondary_container.default.red}}, {{colors.on_secondary_container.default.green}}, {{colors.on_secondary_container.default.blue}}, 0.08);
+  color: {{colors.on_secondary_container.default.hex}};
+}
+.app-folder-dialog.m3e-folder-panel .icon-grid .overview-tile:focus,
+.app-folder-dialog.m3e-folder-panel .icon-grid .overview-tile:focus:hover {
+  background-color: rgba({{colors.on_secondary_container.default.red}}, {{colors.on_secondary_container.default.green}}, {{colors.on_secondary_container.default.blue}}, 0.1);
+  color: {{colors.on_secondary_container.default.hex}};
+}
+.app-folder-dialog.m3e-folder-panel .icon-grid .overview-tile:active,
+.app-folder-dialog.m3e-folder-panel .icon-grid .overview-tile:active:hover,
+.app-folder-dialog.m3e-folder-panel .icon-grid .overview-tile:active:focus {
+  background-color: rgba({{colors.on_secondary_container.default.red}}, {{colors.on_secondary_container.default.green}}, {{colors.on_secondary_container.default.blue}}, 0.1);
+  color: {{colors.on_secondary_container.default.hex}};
+}
+.app-folder-dialog.m3e-folder-panel .icon-grid .overview-tile:insensitive {
+  color: rgba({{colors.on_secondary_container.default.red}}, {{colors.on_secondary_container.default.green}}, {{colors.on_secondary_container.default.blue}}, 0.38);
+}
+.app-folder-dialog.m3e-folder-panel .folder-name-container .folder-name-label {
+  font-weight: normal;
+  color: {{colors.on_secondary_container.default.hex}};
+}
+.app-folder-dialog.m3e-folder-panel .page-indicator {
+  padding: 0;
+}
+.app-folder-dialog.m3e-folder-panel .page-indicator .page-indicator-icon {
+  background-color: {{colors.on_secondary_container.default.hex}};
+}
+.m3e-folder-page-arrow {
+  padding: 6px;
+  border-radius: 9999px;
+  background-color: transparent;
+  color: {{colors.on_secondary_container.default.hex}};
+}
+.m3e-folder-page-arrow StIcon {
+  icon-size: 20px;
+}
+.m3e-folder-page-arrow:hover {
+  background-color: rgba({{colors.on_secondary_container.default.red}}, {{colors.on_secondary_container.default.green}}, {{colors.on_secondary_container.default.blue}}, 0.08);
+}
+.m3e-folder-page-arrow:active {
+  background-color: rgba({{colors.on_secondary_container.default.red}}, {{colors.on_secondary_container.default.green}}, {{colors.on_secondary_container.default.blue}}, 0.1);
+}
+.m3e-folder-page-arrow:insensitive {
+  background-color: transparent;
+  color: rgba({{colors.on_secondary_container.default.red}}, {{colors.on_secondary_container.default.green}}, {{colors.on_secondary_container.default.blue}}, 0.38);
+}
+
+/* State transitions (hover, press, focus, selection): St cross-fades the old rendering into the new one (background, corners,
+   shadow; not the text or the icons of the children). */
+.icon-grid .overview-tile,
+.grid-search-results .grid-search-result,
+.page-navigation-arrow,
+.app-folder-dialog .icon-button {
+  transition-duration: 150ms;
+}

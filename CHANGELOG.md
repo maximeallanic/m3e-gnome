@@ -7,6 +7,12 @@ and the project uses [Semantic Versioning](https://semver.org/).
 
 ### Added
 
+- **One-line install.** `curl -fsSL https://raw.githubusercontent.com/maximeallanic/m3e-gnome/main/install.sh | bash`
+  downloads the release tarball pinned in the script (`RELEASE_VERSION`, `RELEASE_SHA256`, written by
+  `scripts/release.sh pin`), refuses it if its SHA-256 differs, and runs the installer it holds.
+- **`docs/patched-packages.md`**: what the theme does on stock GNOME 51 and what a patched GTK, libadwaita, Shell or
+  Mutter adds, with the forks that carry those patches. Nothing in this repository needs them.
+- **`scripts/sync-from-private.py`**: how the style sources are regenerated from the author's token sources.
 - **`extensions=` in the GDM `greeter.conf`.** Optional comma-separated list of extension UUIDs to enable on the login
   screen (`[org/gnome/shell] enabled-extensions`). The helper still installs and runs no user code: each extension must
   already be installed by root and be root-owned and not writable by others, with `gdm` in its `session-modes`, or
@@ -14,15 +20,26 @@ and the project uses [Semantic Versioning](https://semver.org/).
 
 ### Changed
 
+- **The style sheets are synced with the author's desktop** (about 1000 commits since 0.1.0): the Shell is 31 parts
+  instead of 21, and GTK 3, GTK 4 / libadwaita and the title-bar buttons are rebuilt from the same sources. GTK 4 is one
+  sheet, `m3e-gtk4.css`, with the springs written into it; the generated spring table `theme/motion` and the
+  `m3e-gtk4-*.css` parts are gone. The sheet that styles the lock and login screens is `80-lock-gdm.css`.
+- **Roboto replaces Google Sans Flex** as the interface font (variable font, SIL OFL 1.1, pinned by commit and SHA-256);
+  the title-bar font is Roboto at regular weight.
+- **The palette engine is the author's**: it adds the tinted surfaces (`surface_effect_N`) the sheets use and the terminal
+  colours of the Ptyxis palette. `tools/material-palette/lib.mjs` is gone; the tests moved to the tint module and to the
+  command line (the reference Pixel colours are still checked).
+- Companion extensions are built for GNOME Shell 51 (see m3e-gnome-extensions).
+- `dev/` (the benches and the stock Shell 50.5 reference sheets) is a snapshot taken at 0.1.0; it has not been ported
+  and checks sources that have since changed.
+
 - **GNOME Shell 51 for the lock and login screens and the GDM helper.** The helper's verified major is 51
   (`M3E_GDM_TESTED_MAJOR`); with 50 it left a machine upgraded to 51 on the stock login screen (`disabled: yes`), by
   design. The login rules follow the widgets of 51: the "login options" button (`.login-dialog-auth-menu-button`)
   that replaced the session menu, "Switch User…" as a labelled Filled tonal button, a prompt row that takes the
   height of its field (51 fixes it at `4em`, which squeezed the field to about 41 px), and the password field as an
   Outlined pill (44 px, as on the Android lock screen) that keeps its end for the Submit button 51 draws inside it,
-  in both reading directions. `TARGET_GNOME` is 51. Not ported in this change: the benches in `dev/`, the README
-  screenshots, and the companion extensions, which still declare Shell 50 at the pinned revision (Shell 51 does not
-  load them). GNOME Shell 50 users stay on 0.1.0. See `docs/gdm.md` and `docs/compatibility.md`.
+  in both reading directions. `TARGET_GNOME` is 51. GNOME Shell 50 users stay on 0.1.0. See `docs/gdm.md` and `docs/compatibility.md`.
 - **Scalable cursors on the login screen.** GNOME Shell 51 reads cursors only from
   `icons/<theme>/cursors_scalable/<cursor>/metadata.json` and its SVG frames (no Xcursor fallback), so a cursor theme
   that has them is now handed to the greeter with them. The root helper accepted no such file (`./install.sh --gdm`

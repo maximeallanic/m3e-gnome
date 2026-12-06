@@ -51,7 +51,7 @@ def copy_overrides(css, overrides):
     for p in sources:
         shutil.copy(p, css / p.name)
     # Chrome-only matugen output imported by window-buttons-gtk4.css: meaningless here, an empty file.
-    (css / "chrome-dark-gtk4.css").write_text("", encoding="utf-8")
+    (css / "chrome-gtk4.css").write_text("", encoding="utf-8")
 
 
 def stage_theme(stage, palette, base_theme):

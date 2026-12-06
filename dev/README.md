@@ -1,5 +1,9 @@
 # dev/: test benches and reference data
 
+> Snapshot of the bench kit of 0.1.0 (GNOME Shell 50.5). The sheets in `theme/` are now generated from token sources that are
+> not published, so the checks below that compare sheets with `reference/m3e-tokens.json` and the style benches have not
+> been ported and do not apply to them. `screenshots/` and `m3e-bench/render_theme.py` are in use (on stock GNOME 51).
+
 Everything here checks the theme (`theme/`) against Material 3 Expressive references. Nothing here is installed or
 shipped. All tools write only under their own output directory (default `dev/out/`, git-ignored; override with
 `M3E_BENCH_OUT`), never into `~/.config`, `~/.themes` or the real dconf.

@@ -54,106 +54,161 @@ input_path  = "~/.config/m3e-gnome/shell/00-base.css"
 output_path = "~/.cache/m3e-gnome/shell/00-base.css"
 index = 10
 
+[templates.shell-01-stage]
+input_path  = "~/.config/m3e-gnome/shell/01-stage.css"
+output_path = "~/.cache/m3e-gnome/shell/01-stage.css"
+index = 11
+
 [templates.shell-10-top-bar]
 input_path  = "~/.config/m3e-gnome/shell/10-top-bar.css"
 output_path = "~/.cache/m3e-gnome/shell/10-top-bar.css"
-index = 11
-
-[templates.shell-11-menus]
-input_path  = "~/.config/m3e-gnome/shell/11-menus.css"
-output_path = "~/.cache/m3e-gnome/shell/11-menus.css"
 index = 12
 
-[templates.shell-20-quick-settings-panel-tiles]
-input_path  = "~/.config/m3e-gnome/shell/20-quick-settings-panel-tiles.css"
-output_path = "~/.cache/m3e-gnome/shell/20-quick-settings-panel-tiles.css"
+[templates.shell-12-top-bar-2]
+input_path  = "~/.config/m3e-gnome/shell/12-top-bar-2.css"
+output_path = "~/.cache/m3e-gnome/shell/12-top-bar-2.css"
 index = 13
 
-[templates.shell-21-quick-settings-sliders-buttons]
-input_path  = "~/.config/m3e-gnome/shell/21-quick-settings-sliders-buttons.css"
-output_path = "~/.cache/m3e-gnome/shell/21-quick-settings-sliders-buttons.css"
+[templates.shell-20-menus]
+input_path  = "~/.config/m3e-gnome/shell/20-menus.css"
+output_path = "~/.cache/m3e-gnome/shell/20-menus.css"
 index = 14
 
-[templates.shell-22-switches-checkboxes]
-input_path  = "~/.config/m3e-gnome/shell/22-switches-checkboxes.css"
-output_path = "~/.cache/m3e-gnome/shell/22-switches-checkboxes.css"
+[templates.shell-30-quick-settings-panel]
+input_path  = "~/.config/m3e-gnome/shell/30-quick-settings-panel.css"
+output_path = "~/.cache/m3e-gnome/shell/30-quick-settings-panel.css"
 index = 15
 
-[templates.shell-30-calendar]
-input_path  = "~/.config/m3e-gnome/shell/30-calendar.css"
-output_path = "~/.cache/m3e-gnome/shell/30-calendar.css"
+[templates.shell-31-quick-settings-tiles]
+input_path  = "~/.config/m3e-gnome/shell/31-quick-settings-tiles.css"
+output_path = "~/.cache/m3e-gnome/shell/31-quick-settings-tiles.css"
 index = 16
 
-[templates.shell-31-notifications]
-input_path  = "~/.config/m3e-gnome/shell/31-notifications.css"
-output_path = "~/.cache/m3e-gnome/shell/31-notifications.css"
+[templates.shell-32-sliders]
+input_path  = "~/.config/m3e-gnome/shell/32-sliders.css"
+output_path = "~/.cache/m3e-gnome/shell/32-sliders.css"
 index = 17
 
-[templates.shell-40-overview-search]
-input_path  = "~/.config/m3e-gnome/shell/40-overview-search.css"
-output_path = "~/.cache/m3e-gnome/shell/40-overview-search.css"
+[templates.shell-33-tile-menu]
+input_path  = "~/.config/m3e-gnome/shell/33-tile-menu.css"
+output_path = "~/.cache/m3e-gnome/shell/33-tile-menu.css"
 index = 18
 
-[templates.shell-41-app-grid]
-input_path  = "~/.config/m3e-gnome/shell/41-app-grid.css"
-output_path = "~/.cache/m3e-gnome/shell/41-app-grid.css"
+[templates.shell-34-system-buttons]
+input_path  = "~/.config/m3e-gnome/shell/34-system-buttons.css"
+output_path = "~/.cache/m3e-gnome/shell/34-system-buttons.css"
 index = 19
 
-[templates.shell-42-app-folder-window-previews]
-input_path  = "~/.config/m3e-gnome/shell/42-app-folder-window-previews.css"
-output_path = "~/.cache/m3e-gnome/shell/42-app-folder-window-previews.css"
+[templates.shell-35-switches]
+input_path  = "~/.config/m3e-gnome/shell/35-switches.css"
+output_path = "~/.cache/m3e-gnome/shell/35-switches.css"
 index = 20
 
-[templates.shell-43-overview-light]
-input_path  = "~/.config/m3e-gnome/shell/43-overview-light.css"
-output_path = "~/.cache/m3e-gnome/shell/43-overview-light.css"
+[templates.shell-36-background-apps]
+input_path  = "~/.config/m3e-gnome/shell/36-background-apps.css"
+output_path = "~/.cache/m3e-gnome/shell/36-background-apps.css"
 index = 21
 
-[templates.shell-50-dialogs]
-input_path  = "~/.config/m3e-gnome/shell/50-dialogs.css"
-output_path = "~/.cache/m3e-gnome/shell/50-dialogs.css"
+[templates.shell-40-calendar]
+input_path  = "~/.config/m3e-gnome/shell/40-calendar.css"
+output_path = "~/.cache/m3e-gnome/shell/40-calendar.css"
 index = 22
 
-[templates.shell-51-osd-switcher-tooltips]
-input_path  = "~/.config/m3e-gnome/shell/51-osd-switcher-tooltips.css"
-output_path = "~/.cache/m3e-gnome/shell/51-osd-switcher-tooltips.css"
+[templates.shell-41-world-clocks-weather]
+input_path  = "~/.config/m3e-gnome/shell/41-world-clocks-weather.css"
+output_path = "~/.cache/m3e-gnome/shell/41-world-clocks-weather.css"
 index = 23
 
-[templates.shell-60-lock-login]
-input_path  = "~/.config/m3e-gnome/shell/60-lock-login.css"
-output_path = "~/.cache/m3e-gnome/shell/60-lock-login.css"
+[templates.shell-50-notifications]
+input_path  = "~/.config/m3e-gnome/shell/50-notifications.css"
+output_path = "~/.cache/m3e-gnome/shell/50-notifications.css"
 index = 24
 
-[templates.shell-61-lock-notifications-top-bar]
-input_path  = "~/.config/m3e-gnome/shell/61-lock-notifications-top-bar.css"
-output_path = "~/.cache/m3e-gnome/shell/61-lock-notifications-top-bar.css"
+[templates.shell-60-overview-search]
+input_path  = "~/.config/m3e-gnome/shell/60-overview-search.css"
+output_path = "~/.cache/m3e-gnome/shell/60-overview-search.css"
 index = 25
 
-[templates.shell-70-screenshot]
-input_path  = "~/.config/m3e-gnome/shell/70-screenshot.css"
-output_path = "~/.cache/m3e-gnome/shell/70-screenshot.css"
+[templates.shell-61-search-results]
+input_path  = "~/.config/m3e-gnome/shell/61-search-results.css"
+output_path = "~/.cache/m3e-gnome/shell/61-search-results.css"
 index = 26
 
-[templates.shell-80-keyboard]
-input_path  = "~/.config/m3e-gnome/shell/80-keyboard.css"
-output_path = "~/.cache/m3e-gnome/shell/80-keyboard.css"
+[templates.shell-62-app-grid]
+input_path  = "~/.config/m3e-gnome/shell/62-app-grid.css"
+output_path = "~/.cache/m3e-gnome/shell/62-app-grid.css"
 index = 27
 
-[templates.shell-90-flat-surfaces]
-input_path  = "~/.config/m3e-gnome/shell/90-flat-surfaces.css"
-output_path = "~/.cache/m3e-gnome/shell/90-flat-surfaces.css"
+[templates.shell-63-window-previews]
+input_path  = "~/.config/m3e-gnome/shell/63-window-previews.css"
+output_path = "~/.cache/m3e-gnome/shell/63-window-previews.css"
 index = 28
 
-[templates.shell-91-panel-surface]
-input_path  = "~/.config/m3e-gnome/shell/91-panel-surface.css"
-output_path = "~/.cache/m3e-gnome/shell/91-panel-surface.css"
+[templates.shell-64-overview-dash]
+input_path  = "~/.config/m3e-gnome/shell/64-overview-dash.css"
+output_path = "~/.cache/m3e-gnome/shell/64-overview-dash.css"
 index = 29
+
+[templates.shell-70-dialogs]
+input_path  = "~/.config/m3e-gnome/shell/70-dialogs.css"
+output_path = "~/.cache/m3e-gnome/shell/70-dialogs.css"
+index = 30
+
+[templates.shell-71-osd]
+input_path  = "~/.config/m3e-gnome/shell/71-osd.css"
+output_path = "~/.cache/m3e-gnome/shell/71-osd.css"
+index = 31
+
+[templates.shell-72-alt-tab-workspaces]
+input_path  = "~/.config/m3e-gnome/shell/72-alt-tab-workspaces.css"
+output_path = "~/.cache/m3e-gnome/shell/72-alt-tab-workspaces.css"
+index = 32
+
+[templates.shell-73-tooltips]
+input_path  = "~/.config/m3e-gnome/shell/73-tooltips.css"
+output_path = "~/.cache/m3e-gnome/shell/73-tooltips.css"
+index = 33
+
+[templates.shell-80-lock-gdm]
+input_path  = "~/.config/m3e-gnome/shell/80-lock-gdm.css"
+output_path = "~/.cache/m3e-gnome/shell/80-lock-gdm.css"
+index = 34
+
+[templates.shell-81-screenshot]
+input_path  = "~/.config/m3e-gnome/shell/81-screenshot.css"
+output_path = "~/.cache/m3e-gnome/shell/81-screenshot.css"
+index = 35
+
+[templates.shell-82-osk]
+input_path  = "~/.config/m3e-gnome/shell/82-osk.css"
+output_path = "~/.cache/m3e-gnome/shell/82-osk.css"
+index = 36
+
+[templates.shell-83-lock-screen]
+input_path  = "~/.config/m3e-gnome/shell/83-lock-screen.css"
+output_path = "~/.cache/m3e-gnome/shell/83-lock-screen.css"
+index = 37
+
+[templates.shell-86-state-feedback]
+input_path  = "~/.config/m3e-gnome/shell/86-state-feedback.css"
+output_path = "~/.cache/m3e-gnome/shell/86-state-feedback.css"
+index = 38
+
+[templates.shell-87-focus-ring]
+input_path  = "~/.config/m3e-gnome/shell/87-focus-ring.css"
+output_path = "~/.cache/m3e-gnome/shell/87-focus-ring.css"
+index = 39
+
+[templates.shell-90-extensions-provisional]
+input_path  = "~/.config/m3e-gnome/shell/90-extensions-provisional.css"
+output_path = "~/.cache/m3e-gnome/shell/90-extensions-provisional.css"
+index = 40
 
 [templates.shell-99-no-bold]
 input_path  = "~/.config/m3e-gnome/shell/99-no-bold.css"
 output_path = "~/.cache/m3e-gnome/shell/99-no-bold.css"
-index = 30
-post_hook = 'mkdir -p "$HOME/.themes/M3E-Shell/gnome-shell" && cat "$HOME/.cache/m3e-gnome/shell/00-base.css" "$HOME/.cache/m3e-gnome/shell/10-top-bar.css" "$HOME/.cache/m3e-gnome/shell/11-menus.css" "$HOME/.cache/m3e-gnome/shell/20-quick-settings-panel-tiles.css" "$HOME/.cache/m3e-gnome/shell/21-quick-settings-sliders-buttons.css" "$HOME/.cache/m3e-gnome/shell/22-switches-checkboxes.css" "$HOME/.cache/m3e-gnome/shell/30-calendar.css" "$HOME/.cache/m3e-gnome/shell/31-notifications.css" "$HOME/.cache/m3e-gnome/shell/40-overview-search.css" "$HOME/.cache/m3e-gnome/shell/41-app-grid.css" "$HOME/.cache/m3e-gnome/shell/42-app-folder-window-previews.css" "$HOME/.cache/m3e-gnome/shell/43-overview-light.css" "$HOME/.cache/m3e-gnome/shell/50-dialogs.css" "$HOME/.cache/m3e-gnome/shell/51-osd-switcher-tooltips.css" "$HOME/.cache/m3e-gnome/shell/60-lock-login.css" "$HOME/.cache/m3e-gnome/shell/61-lock-notifications-top-bar.css" "$HOME/.cache/m3e-gnome/shell/70-screenshot.css" "$HOME/.cache/m3e-gnome/shell/80-keyboard.css" "$HOME/.cache/m3e-gnome/shell/90-flat-surfaces.css" "$HOME/.cache/m3e-gnome/shell/91-panel-surface.css" "$HOME/.cache/m3e-gnome/shell/99-no-bold.css" > "$HOME/.themes/M3E-Shell/gnome-shell/gnome-shell.css"'
+index = 41
+post_hook = 'mkdir -p "$HOME/.themes/M3E-Shell/gnome-shell" && cat "$HOME/.cache/m3e-gnome/shell/00-base.css" "$HOME/.cache/m3e-gnome/shell/01-stage.css" "$HOME/.cache/m3e-gnome/shell/10-top-bar.css" "$HOME/.cache/m3e-gnome/shell/12-top-bar-2.css" "$HOME/.cache/m3e-gnome/shell/20-menus.css" "$HOME/.cache/m3e-gnome/shell/30-quick-settings-panel.css" "$HOME/.cache/m3e-gnome/shell/31-quick-settings-tiles.css" "$HOME/.cache/m3e-gnome/shell/32-sliders.css" "$HOME/.cache/m3e-gnome/shell/33-tile-menu.css" "$HOME/.cache/m3e-gnome/shell/34-system-buttons.css" "$HOME/.cache/m3e-gnome/shell/35-switches.css" "$HOME/.cache/m3e-gnome/shell/36-background-apps.css" "$HOME/.cache/m3e-gnome/shell/40-calendar.css" "$HOME/.cache/m3e-gnome/shell/41-world-clocks-weather.css" "$HOME/.cache/m3e-gnome/shell/50-notifications.css" "$HOME/.cache/m3e-gnome/shell/60-overview-search.css" "$HOME/.cache/m3e-gnome/shell/61-search-results.css" "$HOME/.cache/m3e-gnome/shell/62-app-grid.css" "$HOME/.cache/m3e-gnome/shell/63-window-previews.css" "$HOME/.cache/m3e-gnome/shell/64-overview-dash.css" "$HOME/.cache/m3e-gnome/shell/70-dialogs.css" "$HOME/.cache/m3e-gnome/shell/71-osd.css" "$HOME/.cache/m3e-gnome/shell/72-alt-tab-workspaces.css" "$HOME/.cache/m3e-gnome/shell/73-tooltips.css" "$HOME/.cache/m3e-gnome/shell/80-lock-gdm.css" "$HOME/.cache/m3e-gnome/shell/81-screenshot.css" "$HOME/.cache/m3e-gnome/shell/82-osk.css" "$HOME/.cache/m3e-gnome/shell/83-lock-screen.css" "$HOME/.cache/m3e-gnome/shell/86-state-feedback.css" "$HOME/.cache/m3e-gnome/shell/87-focus-ring.css" "$HOME/.cache/m3e-gnome/shell/90-extensions-provisional.css" "$HOME/.cache/m3e-gnome/shell/99-no-bold.css" > "$HOME/.themes/M3E-Shell/gnome-shell/gnome-shell.css"'
 
 # --- Extensions stylesheet ---------------------------------------------------------------------------------------
 # Loaded as an EXTENSION stylesheet by the m3e-extensions extension (m3e-extensions@maximeallanic.github.io), which
@@ -224,6 +279,6 @@ index = 72
 [templates.chrome-dark]
 # Chrome: toolbar and active tab in dark-mode colours even with a light theme (".dark" roles). Imported at the top of
 # window-buttons-gtk4.css; Chrome only rereads GTK CSS when restarted.
-input_path  = "~/.config/m3e-gnome/overrides/chrome-dark-gtk4.template"
-output_path = "~/.config/m3e-gnome/overrides/chrome-dark-gtk4.css"
+input_path  = "~/.config/m3e-gnome/overrides/chrome-gtk4.template"
+output_path = "~/.config/m3e-gnome/overrides/chrome-gtk4.css"
 index = 73

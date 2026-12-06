@@ -1,0 +1,43 @@
+/* == Window previews == */
+
+.window-caption {
+  min-width: 0;
+  min-height: 20px; /* one Label large line: 20 + 2 x 6 = 32 dp */
+  padding: 6px 12px;
+  border: none;
+  border-radius: 9999px;
+  background-color: {{colors.surface_container_high.default.hex}};
+  color: {{colors.on_surface.default.hex}};
+  box-shadow: none;
+  font-size: 10.5pt;
+  font-weight: 500;
+}
+.window-close {
+  width: 24px;
+  height: 24px;
+  padding: 8px;
+  border: none;
+  border-radius: 9999px;
+  background-color: {{colors.secondary_container.default.hex}};
+  color: {{colors.on_secondary_container.default.hex}};
+  box-shadow: none;
+}
+.window-close StIcon {
+  icon-size: 24px;
+}
+.window-close:hover {
+  background-color: {{colors.secondary_container.default.hex}};
+  box-shadow: inset 0 0 0 100px rgba({{colors.on_secondary_container.default.red}}, {{colors.on_secondary_container.default.green}}, {{colors.on_secondary_container.default.blue}}, 0.08); /* on_secondary_container state layer at 8 % (State.HoverStateLayerOpacity) as a full inner shadow, St having only one background */
+}
+.window-close:active,
+.window-close:active:hover {
+  border-radius: 6px;
+  background-color: {{colors.secondary_container.default.hex}};
+  box-shadow: inset 0 0 0 100px rgba({{colors.on_secondary_container.default.red}}, {{colors.on_secondary_container.default.green}}, {{colors.on_secondary_container.default.blue}}, 0.1); /* on_secondary_container state layer at 10 % (State.PressedStateLayerOpacity) as a full inner shadow, St having only one background */
+}
+
+/* State transitions (hover, press, focus, selection): St cross-fades the old rendering into the new one (background, corners,
+   shadow; not the text or the icons of the children). */
+.window-close {
+  transition-duration: 150ms;
+}

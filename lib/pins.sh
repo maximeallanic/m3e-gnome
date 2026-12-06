@@ -22,12 +22,13 @@ MATERIA_REV=10d30e9a01af4dec6a9cf94317c9536fec5a24f4        # 2020-05-30
 EXT_URL=https://github.com/maximeallanic/m3e-gnome-extensions.git
 EXT_REV=9f8f5f47866e619a876522a75a16146b721157bb
 
-# Google Sans Flex (SIL OFL 1.1) from google/fonts.
-GSF_BASE=https://raw.githubusercontent.com/google/fonts/a0e3dbcdc3a3ecfafff3f071159ae0221628922d/ofl/googlesansflex
-GSF_FILE='GoogleSansFlex[GRAD,ROND,opsz,slnt,wdth,wght].ttf'
-GSF_URL_NAME='GoogleSansFlex%5BGRAD%2CROND%2Copsz%2Cslnt%2Cwdth%2Cwght%5D.ttf'
-GSF_SHA256=c31a482fbecbf2e07e6890134d20078723aadf732c9b9c6c9a44f86f8265b6fe
-GSF_OFL_SHA256=fc13d69f63e36d284b6e383d4d1463d8ad404f0aa065e57cf961252d51063137
+# Roboto, variable font (SIL OFL 1.1) from google/fonts.
+FONT_BASE=https://raw.githubusercontent.com/google/fonts/1c627bfa375fc51cf86fabeca4f6e08a95f0aa5c/ofl/roboto
+FONT_FILE='Roboto[wdth,wght].ttf'
+FONT_URL_NAME='Roboto%5Bwdth%2Cwght%5D.ttf'
+FONT_SHA256=d7598e12c5dbef095ff8272cfc55da0250bd07fbdecbac8a530b9b277872a134
+FONT_OFL_SHA256=061402327a96aadb0bfb694a960ed289ecd38d383e396243831ab81feb109c41
+FONT_DIRNAME=RobotoVariable
 
 # matugen (GPL-2.0): template engine. Release binaries exist for x86_64 only; other architectures build from source
 # (cargo install matugen --version "$MATUGEN_VERSION" --locked). Versions >= MATUGEN_MIN_VERSION (same major) are

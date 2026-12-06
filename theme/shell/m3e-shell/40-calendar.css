@@ -1,0 +1,185 @@
+/* == Calendar == */
+/* Clock menu (.datemenu-popover: calendar, cards, notification list) = container of the modal Date
+   picker: Extra large corners (the menu base sets 16 dp); surface_container background from the menu base and the quick
+   settings panel, and not DatePickerModal.ContainerColor (surface_container_high): in light mode, the Filled cards
+   (surface_container_highest) barely stood out from it (visual). Calendar
+   (.calendar) = grid of the Date picker: round 40 dp days in 48 cells (date-pickers image 14), labels
+   Body large on_surface, on_surface layer on hover and when pressed; today = selected date of the Date picker,
+   filled primary (spec §3; the DateToday* tokens describe an outline, kept for the chosen day that is not
+   today); days outside the month dimmed; weekend like the other days (no grey). Header (day
+   button, .datemenu-today-button) = header of the Date picker: day in Label large, date in Headline large, both
+   on_surface_variant. Previous / next month = Standard icon buttons Small. Focus: !important ring of the
+   original sheet (box-shadow, GNOME accent), no drawable focus layer. */
+.popup-menu-content.datemenu-popover {
+  padding: 12px; /* visual: 12 here + 4 of the original sheet's #calendarArea = 16 px from the menu's edges (measured, scenario calendar-geometry); the Date picker's 12 dp (date-pickers image 14) is a decision waiting: docs/decisions-a-valider.md 2026-11-25 */
+  border-radius: 22px;
+  background-color: {{colors.surface.default.hex}}; /* the bubble, see 30-quick-settings-panel.css: its cards (surface.bubble-card) stand out on it */
+  box-shadow: 0 2px 8px rgba({{colors.shadow.default.red}}, {{colors.shadow.default.green}}, {{colors.shadow.default.blue}}, 0.43); 
+}
+.datemenu-today-button,
+.datemenu-today-button:focus {
+  padding: 8px 12px; /* visual: header of the Date picker aligned on the grid (12 dp from the edge), 8 dp at the top and the bottom */
+  border-radius: 9px;
+  background-color: transparent;
+  color: {{colors.on_surface_variant.default.hex}};
+}
+.datemenu-today-button:hover {
+  background-color: rgba({{colors.on_surface_variant.default.red}}, {{colors.on_surface_variant.default.green}}, {{colors.on_surface_variant.default.blue}}, 0.08);
+  color: {{colors.on_surface_variant.default.hex}};
+}
+.datemenu-today-button:active,
+.datemenu-today-button:active:hover {
+  background-color: rgba({{colors.on_surface_variant.default.red}}, {{colors.on_surface_variant.default.green}}, {{colors.on_surface_variant.default.blue}}, 0.1);
+  color: {{colors.on_surface_variant.default.hex}};
+}
+.datemenu-today-button .day-label {
+  font-size: 10.5pt;
+  color: {{colors.on_surface_variant.default.hex}};
+}
+.datemenu-today-button .date-label {
+  font-size: 24pt;
+  color: {{colors.on_surface_variant.default.hex}};
+}
+/* Month: text only (the original sheet makes it a badge). Its colour is set !important by the original
+   sheet: taken over by the extension sheet (m3e-extensions-template.css, Shell origin block). */
+.calendar .calendar-month-header .calendar-month-label,
+.calendar .calendar-month-header .calendar-month-label:hover,
+.calendar .calendar-month-header .calendar-month-label:focus {
+  font-size: 10.5pt;
+  background-color: transparent;
+  box-shadow: none;
+}
+.calendar .calendar-month-header .pager-button {
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border-radius: 9999px;
+  background-color: transparent;
+  box-shadow: none;
+  color: {{colors.on_surface_variant.default.hex}};
+}
+.calendar .calendar-month-header .pager-button StIcon {
+  icon-size: 24px;
+}
+.calendar .calendar-month-header .pager-button:hover {
+  background-color: rgba({{colors.on_surface_variant.default.red}}, {{colors.on_surface_variant.default.green}}, {{colors.on_surface_variant.default.blue}}, 0.08);
+  color: {{colors.on_surface_variant.default.hex}};
+}
+.calendar .calendar-month-header .pager-button:focus {
+  background-color: rgba({{colors.on_surface_variant.default.red}}, {{colors.on_surface_variant.default.green}}, {{colors.on_surface_variant.default.blue}}, 0.1);
+  color: {{colors.on_surface_variant.default.hex}};
+}
+.calendar .calendar-month-header .pager-button:active,
+.calendar .calendar-month-header .pager-button:active:hover {
+  border-radius: 6px;
+  background-color: rgba({{colors.on_surface_variant.default.red}}, {{colors.on_surface_variant.default.green}}, {{colors.on_surface_variant.default.blue}}, 0.1);
+  color: {{colors.on_surface_variant.default.hex}};
+}
+.calendar .calendar-day-heading {
+  margin: 4px; /* visual: 48 dp cell around the 40 day (date-pickers image 14) */
+  padding: 0;
+  font-size: 12pt;
+  background-color: transparent;
+  color: {{colors.on_surface.default.hex}};
+}
+.calendar .calendar-week-number {
+  font-feature-settings: "tnum"; /* the week numbers form a column (TYP-13) */
+  background-color: transparent;
+  color: {{colors.on_surface_variant.default.hex}};
+}
+.calendar .calendar-day {
+  width: 40px;
+  height: auto; /* the stock sheet's 3em would fix it again */
+  min-height: 40px; /* a minimum: the day's number follows the text scaling factor (D4) */
+  margin: 4px; /* visual: 48 dp cell around the 40 day (date-pickers image 14) */
+  padding: 0;
+  border-radius: 9999px;
+  font-size: 12pt;
+  background-color: transparent;
+  box-shadow: none;
+  color: {{colors.on_surface.default.hex}};
+}
+.calendar .calendar-day.calendar-weekend {
+  color: {{colors.on_surface.default.hex}};
+}
+.calendar .calendar-day.calendar-other-month,
+.calendar .calendar-day.calendar-other-month.calendar-weekend {
+  color: rgba({{colors.on_surface.default.red}}, {{colors.on_surface.default.green}}, {{colors.on_surface.default.blue}}, 0.38); /* visual: days outside the month dimmed (date-pickers image 03), opacity of the disabled labels (List.ItemDisabledLabelTextOpacity) */
+}
+.calendar .calendar-day:hover {
+  background-color: rgba({{colors.on_surface.default.red}}, {{colors.on_surface.default.green}}, {{colors.on_surface.default.blue}}, 0.08);
+  color: {{colors.on_surface.default.hex}};
+}
+.calendar .calendar-day:focus {
+  background-color: rgba({{colors.on_surface.default.red}}, {{colors.on_surface.default.green}}, {{colors.on_surface.default.blue}}, 0.1);
+  color: {{colors.on_surface.default.hex}};
+}
+.calendar .calendar-day:active,
+.calendar .calendar-day:active:hover {
+  background-color: rgba({{colors.on_surface.default.red}}, {{colors.on_surface.default.green}}, {{colors.on_surface.default.blue}}, 0.1);
+  color: {{colors.on_surface.default.hex}};
+}
+/* Selected day (other than today): 1 dp primary outline, primary label (DateToday*).
+   The outline is a border: St paints an inset shadow only through its cairo prerender, which a transparent day without
+   border never gets (st-theme-node-drawing.c, st_theme_node_maybe_prerender_background), so the ring was invisible at
+   rest (bench cal-jour-choisi, 2026-10-09). St adds the border to the box: the content shrinks by it and the day keeps
+   its 40 dp. */
+.calendar .calendar-day:selected,
+.calendar .calendar-day:selected:hover {
+  width: 38px;
+  min-height: 38px;
+  border: 1px solid {{colors.primary.default.hex}};
+  background-color: transparent;
+  box-shadow: none;
+  color: {{colors.primary.default.hex}};
+}
+.calendar .calendar-day:selected:hover {
+  background-color: rgba({{colors.primary.default.red}}, {{colors.primary.default.green}}, {{colors.primary.default.blue}}, 0.08);
+}
+/* Today: filled primary, on_primary label. The original sheet forces the GNOME accent (white) on the label with
+   !important: marked !important exception, the only exception to the sheet's rule along with the event dot. */
+.calendar .calendar-day.calendar-today,
+.calendar .calendar-day.calendar-today:selected,
+.calendar .calendar-day.calendar-today:focus {
+  width: 40px; /* today selected: no outline, full size (see :selected) */
+  min-height: 40px;
+  border-width: 0;
+  background-color: {{colors.primary.default.hex}};
+  box-shadow: none;
+  color: {{colors.on_primary.default.hex}} !important; /* important: the original sheet sets "color: -st-accent-fg-color !important" (white) on the current day, whose label is a ClutterText without a style node; an !important of the theme sheet comes before the original's (ruling of task 6) */
+}
+.calendar .calendar-day.calendar-today:hover,
+.calendar .calendar-day.calendar-today:selected:hover {
+  background-color: {{colors.primary.default.hex}};
+  box-shadow: inset 0 0 0 100px rgba({{colors.on_primary.default.red}}, {{colors.on_primary.default.green}}, {{colors.on_primary.default.blue}}, 0.08); /* on_primary state layer at 8 % (State.HoverStateLayerOpacity) as a full inner shadow, St having only one background */
+  color: {{colors.on_primary.default.hex}} !important; /* important: the original sheet sets "color: -st-accent-fg-color !important" (white) on the current day, whose label is a ClutterText without a style node; an !important of the theme sheet comes before the original's (ruling of task 6) */
+}
+.calendar .calendar-day.calendar-today:active,
+.calendar .calendar-day.calendar-today:active:hover {
+  background-color: {{colors.primary.default.hex}};
+  box-shadow: inset 0 0 0 100px rgba({{colors.on_primary.default.red}}, {{colors.on_primary.default.green}}, {{colors.on_primary.default.blue}}, 0.1); /* on_primary state layer at 10 % (State.PressedStateLayerOpacity) as a full inner shadow, St having only one background */
+  color: {{colors.on_primary.default.hex}} !important; /* important: the original sheet sets "color: -st-accent-fg-color !important" (white) on the current day, whose label is a ClutterText without a style node; an !important of the theme sheet comes before the original's (ruling of task 6) */
+}
+/* "Day with events" dot: the original sheet sets a fixed white SVG (calendar-today.svg), invisible on the
+   light surface of light mode, not dimmed on the days outside the month, and forces it (!important) on the current day,
+   unreadable on the light primary of dark mode. Dots rendered by matugen in the colours of the day's label (entries
+   point-evenement* of config.toml, assets folder of the theme): on_surface, on_surface at 38 % outside the month, on_primary
+   on the current day. */
+.calendar .calendar-day.calendar-day-with-events {
+  background-image: url("assets/point-evenement.svg");
+}
+.calendar .calendar-day.calendar-other-month.calendar-day-with-events {
+  background-image: url("assets/point-evenement-estompe.svg");
+}
+.calendar .calendar-day.calendar-today.calendar-day-with-events {
+  background-image: url("assets/point-evenement-aujourdhui.svg") !important; /* important: the original sheet sets with !important the white dot on the current day, unreadable on the light primary of dark mode */
+}
+
+/* State transitions (hover, press, focus, selection): St cross-fades the old rendering into the new one (background, corners,
+   shadow; not the text or the icons of the children). */
+.calendar .calendar-day,
+.calendar .calendar-month-header .calendar-month-label,
+.calendar .calendar-month-header .pager-button,
+.datemenu-today-button {
+  transition-duration: 150ms; /* the month label too: its focus ring (87-focus-ring.css) fades as the neighbouring buttons' (audit 2026-11-25: 0 ms before) */
+}

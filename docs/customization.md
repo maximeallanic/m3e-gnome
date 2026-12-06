@@ -118,10 +118,11 @@ To allow bold again, remove the `no-bold-*.css` imports from `~/.config/gtk-3.0/
 
 ## Design tokens
 
-Every number in the M3E stylesheets either cites a Material 3 token in a comment (for example
-`/* Switch.TrackWidth */`) or carries `M3E-visual: <reason>`. The token table is `dev/reference/m3e-tokens.json`
-(from AndroidX) and `dev/m3e-bench/verify_tokens.py` checks the sources against it. Spring values for GTK are in
-`theme/motion/gtk/` and are generated, not edited by hand. See [development](development.md).
+The M3E stylesheets are generated from design tokens (Material 3 and its Expressive additions, from AndroidX and Material
+Components) kept in the author's own source tree; every number in them comes from a token or carries a comment that says
+why it is a visual choice. The sheets in this repository are the generated result, so a change that should last belongs in
+the tokens: see [development](development.md) for how the sync works. Editing the installed copies under
+`~/.config/m3e-gnome/` is fine for a personal tweak and is overwritten by the next install.
 
 ## Ptyxis
 

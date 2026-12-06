@@ -77,7 +77,7 @@ gdm_copy_resolved() { # src dst
 }
 
 gdm_stage_assets() { # data-dir ; sets GDM_FONT_NAME
-    local data="$1" cursor=Googlebook font_dir="$DATA_HOME/fonts/GoogleSansFlex"
+    local data="$1" cursor=Googlebook font_dir="$DATA_HOME/fonts/$FONT_DIRNAME"
     [[ "$CURSOR_STYLE" == white ]] && cursor=Googlebook-White
     GDM_CURSOR="$cursor"
     if [[ -f "$ICONS_DIR/Material-Symbols/index.theme" ]]; then
@@ -98,11 +98,11 @@ gdm_stage_assets() { # data-dir ; sets GDM_FONT_NAME
     fi
     GDM_FONT_NAME='Cantarell 11'
     if compgen -G "$font_dir/*.ttf" >/dev/null; then
-        mkdir -p -- "$data/assets/fonts/GoogleSansFlex"
-        cp -L -- "$font_dir"/*.ttf "$font_dir"/OFL.txt "$data/assets/fonts/GoogleSansFlex/"
-        GDM_FONT_NAME='Google Sans Flex 10.5'
+        mkdir -p -- "$data/assets/fonts/$FONT_DIRNAME"
+        cp -L -- "$font_dir"/*.ttf "$font_dir"/OFL.txt "$data/assets/fonts/$FONT_DIRNAME/"
+        GDM_FONT_NAME='Roboto 10.5'
     else
-        msg_warn "Google Sans Flex is not installed: the greeter keeps its default font"
+        msg_warn "Roboto is not installed: the greeter keeps its default font"
     fi
 }
 

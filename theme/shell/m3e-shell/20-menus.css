@@ -1,0 +1,155 @@
+/* == Menus == */
+/* Expressive vertical menu, same values as GTK (overrides/src/gtk4/50-menus-tooltips-dialogs.css; "menu" row
+   of outils/m3e-banc/grille.py): a single surface_container_high block with 16 dp corners, without padding; 48 dp items
+   edge to edge (on_surface state layer over the whole width of the menu, user's decision of 2026-10-15),
+   label at component.menu.item-padding from the edge; groups separated by a visible divider. Also the base of the menus
+   of the calendar and of the quick settings (redefined in their blocks). St does not clip the children to the rounded
+   corners of an actor: the first and the last item of the menu take the menu's corners themselves. */
+.popup-menu {
+  color: {{colors.on_surface.default.hex}};
+}
+.popup-menu-content {
+  padding: 4px;
+  border: none;
+  border-radius: 12px;
+  background-color: {{colors.surface_container_high.default.hex}}; 
+  color: {{colors.on_surface.default.hex}};
+  box-shadow: 0 2px 6px rgba({{colors.shadow.default.red}}, {{colors.shadow.default.green}}, {{colors.shadow.default.blue}}, 0.39); /* Elevation level 2 shadow (Menu.ContainerElevation = 3 dp); St draws one shadow: the one fitted to both layers that GTK draws (contract/shadow_profile.py) */
+}
+/* A menu opened from a floating surface stands at least at that surface's level: the bar's menus (PanelMenu, class
+   panel-menu on their BoxPointer) and the dock's app menus (Dash to Dock, dock-app-menu) open from surfaces at
+   Elevation level 3 (the bar's shadow, 90-extensions-provisional.css; the dock, src-extensions/10-dash-to-dock.css):
+   level 2 there put the menu below what it came out of. The quick settings and calendar panels are panel menus
+   at level 3 already (30-quick-settings-panel.css, 40-calendar.css). */
+.panel-menu .popup-menu-content,
+.dock-app-menu .popup-menu-content {
+  box-shadow: 0 2px 8px rgba({{colors.shadow.default.red}}, {{colors.shadow.default.green}}, {{colors.shadow.default.blue}}, 0.43); /* Elevation level 3, the level of the bar and the dock; St draws one shadow: the one fitted to both layers of this level (contract/shadow_profile.py) */
+}
+.popup-menu-item,
+.popup-sub-menu .popup-menu-item {
+  min-height: 48px;
+  padding: 0 16px 0 16px;
+  border-radius: 8px; /* row inscribed in the menu, concentric with its corners */
+  background-color: transparent;
+  box-shadow: none;
+  color: {{colors.on_surface.default.hex}};
+}
+/* First and last item of the menu (popupMenu.js: the content box holds the items, the boxes of the sections
+   (.popup-menu-section) and the submenus (.popup-sub-menu, right after their item)). */
+.popup-menu-content > .popup-menu-item:first-child,
+.popup-menu-content > .popup-menu-section:first-child > .popup-menu-item:first-child {
+  border-radius: 8px;
+}
+.popup-menu-content > .popup-menu-item:last-child,
+.popup-menu-content > .popup-menu-section:last-child > .popup-menu-item:last-child {
+  border-radius: 8px;
+}
+.popup-menu-item:hover,
+.popup-sub-menu .popup-menu-item:hover {
+  background-color: rgba({{colors.on_surface.default.red}}, {{colors.on_surface.default.green}}, {{colors.on_surface.default.blue}}, 0.08);
+  color: {{colors.on_surface.default.hex}};
+}
+/* Keyboard selection (:selected) = focus layer (Compose menu item: hovered 8 %, focused 10 %), not the hover one. */
+.popup-menu-item:focus,
+.popup-menu-item:selected,
+.popup-sub-menu .popup-menu-item:focus,
+.popup-sub-menu .popup-menu-item:selected {
+  background-color: rgba({{colors.on_surface.default.red}}, {{colors.on_surface.default.green}}, {{colors.on_surface.default.blue}}, 0.1);
+  color: {{colors.on_surface.default.hex}};
+}
+
+.popup-menu-item:active,
+.popup-menu-item:active:hover,
+.popup-menu-item:active:focus,
+.popup-sub-menu .popup-menu-item:active,
+.popup-sub-menu .popup-menu-item:active:hover,
+.popup-sub-menu .popup-menu-item:active:focus {
+  background-color: rgba({{colors.on_surface.default.red}}, {{colors.on_surface.default.green}}, {{colors.on_surface.default.blue}}, 0.08);
+  color: {{colors.on_surface.default.hex}};
+}
+/* Disabled: on_surface label at 38 %, without a background (the original sheet sets a grey). */
+.popup-menu-item:insensitive,
+.popup-sub-menu .popup-menu-item:insensitive {
+  background-color: transparent;
+  color: rgba({{colors.on_surface.default.red}}, {{colors.on_surface.default.green}}, {{colors.on_surface.default.blue}}, 0.38);
+}
+.popup-inactive-menu-item {
+  color: {{colors.on_surface.default.hex}};
+}
+.popup-inactive-menu-item:insensitive {
+  color: rgba({{colors.on_surface.default.red}}, {{colors.on_surface.default.green}}, {{colors.on_surface.default.blue}}, 0.38);
+}
+/* Ornamented item (check mark, dot): leading icon instead of the other items' label. */
+.popup-ornamented-menu-item:ltr {
+  padding-left: 16px;
+}
+.popup-ornamented-menu-item:rtl {
+  padding-right: 16px;
+}
+/* Separator = divider between two groups (Compose HorizontalDivider in a menu, user decision 2026-10-15): 1 dp
+   outline_variant, MenuDefaults.HorizontalDividerPadding 12 dp from the menu's sides and 2 dp above and below.
+   outline_variant at component.menu.divider-opacity (50 %, user decision 2026-10-15: more discreet than the opaque M3
+   line); St has no colour mix of two roles, and alpha over the opaque menu surface gives the same colour. A tile
+   menu's separator (33-tile-menu.css) takes this line over its card's surface_container_high. */
+.popup-menu-item.popup-separator-menu-item,
+.popup-sub-menu .popup-menu-item.popup-separator-menu-item {
+  min-height: 0;
+  padding: 0;
+  background-color: transparent;
+}
+.popup-separator-menu-item .popup-separator-menu-item-separator,
+.popup-sub-menu .popup-separator-menu-item .popup-separator-menu-item-separator {
+  height: 1px;
+  margin: 2px 16px;
+  background-color: rgba({{colors.outline_variant.default.red}}, {{colors.outline_variant.default.green}}, {{colors.outline_variant.default.blue}}, 0.5);
+}
+/* Labelled separator = title of a group (PopupSeparatorMenuItem with a text: the application name at the top of the
+   dock's menu, "Open Windows", …). The item itself has no padding (rule above), so the label carries it: aligned on
+   the labels of the items, in the supporting-text colour. Without a text the Shell hides the label. */
+.popup-separator-menu-item StLabel {
+  padding: 8px 16px 4px 16px; /* visual: 8 dp above and 4 below */
+  font-size: 10.5pt;
+  color: {{colors.on_surface_variant.default.hex}};
+}
+
+/* Submenu: the Shell unfolds it in place under its item (the Expressive vertical menu opens it beside, which
+   CSS cannot do). Open item + submenu = a surface_container_highest group (one step above the menu), edge to edge like the items; menu corners only if it touches one. */
+.popup-sub-menu {
+  margin-bottom: 0;
+  border: none;
+  border-radius: 0 0 8px 8px; /* bottom of the open group */
+  background-color: {{colors.surface_container_highest.default.hex}}; /* one step above the menu (surface_container_high) */
+}
+.popup-sub-menu .popup-menu-item {
+  border-radius: 0; /* rows of the open group: the group carries the shape */
+}
+.popup-sub-menu .popup-menu-item:last-child,
+.popup-sub-menu .popup-menu-section:last-child .popup-menu-item:last-child {
+  border-radius: 0 0 8px 8px;
+}
+.popup-menu-content > .popup-sub-menu:last-child,
+.popup-menu-content > .popup-sub-menu:last-child .popup-menu-item:last-child {
+  border-radius: 0 0 8px 8px;
+}
+.popup-menu-item.popup-submenu-menu-item:checked {
+  border-radius: 8px 8px 0 0 !important; /* important: the original sheet sets 12 px at the top of the open item with !important; top of the open group */
+  background-color: {{colors.surface_container_highest.default.hex}};
+  box-shadow: none;
+  color: {{colors.on_surface.default.hex}};
+}
+.popup-menu-content > .popup-menu-item.popup-submenu-menu-item:checked:first-child,
+.popup-menu-content > .popup-menu-section:first-child > .popup-menu-item.popup-submenu-menu-item:checked:first-child {
+  border-radius: 8px 8px 0 0 !important; /* important: same original rule; top of the open group */
+}
+.popup-menu-item.popup-submenu-menu-item:checked:hover,
+.popup-menu-item.popup-submenu-menu-item:checked:focus {
+  background-color: {{colors.surface_container_highest.default.hex}};
+  box-shadow: inset 0 0 0 100px rgba({{colors.on_surface.default.red}}, {{colors.on_surface.default.green}}, {{colors.on_surface.default.blue}}, 0.08); /* on_surface state layer at 8 % (State.HoverStateLayerOpacity) as a full inner shadow, St having only one background */
+}
+
+/* State transitions (hover, press, focus, selection): St cross-fades the old rendering into the new one (background, corners,
+   shadow; not the text or the icons of the children). */
+.popup-menu-item,
+.popup-sub-menu .popup-menu-item {
+  transition-duration: 150ms;
+}

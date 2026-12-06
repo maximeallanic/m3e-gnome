@@ -1,34 +1,28 @@
 /* == Top bar == */
-/* Layout unchanged: full width, translucent, 36 px; the background and height of #panel live in the Extensions
-   block. Buttons = Standard icon button / Text button at size XSmall (32 dp, the only one that fits in 36 px):
-   no container at rest, pill on hover. Content uses on_surface (M3E-visual: design choice, white in dark and
-   near-black in light; IconButton.Color and TextButton.LabelColor say on_surface_variant, one tone greyer);
-   state layer = content colour at 8 / 10 / 10 % (StateTokens). Open menu (:checked) = selected button: Filled
-   toggle (primary background, on_primary content), 12 dp square shape for an icon button, round for the clock
-   (Text button). The stock state layers are inner shadows (box-shadow inset): reset to none in every state. */
+
 #panel .panel-button,
 #panel:overview .panel-button {
-  margin: 2px 1px; /* M3E-visual: (36 − 32) / 2 above and below (32 dp XSmall button in the 36 px bar), 1 px between two buttons as in stock */
-  -natural-hpadding: 6px; /* XSmallIconButton.DefaultLeadingSpace */
-  -minimum-hpadding: 6px; /* XSmallIconButton.DefaultLeadingSpace */
-  border-radius: 999px; /* XSmallIconButton.ContainerShapeRound */
+  margin: 1px 1px; /* (bar − 32 dp XSmall button) / 2 above and below, derived from the bar height; half the gap between two buttons on each side */
+  -natural-hpadding: 6px;
+  -minimum-hpadding: 6px;
+  border-radius: 9px;
   background-color: transparent;
   box-shadow: none;
   color: {{colors.on_surface.default.hex}};
 }
 #panel .panel-button:hover,
 #panel:overview .panel-button:hover {
-  background-color: rgba({{colors.on_surface.default.red}}, {{colors.on_surface.default.green}}, {{colors.on_surface.default.blue}}, 0.08); /* State.HoverStateLayerOpacity */
+  background-color: rgba({{colors.on_surface.default.red}}, {{colors.on_surface.default.green}}, {{colors.on_surface.default.blue}}, 0.08);
   box-shadow: none;
 }
 #panel .panel-button:focus,
 #panel:overview .panel-button:focus {
-  background-color: rgba({{colors.on_surface.default.red}}, {{colors.on_surface.default.green}}, {{colors.on_surface.default.blue}}, 0.1); /* State.FocusStateLayerOpacity */
+  background-color: rgba({{colors.on_surface.default.red}}, {{colors.on_surface.default.green}}, {{colors.on_surface.default.blue}}, 0.1);
   box-shadow: none;
 }
-/* Open-menu button: the Shell sets :active (PanelMenu.Button) rather than :checked (Activities in the overview);
-   both get the same selected button. A brief press on a menu-less button also takes this look (no separate
-   pressed layer). */
+/* Button with its menu open: the Shell sets :active (PanelMenu.Button) and not :checked (Activities in the overview);
+   same selected button for both. The short press of a button without a menu also takes this rendering (no separate
+   press layer). */
 #panel .panel-button:active,
 #panel .panel-button:active:focus,
 #panel .panel-button:checked,
@@ -37,125 +31,71 @@
 #panel:overview .panel-button:active:focus,
 #panel:overview .panel-button:checked,
 #panel:overview .panel-button:checked:focus {
-  border-radius: 12px; /* XSmallIconButton.SelectedContainerShapeRound */
+  border-radius: 9999px;
   background-color: {{colors.primary.default.hex}};
   box-shadow: none;
   color: {{colors.on_primary.default.hex}};
 }
-/* Selected and hovered: on_primary layer over the background (inner shadow, as in the stock sheet). */
+/* Selected and hovered: on_primary layer on top of the background (inner shadow, like the original sheet). */
 #panel .panel-button:active:hover,
 #panel .panel-button:checked:hover,
 #panel:overview .panel-button:active:hover,
 #panel:overview .panel-button:checked:hover {
-  border-radius: 12px; /* XSmallIconButton.SelectedContainerShapeRound */
+  border-radius: 9999px;
   background-color: {{colors.primary.default.hex}};
-  box-shadow: inset 0 0 0 100px rgba({{colors.on_primary.default.red}}, {{colors.on_primary.default.green}}, {{colors.on_primary.default.blue}}, 0.08); /* M3E-visual: on_primary state layer at 8 % (State.HoverStateLayerOpacity) as a full inner shadow, since St has only one background */
+  box-shadow: inset 0 0 0 100px rgba({{colors.on_primary.default.red}}, {{colors.on_primary.default.green}}, {{colors.on_primary.default.blue}}, 0.08); /* on_primary state layer at 8 % (State.HoverStateLayerOpacity) as a full inner shadow, St having only one background */
   color: {{colors.on_primary.default.hex}};
 }
-/* Status icons: spacing comes from the button's inner padding. Size = the clock's cap height / the status icons' ink
-   share (0.716 × 16 / 0.72 ≈ 16 px, the top-bar ink grid, see docs/design-notes.md): the bar scales its icons down
-   instead of the icon files, shared with Quick Settings, carrying a bar-only size. */
+
 #panel .panel-button .system-status-icon {
-  icon-size: 16px; /* M3E-visual: top-bar ink grid (tools/material-symbols/ink_grid.py, BAR_ICON): icon ink = cap height of the 16 px clock */
+  icon-size: 16px;
   padding: 0;
   margin: 0;
 }
-/* Status bar like the Pixel's: icon ink at the height of the clock's capitals, each icon at its ink width (barre-etat
-   extension), and a constant gap equal to half the ink height (Pixel: 19 to 24 px for 41 px). */
+
+#panel .panel-button > StIcon {
+  min-width: 20px;
+}
+
 #panel .panel-button .panel-status-indicators-box {
-  spacing: 6px; /* M3E-visual: 16 px × 0.716 (Google Sans Flex cap height) / 2 */
+  spacing: 6px;
 }
 #panel .power-status.panel-status-indicators-box {
-  spacing: 0; /* M3E-visual: battery alone in its box (stock icon and label hidden) */
-}
-/* Android 16 battery (barre-etat extension, batterie.js): slightly taller than the icon ink (Pixel: 45 px for
-   41); low battery = error. Charged part when not charging = content colour, digits cut out of it. The charging
-   green, fixed on Android, lives in the extension's own stylesheet. */
-#panel .status-bar-battery {
-  -status-bar-height: 12.6px; /* M3E-visual: icon ink (clock capitals, 0.716 × 16 = 11.46 px) × 45 / 41 */
-  -status-bar-low: {{colors.error.default.hex}};
+  spacing: 0; /* visual: battery alone in its box (original icon and label hidden) */
 }
 
-/* Clock = XSmall Text button in Title medium (weight 400: no bold). The stock sheet forces
-   "background: none; box-shadow: none" (!important) on the .clock-display button and draws the states on
-   .clock: the pill is therefore set on .clock, and the button has no inner padding. */
-#panel .panel-button.clock-display,
-#panel:overview .panel-button.clock-display {
-  -natural-hpadding: 0;
-  -minimum-hpadding: 0;
+#panel .panel-button.screen-recording-indicator StLabel,
+#panel .panel-button.screen-sharing-indicator StLabel {
+  font-size: 8.7pt;
+  padding-top: 2px;
 }
-/* Button contents outside the pill (message indicator): on_surface in every state. The stock sheet hardcodes
-   a colour on .clock-display, and the selected button's on_primary (calendar open) applies only to the .clock
-   pill. */
-#panel .panel-button.clock-display,
-#panel .panel-button.clock-display:hover,
-#panel .panel-button.clock-display:focus,
-#panel .panel-button.clock-display:active,
-#panel .panel-button.clock-display:checked,
-#panel .panel-button.clock-display:checked:hover,
-#panel .panel-button.clock-display:checked:focus,
-#panel:overview .panel-button.clock-display,
-#panel:overview .panel-button.clock-display:hover,
-#panel:overview .panel-button.clock-display:focus,
-#panel:overview .panel-button.clock-display:active,
-#panel:overview .panel-button.clock-display:checked,
-#panel:overview .panel-button.clock-display:checked:hover,
-#panel:overview .panel-button.clock-display:checked:focus {
-  color: {{colors.on_surface.default.hex}};
+#panel .panel-button.screen-recording-indicator StIcon,
+#panel .panel-button.screen-sharing-indicator StIcon {
+  icon-size: 16px;
 }
-#panel .panel-button.clock-display .clock,
-#panel:overview .panel-button.clock-display .clock {
-  font-size: 16px; /* TypeScale.TitleMediumSize */
-  padding: 2px 16px 0 16px; /* M3E-visual: sides ButtonXSmall.LeadingSpace (16); 2 px on top to set the digits on the icons' centre (they sat 1.1 px higher: 0.4 px from Google Sans Flex metrics plus position rounding), the pill stays centred */
-  border-radius: 999px; /* ButtonXSmall.ContainerShapeRound */
-  background-color: transparent;
-  box-shadow: none;
-  color: {{colors.on_surface.default.hex}};
-}
-#panel .panel-button.clock-display:hover .clock,
-#panel:overview .panel-button.clock-display:hover .clock {
-  background-color: rgba({{colors.on_surface.default.red}}, {{colors.on_surface.default.green}}, {{colors.on_surface.default.blue}}, 0.08); /* State.HoverStateLayerOpacity */
-  box-shadow: none;
-}
-#panel .panel-button.clock-display:focus .clock,
-#panel:overview .panel-button.clock-display:focus .clock {
-  background-color: rgba({{colors.on_surface.default.red}}, {{colors.on_surface.default.green}}, {{colors.on_surface.default.blue}}, 0.1); /* State.FocusStateLayerOpacity */
-  box-shadow: none;
-}
-#panel .panel-button.clock-display:active .clock,
-#panel .panel-button.clock-display:active .clock:hover,
-#panel .panel-button.clock-display:active:focus .clock,
-#panel:overview .panel-button.clock-display:active .clock,
-#panel:overview .panel-button.clock-display:active .clock:hover,
-#panel:overview .panel-button.clock-display:active:focus .clock,
-#panel .panel-button.clock-display:checked .clock,
-#panel .panel-button.clock-display:checked .clock:hover,
-#panel .panel-button.clock-display:checked:focus .clock,
-#panel:overview .panel-button.clock-display:checked .clock,
-#panel:overview .panel-button.clock-display:checked .clock:hover,
-#panel:overview .panel-button.clock-display:checked:focus .clock {
-  border-radius: 999px; /* ButtonXSmall.SelectedContainerShapeRound */
-  background-color: {{colors.primary.default.hex}};
-  box-shadow: none;
+
+<* if {{ is_dark_mode }} *><* else *>
+#panel.m3e-on-overview .panel-button {
   color: {{colors.on_primary.default.hex}};
 }
-
-/* Workspace indicator: on_surface dots, the active workspace's dot stretches into a pill (width and opacity of
-   the other dots are set by Shell code). */
-#panel .panel-button#panelActivities .workspace-dot,
-#panel:overview .panel-button#panelActivities .workspace-dot {
-  background-color: {{colors.on_surface.default.hex}};
+#panel.m3e-on-overview .panel-button:hover {
+  background-color: rgba({{colors.on_primary.default.red}}, {{colors.on_primary.default.green}}, {{colors.on_primary.default.blue}}, 0.08);
 }
-#panel .panel-button#panelActivities:active .workspace-dot,
-#panel:overview .panel-button#panelActivities:active .workspace-dot,
-#panel .panel-button#panelActivities:checked .workspace-dot,
-#panel:overview .panel-button#panelActivities:checked .workspace-dot {
+#panel.m3e-on-overview .panel-button:focus {
+  background-color: rgba({{colors.on_primary.default.red}}, {{colors.on_primary.default.green}}, {{colors.on_primary.default.blue}}, 0.1);
+}
+#panel.m3e-on-overview .panel-button:active,
+#panel.m3e-on-overview .panel-button:active:focus,
+#panel.m3e-on-overview .panel-button:checked,
+#panel.m3e-on-overview .panel-button:checked:focus {
   background-color: {{colors.on_primary.default.hex}};
+  box-shadow: none;
+  color: {{colors.primary.default.hex}};
 }
-
-/* State transitions (hover, press, focus, selection): St cross-fades the old rendering into the new one
-   (background, corners, shadow; not the text or the children's icons). */
-#panel .panel-button {
-  transition-duration: 150ms; /* Motion.DurationShort3 */
+#panel.m3e-on-overview .panel-button:active:hover,
+#panel.m3e-on-overview .panel-button:checked:hover {
+  background-color: {{colors.on_primary.default.hex}};
+  box-shadow: inset 0 0 0 100px rgba({{colors.primary.default.red}}, {{colors.primary.default.green}}, {{colors.primary.default.blue}}, 0.08); /* primary state layer (content of the inverted selected button) at 8 % (State.HoverStateLayerOpacity) as a full inner shadow, St having only one background */
+  color: {{colors.primary.default.hex}};
 }
-
+<* endif *>

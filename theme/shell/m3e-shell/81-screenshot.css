@@ -1,0 +1,277 @@
+/* == Screenshot == */
+
+.screenshot-ui-panel {
+  margin-bottom: 16px;
+  padding: 16px; /* visual: 16 dp instead of FloatingToolbar.ContainerLeadingSpace (8): two-row stadium panel (148 dp high), the corner pills and the pointer button stay 3 dp or more from the curve */
+  spacing: 4px;
+  border: none;
+  border-radius: 9999px;
+  background-color: {{colors.surface_container.default.hex}};
+  color: {{colors.on_surface.default.hex}};
+  box-shadow: 0 2px 8px rgba({{colors.shadow.default.red}}, {{colors.shadow.default.green}}, {{colors.shadow.default.blue}}, 0.43); /* Elevation level 3 shadow (Elevation.Level3 = 6 dp, floating bar); St draws one shadow: the one fitted to both layers of this level (contract/shadow_profile.py) */
+}
+/* Connected group of the type choice. */
+/* Spacing of 12 between the buttons set in JS (the container's Clutter.BoxLayout): neither `spacing` (no effect on a
+   St.Widget with a Clutter manager) nor negative margins (St reads them as unsigned integers: giant
+   margins, seen at the bench) bring it down to the 2 dp of ConnectedButtonGroupSmall.BetweenSpace (St limit). */
+.screenshot-ui-type-button {
+  min-height: 42px; /* visual: a minimum (the label follows the text scaling factor, D4): content of 42 (icon 24 + 2 + label 16); St counts the height without the padding: 42 + 2 × 7 = 56 dp (ButtonMedium.ContainerHeight) */
+  min-width: 0;
+  padding: 7px 16px; /* visual: (56 − 42) / 2: 24 icon and Label large label held in 56 dp (Medium size: the 40 dp Small, ConnectedButtonGroupSmall.ContainerHeight, does not hold the icon above the label imposed by the JS); 16 dp on the sides (ButtonSmall.LeadingSpace) */
+  border: none;
+  border-radius: 6px;
+  background-color: {{colors.secondary_container.default.hex}};
+  color: {{colors.on_secondary_container.default.hex}};
+  box-shadow: none;
+  font-size: 10.5pt;
+}
+.screenshot-ui-type-button:first-child {
+  border-radius: 28px 6px 6px 28px; /* ConnectedButtonGroupSmall.ContainerShape (full: 28 = half of the 56 dp height) and InnerCornerCornerSize (8); St shrinks all the corners in the same proportion when two corners of one side exceed its length, 999 px would erase the inner corners */
+}
+.screenshot-ui-type-button:first-child:rtl {
+  border-radius: 6px 28px 28px 6px; /* mirror of the last-child rule: in a right-to-left layout the first child is on the right, and St does not mirror corner radii */
+}
+.screenshot-ui-type-button:last-child {
+  border-radius: 6px 28px 28px 6px; /* ConnectedButtonGroupSmall.InnerCornerCornerSize (8) and ContainerShape (full: 28 = half of the 56 dp height); St shrinks all the corners in the same proportion when two corners of one side exceed its length, 999 px would erase the inner corners */
+}
+.screenshot-ui-type-button:last-child:rtl {
+  border-radius: 28px 6px 6px 28px; /* mirror of the first-child rule: in a right-to-left layout the first child is on the right, and St does not mirror corner radii */
+}
+.screenshot-ui-type-button .icon-label-button-container {
+  spacing: 2px; /* visual: 2 dp between the icon and the label (height held in 56 dp) */
+}
+.screenshot-ui-type-button .icon-label-button-container > StIcon {
+  icon-size: 24px;
+}
+.screenshot-ui-type-button .icon-label-button-container StLabel {
+  color: {{colors.on_secondary_container.default.hex}};
+}
+.screenshot-ui-type-button:hover {
+  background-color: st-mix({{colors.on_secondary_container.default.hex}}, {{colors.secondary_container.default.hex}}, 8%); /* visual: on_secondary_container state layer at 8 % (State.HoverStateLayerOpacity) blended into the background */
+  color: {{colors.on_secondary_container.default.hex}};
+}
+.screenshot-ui-type-button:focus,
+.screenshot-ui-type-button:focus:hover {
+  background-color: st-mix({{colors.on_secondary_container.default.hex}}, {{colors.secondary_container.default.hex}}, 10%); /* visual: on_secondary_container state layer at 10 % (State.FocusStateLayerOpacity) blended into the background: on focus, the original's !important ring replaces the inner shadow */
+  color: {{colors.on_secondary_container.default.hex}};
+}
+.screenshot-ui-type-button:active,
+.screenshot-ui-type-button:active:hover,
+.screenshot-ui-type-button:active:focus {
+  border-radius: 3px;
+  background-color: st-mix({{colors.on_secondary_container.default.hex}}, {{colors.secondary_container.default.hex}}, 10%); /* visual: on_secondary_container state layer at 10 % (State.PressedStateLayerOpacity) blended into the background */
+  color: {{colors.on_secondary_container.default.hex}};
+}
+.screenshot-ui-type-button:first-child:active {
+  border-radius: 28px 3px 3px 28px; /* ConnectedButtonGroupSmall.ContainerShape (full: 28 = half of the 56 dp) and PressedInnerCornerCornerSize (4); St shrinks all the corners in the same proportion when two corners of one side exceed its length, 999 px would erase the inner corners */
+}
+.screenshot-ui-type-button:first-child:active:rtl {
+  border-radius: 3px 28px 28px 3px; /* mirror of the last-child rule: in a right-to-left layout the first child is on the right, and St does not mirror corner radii */
+}
+.screenshot-ui-type-button:last-child:active {
+  border-radius: 3px 28px 28px 3px; /* ConnectedButtonGroupSmall.PressedInnerCornerCornerSize (4) and ContainerShape (full: 28 = half of the 56 dp); St shrinks all the corners in the same proportion when two corners of one side exceed its length, 999 px would erase the inner corners */
+}
+.screenshot-ui-type-button:last-child:active:rtl {
+  border-radius: 28px 3px 3px 28px; /* mirror of the first-child rule: in a right-to-left layout the first child is on the right, and St does not mirror corner radii */
+}
+.screenshot-ui-type-button:checked,
+.screenshot-ui-type-button:checked:hover,
+.screenshot-ui-type-button:checked:active,
+.screenshot-ui-type-button:checked:focus {
+  border-radius: 9999px;
+  background-color: {{colors.secondary.default.hex}};
+  color: {{colors.on_secondary.default.hex}};
+}
+/* Checked keeps the full shape in a right-to-left layout too: the :rtl corner rules above are more specific than the plain checked ones. */
+.screenshot-ui-type-button:checked:rtl,
+.screenshot-ui-type-button:checked:hover:rtl,
+.screenshot-ui-type-button:checked:active:rtl,
+.screenshot-ui-type-button:checked:focus:rtl {
+  border-radius: 9999px;
+}
+.screenshot-ui-type-button:checked .icon-label-button-container StLabel {
+  color: {{colors.on_secondary.default.hex}};
+}
+.screenshot-ui-type-button:checked:hover {
+  background-color: st-mix({{colors.on_secondary.default.hex}}, {{colors.secondary.default.hex}}, 8%); /* visual: on_secondary state layer at 8 % (State.HoverStateLayerOpacity) blended into the background */
+}
+.screenshot-ui-type-button:checked:active {
+  background-color: st-mix({{colors.on_secondary.default.hex}}, {{colors.secondary.default.hex}}, 10%); /* visual: on_secondary state layer at 10 % (State.PressedStateLayerOpacity) blended into the background */
+}
+.screenshot-ui-type-button:insensitive {
+  background-color: st-mix({{colors.on_surface.default.hex}}, {{colors.surface_container.default.hex}}, 12%); /* visual: on_surface at 12 % (FilledTonalButton.DisabledContainerOpacity) blended into the panel background: opaque, St painted the translucent version at a different level in the rounded corners and in the rest */
+  color: rgba({{colors.on_surface.default.red}}, {{colors.on_surface.default.green}}, {{colors.on_surface.default.blue}}, 0.38);
+}
+.screenshot-ui-type-button:insensitive .icon-label-button-container StLabel {
+  color: rgba({{colors.on_surface.default.red}}, {{colors.on_surface.default.green}}, {{colors.on_surface.default.blue}}, 0.38);
+}
+/* Photo / video connected group (Small size). */
+.screenshot-ui-shot-cast-container {
+  padding: 0;
+  spacing: 2px;
+  border-radius: 0;
+  background-color: transparent;
+}
+.screenshot-ui-shot-cast-button {
+  height: 20px; /* visual: 20 icon (ButtonSmall.IconSize); St counts the height without the padding: 20 + 2 × 10 = 40 dp (ConnectedButtonGroupSmall.ContainerHeight) */
+  padding: 10px 16px; /* visual: (40 − 20) / 2 at the top and the bottom; 16 dp on the sides (ButtonSmall.LeadingSpace) */
+  border-radius: 6px;
+  background-color: {{colors.secondary_container.default.hex}};
+  color: {{colors.on_secondary_container.default.hex}};
+}
+.screenshot-ui-shot-cast-button:first-child {
+  border-radius: 20px 6px 6px 20px; /* ConnectedButtonGroupSmall.ContainerShape (full: 20 = half of the 40 dp height) and InnerCornerCornerSize (8); St shrinks all the corners in the same proportion when two corners of one side exceed its length, 999 px would erase the inner corners */
+}
+.screenshot-ui-shot-cast-button:first-child:rtl {
+  border-radius: 6px 20px 20px 6px; /* mirror of the last-child rule: in a right-to-left layout the first child is on the right, and St does not mirror corner radii */
+}
+.screenshot-ui-shot-cast-button:last-child {
+  border-radius: 6px 20px 20px 6px; /* ConnectedButtonGroupSmall.InnerCornerCornerSize (8) and ContainerShape (full: 20 = half of the 40 dp height); St shrinks all the corners in the same proportion when two corners of one side exceed its length, 999 px would erase the inner corners */
+}
+.screenshot-ui-shot-cast-button:last-child:rtl {
+  border-radius: 20px 6px 6px 20px; /* mirror of the first-child rule: in a right-to-left layout the first child is on the right, and St does not mirror corner radii */
+}
+.screenshot-ui-shot-cast-button > StIcon {
+  icon-size: 20px;
+}
+.screenshot-ui-shot-cast-button:hover,
+.screenshot-ui-shot-cast-button:focus {
+  background-color: st-mix({{colors.on_secondary_container.default.hex}}, {{colors.secondary_container.default.hex}}, 8%); /* visual: on_secondary_container state layer at 8 % (State.HoverStateLayerOpacity) blended into the background */
+}
+.screenshot-ui-shot-cast-button:active {
+  background-color: st-mix({{colors.on_secondary_container.default.hex}}, {{colors.secondary_container.default.hex}}, 10%); /* visual: on_secondary_container state layer at 10 % (State.PressedStateLayerOpacity) blended into the background */
+}
+.screenshot-ui-shot-cast-button:checked,
+.screenshot-ui-shot-cast-button:checked:hover,
+.screenshot-ui-shot-cast-button:checked:active {
+  border-radius: 9999px;
+  background-color: {{colors.secondary.default.hex}};
+  color: {{colors.on_secondary.default.hex}};
+}
+/* Checked keeps the full shape in a right-to-left layout too: the :rtl corner rules above are more specific than the plain checked ones. */
+.screenshot-ui-shot-cast-button:checked:rtl,
+.screenshot-ui-shot-cast-button:checked:hover:rtl,
+.screenshot-ui-shot-cast-button:checked:active:rtl {
+  border-radius: 9999px;
+}
+.screenshot-ui-shot-cast-button:checked:hover {
+  background-color: st-mix({{colors.on_secondary.default.hex}}, {{colors.secondary.default.hex}}, 8%); /* visual: on_secondary state layer at 8 % (State.HoverStateLayerOpacity) blended into the background */
+}
+.screenshot-ui-shot-cast-button:checked:active {
+  background-color: st-mix({{colors.on_secondary.default.hex}}, {{colors.secondary.default.hex}}, 10%); /* visual: on_secondary state layer at 10 % (State.PressedStateLayerOpacity) blended into the background */
+}
+.screenshot-ui-shot-cast-button:insensitive {
+  color: rgba({{colors.on_surface.default.red}}, {{colors.on_surface.default.green}}, {{colors.on_surface.default.blue}}, 0.38);
+}
+/* Capture button: 56 dp primary shutter (MediumIconButton), 4 dp ring and 40 dp disc; on_primary
+   layers on the disc. Recording (:cast): error / on_error (the original's red, error role). */
+.screenshot-ui-capture-button {
+  width: 40px;
+  height: 40px;
+  padding: 4px; /* visual: ring detached from the disc by 4 dp, total 40 + 2 × (4 + 4) = 56 dp (MediumIconButton.ContainerHeight) */
+  border: 4px solid {{colors.primary.default.hex}}; /* visual: the original's 4 dp ring (camera shutter) */
+  border-radius: 9999px;
+  background-color: transparent;
+}
+.screenshot-ui-capture-button .screenshot-ui-capture-button-circle {
+  border-radius: 9999px;
+  background-color: {{colors.primary.default.hex}};
+}
+.screenshot-ui-capture-button:hover .screenshot-ui-capture-button-circle,
+.screenshot-ui-capture-button .screenshot-ui-capture-button-circle:hover {
+  background-color: st-mix({{colors.on_primary.default.hex}}, {{colors.primary.default.hex}}, 8%); /* visual: on_primary state layer at 8 % (State.HoverStateLayerOpacity) blended into the disc */
+}
+.screenshot-ui-capture-button:focus .screenshot-ui-capture-button-circle,
+.screenshot-ui-capture-button .screenshot-ui-capture-button-circle:focus {
+  background-color: st-mix({{colors.on_primary.default.hex}}, {{colors.primary.default.hex}}, 10%); /* visual: on_primary state layer at 10 % (State.FocusStateLayerOpacity) blended into the disc */
+}
+.screenshot-ui-capture-button:active .screenshot-ui-capture-button-circle,
+.screenshot-ui-capture-button .screenshot-ui-capture-button-circle:active {
+  background-color: st-mix({{colors.on_primary.default.hex}}, {{colors.primary.default.hex}}, 10%); /* visual: on_primary state layer at 10 % (State.PressedStateLayerOpacity) blended into the disc */
+}
+.screenshot-ui-capture-button:cast {
+  border-color: {{colors.error.default.hex}};
+}
+.screenshot-ui-capture-button:cast .screenshot-ui-capture-button-circle {
+  background-color: {{colors.error.default.hex}};
+}
+.screenshot-ui-capture-button:cast:hover .screenshot-ui-capture-button-circle,
+.screenshot-ui-capture-button:cast:focus .screenshot-ui-capture-button-circle {
+  background-color: st-mix({{colors.on_error.default.hex}}, {{colors.error.default.hex}}, 8%); /* visual: on_error state layer at 8 % (State.HoverStateLayerOpacity) blended into the disc */
+}
+.screenshot-ui-capture-button:cast:active .screenshot-ui-capture-button-circle {
+  background-color: st-mix({{colors.on_error.default.hex}}, {{colors.error.default.hex}}, 10%); /* visual: on_error state layer at 10 % (State.PressedStateLayerOpacity) blended into the disc */
+}
+/* "Show pointer" = toggle Standard icon button Small; checked = secondary_container (image "4 color roles in
+   the standard color scheme of the floating toolbar", element 3), Selected shape. */
+.screenshot-ui-show-pointer-button {
+  min-width: 0;
+  min-height: 0;
+  width: 24px;
+  height: 24px;
+  padding: 8px;
+  border: none;
+  border-radius: 9999px;
+  background-color: transparent;
+  color: {{colors.on_surface_variant.default.hex}};
+  box-shadow: none;
+}
+.screenshot-ui-show-pointer-button StIcon {
+  icon-size: 24px;
+}
+.screenshot-ui-show-pointer-button:hover {
+  background-color: rgba({{colors.on_surface_variant.default.red}}, {{colors.on_surface_variant.default.green}}, {{colors.on_surface_variant.default.blue}}, 0.08);
+  color: {{colors.on_surface_variant.default.hex}};
+}
+.screenshot-ui-show-pointer-button:focus,
+.screenshot-ui-show-pointer-button:focus:hover {
+  background-color: rgba({{colors.on_surface_variant.default.red}}, {{colors.on_surface_variant.default.green}}, {{colors.on_surface_variant.default.blue}}, 0.1);
+  color: {{colors.on_surface_variant.default.hex}};
+}
+.screenshot-ui-show-pointer-button:active,
+.screenshot-ui-show-pointer-button:active:hover,
+.screenshot-ui-show-pointer-button:active:focus {
+  border-radius: 6px;
+  background-color: rgba({{colors.on_surface_variant.default.red}}, {{colors.on_surface_variant.default.green}}, {{colors.on_surface_variant.default.blue}}, 0.1);
+  color: {{colors.on_surface_variant.default.hex}};
+}
+.screenshot-ui-show-pointer-button:checked,
+.screenshot-ui-show-pointer-button:checked:hover,
+.screenshot-ui-show-pointer-button:checked:focus {
+  border-radius: 9px;
+  background-color: {{colors.secondary_container.default.hex}};
+  color: {{colors.on_secondary_container.default.hex}};
+}
+.screenshot-ui-show-pointer-button:checked:hover {
+  background-color: st-mix({{colors.on_secondary_container.default.hex}}, {{colors.secondary_container.default.hex}}, 8%); /* visual: on_secondary_container state layer at 8 % (State.HoverStateLayerOpacity) blended into the background */
+}
+.screenshot-ui-show-pointer-button:checked:active {
+  border-radius: 6px;
+  background-color: st-mix({{colors.on_secondary_container.default.hex}}, {{colors.secondary_container.default.hex}}, 10%); /* visual: on_secondary_container state layer at 10 % (State.PressedStateLayerOpacity) blended into the background */
+  color: {{colors.on_secondary_container.default.hex}};
+}
+/* Close (.screenshot-ui-close-button, outside the panel) = Filled tonal icon button Small: the capture button alone keeps
+   the primary. 6 px padding imposed with !important by the original: content of 28 for 40 dp. */
+.screenshot-ui-close-button {
+  width: 28px; /* visual: 40 dp (SmallIconButton.ContainerHeight) − 2 × 6 of the original's !important padding */
+  height: 28px; /* visual: 40 dp (SmallIconButton.ContainerHeight) − 2 × 6 of the original's !important padding */
+  border: none;
+  border-radius: 9999px;
+  background-color: {{colors.secondary_container.default.hex}};
+  color: {{colors.on_secondary_container.default.hex}};
+  box-shadow: 0 2px 8px rgba({{colors.shadow.default.red}}, {{colors.shadow.default.green}}, {{colors.shadow.default.blue}}, 0.43); /* Elevation level 3 shadow, like the floating panel */
+}
+.screenshot-ui-close-button StIcon {
+  icon-size: 24px;
+}
+.screenshot-ui-close-button:hover {
+  background-color: st-mix({{colors.on_secondary_container.default.hex}}, {{colors.secondary_container.default.hex}}, 8%); /* visual: on_secondary_container state layer at 8 % (State.HoverStateLayerOpacity) blended into the background */
+}
+.screenshot-ui-close-button:active {
+  background-color: st-mix({{colors.on_secondary_container.default.hex}}, {{colors.secondary_container.default.hex}}, 10%); /* visual: on_secondary_container state layer at 10 % (State.PressedStateLayerOpacity) blended into the background */
+}
+/* Window selection and area handles: GNOME accent colours (synchronised with primary by the
+   gnome-accent hook) kept; area handles in primary. */
+.screenshot-ui-area-selector-handle {
+  background-color: {{colors.primary.default.hex}};
+}

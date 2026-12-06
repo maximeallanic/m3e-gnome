@@ -1,0 +1,19 @@
+/* == Tooltips == */
+/* Plain tooltip, same values as the GTK tooltips (overrides/m3e-gtk4.css): 24 dp, 8 dp margins, 4 dp corners,
+   inverse_surface, Body small. One rule for the Shell's tooltips: the dash label (.dash-label) and the screenshot UI tooltip
+   (.screenshot-ui-tooltip, Screenshot block). The window preview title (.window-caption) is a chip, no longer a tooltip
+   (Previews block). Their
+   vertical offsets (-y-offset: 8 for the dash, 24 above the screenshot panel) are the original's, kept in the original
+   sheet. The GSConnect tooltip stays in shell/src-extensions/30-gsconnect.css: it needs !important to pass its sheet. */
+.dash-label,
+.screenshot-ui-tooltip {
+  min-width: 24px; /* the text area: min-width − 2 × padding-inline (St: content box) */
+  min-height: 16px; /* one Body small line: 16 + 2 × 4 = 24 dp */
+  padding: 4px 8px;
+  border: none;
+  border-radius: 3px;
+  background-color: {{colors.inverse_surface.default.hex}};
+  color: {{colors.inverse_on_surface.default.hex}};
+  box-shadow: none;
+  font-size: 9pt;
+}

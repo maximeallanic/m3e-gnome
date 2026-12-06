@@ -1,0 +1,244 @@
+/* == Quick settings tiles == */
+
+.quick-toggle,
+.quick-toggle-has-menu {
+  min-height: 64px; /* 64 px = 0.89 x CommonTileDefaults.TileHeight 72 dp */
+}
+.quick-toggle {
+  border-radius: 9999px; /* common_tile_default_inactive_tile_corner_radius (50 dp : pilule) */
+  background-color: {{colors.surface_container_low.default.hex}}; /* visual: Tile.kt : tuile inactive = surfaceEffect1 (CustomDynamicColors) */
+  box-shadow: none;
+  color: {{colors.on_surface.default.hex}}; /* visual: Tile.kt : contenu inactif onSurface */
+}
+.quick-toggle > StBoxLayout,
+.quick-toggle:ltr > StBoxLayout,
+.quick-toggle:rtl > StBoxLayout {
+  padding: 0 12px 0 8px; /* CommonTile.kt: start 8 dp / end 12 dp */
+  spacing: 6px; /* icon / text gap 6 dp */
+}
+.quick-toggle .quick-toggle-icon {
+  icon-size: 24px; /* 0.89 x LargeTileIconSize 28 dp */
+  padding: 12px; /* icon centred in the 48 px target (ToggleTargetSize 56 dp x 0.89) */
+  border-radius: 9999px; /* pill (full radius) */
+}
+/* Width of the tiles. The grid has four columns (m3e-extensions qsSmall.js) and a large tile spans two:
+   QuickSettingsLayout divides a child's preferred width by its span to size a column, so the large tile asks for 2 columns
+   (186) and is given 2 columns + the 8 px gap = 194 (Android 193.3). */
+.quick-settings-grid > .quick-toggle,
+.quick-settings-grid > .quick-toggle-has-menu {
+  min-width: 186px;
+  max-width: 186px;
+}
+/* Small tile (qsSmall.js, class m3e-small-tile): the icon alone in one column, Android's icon tile (TileSpec.width 1;
+   CommonTile.kt SmallTileContent, icon 32 dp). Same height, shape morph, colours and state layers as the large tile (rules
+   above); the title box is hidden, the title stays the accessible name and the tooltip. */
+.quick-settings-grid > .quick-toggle.m3e-small-tile {
+  min-width: 93px;
+  max-width: 93px;
+}
+.quick-toggle.m3e-small-tile > StBoxLayout,
+.quick-toggle.m3e-small-tile:ltr > StBoxLayout,
+.quick-toggle.m3e-small-tile:rtl > StBoxLayout {
+  padding: 0; /* visual: the icon is centred in the column */
+  spacing: 0;
+}
+.quick-toggle.m3e-small-tile .quick-toggle-icon {
+  icon-size: 28px;
+  padding: 18px 0; /* centred in the tile's height; the column's width is the tile's */
+  /* One layer (Android's icon tile, SmallTileContent): the tile is the only shape, active or not; the icon paints no badge of
+     its own, whatever the state (the badge is the large dual-target tile's, below). */
+  background-color: transparent;
+  box-shadow: none;
+}
+.quick-toggle .quick-toggle-title {
+  font-size: 10.5pt;
+}
+.quick-toggle .quick-toggle-subtitle {
+  font-size: 9pt;
+}
+.quick-toggle:hover,
+.quick-toggle:focus:hover {
+  background-color: {{colors.surface_container_low.default.hex}};
+  box-shadow: inset 0 0 0 100px rgba({{colors.on_surface.default.red}}, {{colors.on_surface.default.green}}, {{colors.on_surface.default.blue}}, 0.08); /* state layer at 8 % (State.HoverStateLayerOpacity) as a full inner shadow, St having only one background */
+  color: {{colors.on_surface.default.hex}};
+}
+.quick-toggle:focus {
+  background-color: {{colors.surface_container_low.default.hex}};
+  color: {{colors.on_surface.default.hex}};
+}
+.quick-toggle:active,
+.quick-toggle:active:hover,
+.quick-toggle:active:focus {
+  background-color: {{colors.surface_container_low.default.hex}};
+  box-shadow: inset 0 0 0 100px rgba({{colors.on_surface.default.red}}, {{colors.on_surface.default.green}}, {{colors.on_surface.default.blue}}, 0.08); /* hover state layer 8 % under the ripple (State.HoverStateLayerOpacity) as a full inner shadow, St having only one background */
+  color: {{colors.on_surface.default.hex}};
+}
+.quick-toggle:checked,
+.quick-toggle:checked:focus,
+.quick-toggle:focus:checked {
+  border-radius: 24px; /* TileDefaults.ActiveTileCornerRadius 24 dp */
+  background-color: {{colors.primary.default.hex}}; /* visual: Tile.kt : tuile active = primary */
+  box-shadow: none;
+  color: {{colors.on_primary.default.hex}};
+}
+.quick-toggle:checked:hover,
+.quick-toggle:hover:checked,
+.quick-toggle:focus:hover:checked {
+  border-radius: 24px; /* voir :checked */
+  background-color: {{colors.primary.default.hex}};
+  box-shadow: inset 0 0 0 100px rgba({{colors.on_primary.default.red}}, {{colors.on_primary.default.green}}, {{colors.on_primary.default.blue}}, 0.08); /* state layer at 8 % (State.HoverStateLayerOpacity) as a full inner shadow, St having only one background */
+  color: {{colors.on_primary.default.hex}};
+}
+.quick-toggle:checked:active,
+.quick-toggle:active:checked,
+.quick-toggle:active:hover:checked,
+.quick-toggle:active:focus:checked {
+  border-radius: 24px; /* voir :checked */
+  background-color: {{colors.primary.default.hex}};
+  box-shadow: inset 0 0 0 100px rgba({{colors.on_primary.default.red}}, {{colors.on_primary.default.green}}, {{colors.on_primary.default.blue}}, 0.08); /* hover state layer 8 % under the ripple (State.HoverStateLayerOpacity) as a full inner shadow, St having only one background */
+  color: {{colors.on_primary.default.hex}};
+}
+.quick-toggle:insensitive,
+.quick-toggle:insensitive:checked {
+  border-radius: 9999px; /* pill (full radius) */
+  background-color: rgba({{colors.surface_container_low.default.red}}, {{colors.surface_container_low.default.green}}, {{colors.surface_container_low.default.blue}}, 0.18); /* visual: Tile.kt: unavailable tile = surface at 0.18 */
+  box-shadow: none;
+  color: rgba({{colors.on_surface_variant.default.red}}, {{colors.on_surface_variant.default.green}}, {{colors.on_surface_variant.default.blue}}, 0.38); /* visual: Tile.kt: unavailable content = onSurfaceVariant at 0.38 */
+}
+
+/* Tile with menu = dual-target tile. The background is carried by the container; the main half and the menu button
+   are transparent and only draw their state layers. The Pixel has no menu button (the whole tile outside the
+   badge opens the details): the Shell's chevron is kept, without a background, in onSurfaceVariant.
+   Their state layers are a translucent background-color, not the full inset shadow of the other tiles: St paints an
+   inset shadow only through its cairo prerender, which runs only for a non-transparent background, a border or corners
+   larger than half a side (st-theme-node-drawing.c, st_theme_node_maybe_prerender_background). On a transparent half
+   the shadow was never painted (main half, 28 px corners on 56 px: bench reglages-split, 2026-10-09). The layer over
+   the container's surfaceEffect1 composes to the same colour as the inset shadow did. */
+.quick-toggle-has-menu {
+  border-radius: 9999px; /* common_tile_default_inactive_tile_corner_radius (pill) */
+  background-color: {{colors.surface_container_low.default.hex}}; /* visual: Tile.kt: dual target, surfaceEffect1 background when active as when inactive */
+}
+.quick-toggle-has-menu:checked {
+  border-radius: 24px; /* TileDefaults.ActiveTileCornerRadius 24 dp, concentric with the 16 dp badge 8 dp inside */
+}
+.quick-toggle-has-menu:insensitive:checked {
+  border-radius: 9999px; /* pill (full radius), like the unavailable simple tile */
+}
+.quick-toggle-has-menu .quick-toggle-separator,
+.quick-toggle-has-menu:checked .quick-toggle-separator {
+  width: 0; /* visual: no gap, the tile is in one piece */
+  background-color: transparent;
+}
+.quick-toggle-has-menu .quick-toggle,
+.quick-toggle-has-menu .quick-toggle:focus,
+.quick-toggle-has-menu .quick-toggle:checked,
+.quick-toggle-has-menu .quick-toggle:checked:focus {
+  background-color: transparent;
+  box-shadow: none;
+  color: {{colors.on_surface.default.hex}}; /* visual: Tile.kt: text of the dual target onSurface in both states */
+}
+.quick-toggle-has-menu .quick-toggle:hover,
+.quick-toggle-has-menu .quick-toggle:checked:hover {
+  background-color: rgba({{colors.on_surface.default.red}}, {{colors.on_surface.default.green}}, {{colors.on_surface.default.blue}}, 0.08);
+  box-shadow: none;
+  color: {{colors.on_surface.default.hex}};
+}
+/* Press: hover state layer (8 %) under m3e-motion's ripple, which covers the whole tile (20-menus.css). */
+.quick-toggle-has-menu .quick-toggle:active,
+.quick-toggle-has-menu .quick-toggle:checked:active {
+  background-color: rgba({{colors.on_surface.default.red}}, {{colors.on_surface.default.green}}, {{colors.on_surface.default.blue}}, 0.08);
+  box-shadow: none;
+  color: {{colors.on_surface.default.hex}};
+}
+.quick-toggle-has-menu .quick-toggle:ltr,
+.quick-toggle-has-menu .quick-toggle:ltr:hover,
+.quick-toggle-has-menu .quick-toggle:ltr:active {
+  border-radius: 32px 0 0 32px; /* left half of the pill (state layer only) */
+}
+.quick-toggle-has-menu .quick-toggle:rtl,
+.quick-toggle-has-menu .quick-toggle:rtl:hover,
+.quick-toggle-has-menu .quick-toggle:rtl:active {
+  border-radius: 0 32px 32px 0; /* right half of the pill (state layer only) */
+}
+.quick-toggle-has-menu .quick-toggle:ltr:checked,
+.quick-toggle-has-menu .quick-toggle:ltr:checked:hover,
+.quick-toggle-has-menu .quick-toggle:ltr:checked:active {
+  border-radius: 24px 0 0 24px; /* left half of the active tile (24 px, see .quick-toggle-has-menu:checked) */
+}
+.quick-toggle-has-menu .quick-toggle:rtl:checked,
+.quick-toggle-has-menu .quick-toggle:rtl:checked:hover,
+.quick-toggle-has-menu .quick-toggle:rtl:checked:active {
+  border-radius: 0 24px 24px 0; /* right half of the active tile (24 px, see .quick-toggle-has-menu:checked) */
+}
+/* Hidden menu button (menu disabled): the main half covers the whole tile. */
+.quick-toggle-has-menu .quick-toggle:ltr:last-child,
+.quick-toggle-has-menu .quick-toggle:rtl:last-child {
+  border-radius: 9999px; /* pilule (rayon plein) */
+}
+.quick-toggle-has-menu .quick-toggle:ltr:checked:last-child,
+.quick-toggle-has-menu .quick-toggle:rtl:checked:last-child {
+  border-radius: 24px; /* whole active tile (see .quick-toggle-has-menu:checked) */
+}
+/* Icon badge: target of the dual tile. */
+.quick-toggle-has-menu .quick-toggle .quick-toggle-icon {
+  border-radius: 9999px; /* common_tile_default_inactive_icon_corner_radius (50 dp : cercle) */
+  background-color: rgba({{colors.surface_effect_2.default.red}}, {{colors.surface_effect_2.default.green}}, {{colors.surface_effect_2.default.blue}}, {{colors.surface_effect_2.default.opacity}}); /* visual: Tile.kt : pastille inactive = surfaceEffect2 */
+  color: {{colors.on_surface.default.hex}};
+}
+.quick-toggle-has-menu .quick-toggle:checked .quick-toggle-icon {
+  border-radius: 16px; /* TileDefaults.ActiveIconCornerRadius 16 dp */
+  background-color: {{colors.primary.default.hex}}; /* visual: Tile.kt: active badge = primary */
+  color: {{colors.on_primary.default.hex}}; /* visual: Tile.kt: icon of the active badge = onPrimary */
+}
+.quick-toggle-has-menu .quick-toggle:insensitive .quick-toggle-icon {
+  background-color: transparent;
+}
+.quick-settings .quick-toggle-has-menu .quick-toggle-menu-button,
+.quick-settings .quick-toggle-has-menu .quick-toggle-menu-button:focus,
+.quick-settings .quick-toggle-has-menu .quick-toggle-menu-button:checked,
+.quick-settings .quick-toggle-has-menu .quick-toggle-menu-button:checked:focus {
+  padding: 0 12px 0 8px; /* 20 px chevron in 40 px, tile end at 12 dp */
+  background-color: transparent;
+  box-shadow: none;
+  color: {{colors.on_surface_variant.default.hex}}; /* visual: chevron onSurfaceVariant */
+}
+.quick-settings .quick-toggle-has-menu .quick-toggle-menu-button StIcon {
+  icon-size: 20px; /* expand icon of the Pixel's tiles, 18 dp + margin */
+}
+.quick-settings .quick-toggle-has-menu .quick-toggle-menu-button:ltr {
+  border-radius: 0 32px 32px 0; /* right half of the pill (state layer only) */
+}
+.quick-settings .quick-toggle-has-menu .quick-toggle-menu-button:rtl {
+  border-radius: 32px 0 0 32px; /* left half of the pill (state layer only) */
+}
+.quick-settings .quick-toggle-has-menu .quick-toggle-menu-button:ltr:checked {
+  border-radius: 0 24px 24px 0; /* right half of the active tile (see .quick-toggle-has-menu:checked) */
+}
+.quick-settings .quick-toggle-has-menu .quick-toggle-menu-button:rtl:checked {
+  border-radius: 24px 0 0 24px; /* left half of the active tile (see .quick-toggle-has-menu:checked) */
+}
+.quick-settings .quick-toggle-has-menu .quick-toggle-menu-button:hover,
+.quick-settings .quick-toggle-has-menu .quick-toggle-menu-button:checked:hover {
+  background-color: rgba({{colors.on_surface.default.red}}, {{colors.on_surface.default.green}}, {{colors.on_surface.default.blue}}, 0.08);
+  box-shadow: none;
+  color: {{colors.on_surface_variant.default.hex}}; /* visual: chevron onSurfaceVariant */
+}
+/* Press: hover state layer (8 %) under m3e-motion's ripple, which covers the whole tile (20-menus.css). */
+.quick-settings .quick-toggle-has-menu .quick-toggle-menu-button:active,
+.quick-settings .quick-toggle-has-menu .quick-toggle-menu-button:active:hover,
+.quick-settings .quick-toggle-has-menu .quick-toggle-menu-button:checked:active {
+  background-color: rgba({{colors.on_surface.default.red}}, {{colors.on_surface.default.green}}, {{colors.on_surface.default.blue}}, 0.08);
+  box-shadow: none;
+  color: {{colors.on_surface_variant.default.hex}}; /* visual: chevron onSurfaceVariant */
+}
+.quick-settings .quick-toggle-has-menu .quick-toggle-menu-button:insensitive {
+  background-color: transparent;
+  box-shadow: none;
+  color: rgba({{colors.on_surface_variant.default.red}}, {{colors.on_surface_variant.default.green}}, {{colors.on_surface_variant.default.blue}}, 0.38); /* visual: unavailable chevron, onSurfaceVariant at 0.38 like the content of the unavailable tile (Tile.kt) */
+}
+
+.quick-toggle,
+.quick-toggle .quick-toggle-icon,
+.quick-settings .quick-toggle-has-menu .quick-toggle-menu-button {
+  transition-duration: 150ms;
+}

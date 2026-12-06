@@ -13,7 +13,7 @@ time from its upstream at a pinned commit and is never committed to this reposit
 | **Papirus icon theme** | <https://github.com/PapirusDevelopmentTeam/papirus-icon-theme> | GPL-3.0 | Cloned at the pinned commit `bf53928`; `Papirus` and `Papirus-Dark` are copied to the user's icon directory. This repository only contains *symbolic links* to `Papirus-Dark` in `theme/icons/Material-Symbols`. |
 | **papirus-folders** | <https://github.com/PapirusDevelopmentTeam/papirus-folders> | MIT, Copyright (c) 2017 Papirus Development Team | Cloned at `0f838ee`, installed to `~/.local/bin`; recolours the Papirus folders from the palette. |
 | **Materia sound theme** | <https://github.com/nana-4/materia-sound-theme> | GPL-3.0; the sounds are Google's Material sound resources, **CC BY 4.0** (attribution: Google) | Cloned at `10d30e9`, built with meson into a staging directory, copied to `~/.local/share/sounds/Materia`. |
-| **Google Sans Flex** | <https://github.com/google/fonts> (`ofl/googlesansflex`), Copyright 2015 The Google Sans Flex Authors | **SIL Open Font License 1.1** | Downloaded at the pinned commit `a0e3dbc` and checked against a sha256; installed with its `OFL.txt`. |
+| **Roboto** (variable) | <https://github.com/google/fonts> (`ofl/roboto`), Copyright 2011 The Roboto Project Authors | **SIL Open Font License 1.1** | Downloaded at the pinned commit `1c627bf` and checked against a sha256; installed with its `OFL.txt`. |
 | **AOSP pointer drawables** | <https://android.googlesource.com/platform/frameworks/base> | Apache License 2.0, Copyright The Android Open Source Project | `tools/googlebook-cursors` downloads the vector drawables of the pinned commit, converts and renders them to Xcursor files in the user's icon directory. No AOSP file is stored here. |
 | **Material Symbols** (build input) | <https://github.com/google/material-design-icons> | Apache License 2.0 | `tools/material-symbols` downloads symbols from a pinned commit when the icon theme is regenerated. |
 | **matugen** | <https://github.com/InioX/matugen> | **GPL-2.0** (see the `LICENSE` of the project) | Release binary v4.2.0 (x86_64) downloaded from the project's GitHub release, checked against a sha256, installed to `~/.local/bin/matugen` unless a compatible one is already installed. It is run as a separate program (template renderer); nothing is linked or copied. |
@@ -42,7 +42,7 @@ future change copies parts of Material-Gnome into this repository, those files m
   hand-drawn and covered by the MIT License.
 - **Material 3 / Compose Material 3 tokens and motion values** (AndroidX, pinned commit
   `41edc910b2c7cf284c302543b435bfc7d2df1e49`, Apache License 2.0, Copyright The Android Open Source Project): numeric
-  values used by the stylesheets and the spring table in `theme/motion`; each value cites its token.
+  values used by the stylesheets and the springs written into them; the numbers carry a comment that names their token.
 - **Material 3 colour roles** are computed by Google's material-color-utilities (see above); this repository stores
   only the settings in `theme/matugen/palette.json`.
 

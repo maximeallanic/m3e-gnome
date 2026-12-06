@@ -105,10 +105,10 @@ MATERIA_URL=file://$fix/materia
 MATERIA_REV=$MATERIA_FIX_REV
 EXT_URL=file://$fix/extensions
 EXT_REV=$EXT_FIX_REV
-GSF_BASE=file://$fix/font
-GSF_URL_NAME=font.ttf
-GSF_SHA256=$(sha256sum "$fix/font/font.ttf" | cut -d' ' -f1)
-GSF_OFL_SHA256=$(sha256sum "$fix/font/OFL.txt" | cut -d' ' -f1)
+FONT_BASE=file://$fix/font
+FONT_URL_NAME=font.ttf
+FONT_SHA256=$(sha256sum "$fix/font/font.ttf" | cut -d' ' -f1)
+FONT_OFL_SHA256=$(sha256sum "$fix/font/OFL.txt" | cut -d' ' -f1)
 EOT
     export M3E_PINS_FILE="$T_ROOT/pins.sh"
 }

@@ -1,0 +1,47 @@
+/* Chrome: toolbar and active tab (one block) in secondary_container of the current mode; the tab strip stays in the
+   current mode's surface (theme). Matugen template (entry chrome, ~/.config/matugen/config.toml) → chrome-gtk4.css,
+   imported at the top of window-buttons-gtk4.css.
+   The toolbar role must keep the luminance side of the mode in every scheme, because Chrome draws on the tab strip
+   colours computed for the toolbar: a chrome:// favicon (New Tab) gets one colour that must read on the active tab
+   and on the inactive ones (favicon_utils.cc ThemeFavicon, min contrast of both), and the new tab button of an
+   unfocused window takes kColorToolbarButtonIconInactive (tab_strip_color_mixer.cc) over the inactive frame. Until
+   2026-11-14 this was primary_container, which the monochrome scheme (accent slate) inverts (tone 25 in light,
+   85 in dark): the New Tab favicon was dark on the dark active tab and the + button vanished when Chrome lost focus.
+   secondary_container stays light in light mode and dark in dark mode in every Material scheme.
+   Chrome follows the mode (decision 2026-10-09): Chrome takes its own light or dark scheme from the darkness of this
+   background (NativeThemeGtk: "use dark colors" when the window background is dark).
+   Both modes are written, light by default and dark under @media (prefers-color-scheme: dark), like the GTK 4 palette
+   (outils/gtk4-deux-modes.sh): a running Chrome follows a light/dark switch without a restart and without re-reading
+   the file (verified 2026-10-10, Chrome 155, GTK 4.24, bench scenario chrome-switch: same pixels as a Chrome started
+   after the switch). The colour-scheme change alone repaints this background within 2 s; Chrome recomputes its own
+   light or dark scheme only when gtk-theme changes, which material-sync does at every switch (reload_gtk): until
+   then, from dark to light, the highlighted row and round buttons of its menu and its blank page stay dark.
+
+   Chrome reads this background on a "window.background" node with no parent and no .csd class (real GTK 4 windows:
+   .csd; mutter X11 frames: .ssd-frame). Literal values, no redefined variables: Chrome also reads menus, entries and
+   tooltips under this node, which keep the mode's palette.
+   "> label" = text and icons laid on it; a plain descendant "label" would also reach the menus. */
+window.background:not(.csd):not(.ssd-frame) { background-color: {{colors.secondary_container.light.hex}}; }
+window.background:not(.csd):not(.ssd-frame) > label { color: {{colors.on_secondary_container.light.hex}}; }
+@media (prefers-color-scheme: dark) {
+  window.background:not(.csd):not(.ssd-frame) { background-color: {{colors.secondary_container.dark.hex}}; }
+  window.background:not(.csd):not(.ssd-frame) > label { color: {{colors.on_secondary_container.dark.hex}}; }
+}
+
+/* Chrome's dropdowns (autofill suggestions, <datalist>, <select>) and menus. Chrome renders every background of a node
+   path from its root down (ui/gtk/gtk_util.cc RenderBackground) and keeps the last opaque one; every node it creates
+   carries the class .chromium (AppendCssNodeToStyleContext), which real GTK widgets never do.
+   Dropdown path (gtk_color_mixers.cc kColorDropdown*): `combobox window.background.popup menu(gtk-combobox-popup-menu)
+   modelbutton.flat[:hover] cellview`. Its window node matched the toolbar rule above and nothing under it paints, so the
+   list took the toolbar's colour (then primary_container) under the mode's text colour: with the monochrome palette
+   (accent slate), primary_container is dark in light mode and light in dark mode, hence black on black and white on
+   white (2026-11-09). The list gets the menu surface of the theme (popover, m3e-gtk4.css) and its state layer. Chrome's
+   menus (`popover.background.menu contents`) need nothing: the theme's popover contents paints that surface.
+   0,3,2 beats the toolbar rule's 0,3,1. */
+combobox.chromium > window.background.popup.chromium {
+  background-color: var(--surface_container_high);
+  color: var(--on_surface);
+}
+combobox.chromium > window.popup.chromium modelbutton.chromium:hover {
+  background-image: image(alpha(var(--on_surface), 0.08));
+}

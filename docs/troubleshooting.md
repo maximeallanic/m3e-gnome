@@ -54,7 +54,7 @@ modes. Nautilus keeps running as a service:
 
 - Set *Settings > Appearance > Theme* to **GTK**. Without it Chrome ignores the title-bar styling.
 - Chrome reads the CSS only at startup (a light/dark switch is followed live, see above).
-- In light mode Chrome's toolbar and active tab stay dark by design of the template (`chrome-dark-gtk4.template`).
+- In light mode Chrome's toolbar and active tab stay dark by design of the template (`chrome-gtk4.template`).
 - Web page backgrounds, the New Tab page and selection inside pages do not come from GTK.
 
 ## Light mode

@@ -66,13 +66,13 @@ step_sounds() {
 }
 
 step_font() {
-    msg_step "Font: Google Sans Flex (SIL OFL 1.1)"
-    local dir="$DATA_HOME/fonts/GoogleSansFlex" tmp
-    if ((DRY_RUN)); then msg_info "[dry-run] download Google Sans Flex into $dir"; return 0; fi
+    msg_step "Font: Roboto (SIL OFL 1.1)"
+    local dir="$DATA_HOME/fonts/$FONT_DIRNAME" tmp
+    if ((DRY_RUN)); then msg_info "[dry-run] download Roboto into $dir"; return 0; fi
     make_tmp; tmp="$REPLY"
-    download_verified "$GSF_BASE/$GSF_URL_NAME" "$tmp/font.ttf" "$GSF_SHA256"
-    download_verified "$GSF_BASE/OFL.txt" "$tmp/OFL.txt" "$GSF_OFL_SHA256"
-    put_file "$tmp/font.ttf" "$dir/$GSF_FILE" 644
+    download_verified "$FONT_BASE/$FONT_URL_NAME" "$tmp/font.ttf" "$FONT_SHA256"
+    download_verified "$FONT_BASE/OFL.txt" "$tmp/OFL.txt" "$FONT_OFL_SHA256"
+    put_file "$tmp/font.ttf" "$dir/$FONT_FILE" 644
     put_file "$tmp/OFL.txt" "$dir/OFL.txt" 644
     run fc-cache -f "$dir"
 }

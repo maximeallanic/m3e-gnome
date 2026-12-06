@@ -1,0 +1,446 @@
+/* == Lock screen and GDM == */
+
+#lockDialogGroup {
+  background-color: {{colors.surface_container.dark.hex}};
+}
+.login-dialog,
+.unlock-dialog {
+  color: {{colors.on_surface.dark.hex}};
+}
+.login-dialog .caps-lock-warning-label,
+.login-dialog .login-dialog-message-warning,
+.unlock-dialog .caps-lock-warning-label,
+.unlock-dialog .login-dialog-message-warning {
+  color: {{colors.error.dark.hex}};
+}
+.login-dialog StEntry StIcon.capslock-warning,
+.unlock-dialog StEntry StIcon.capslock-warning {
+  warning-color: {{colors.error.dark.hex}};
+}
+.login-dialog-message,
+.login-dialog-message-hint,
+.login-dialog-banner-view .login-dialog-banner,
+.login-dialog-auth-list-title {
+  color: {{colors.on_surface_variant.dark.hex}};
+}
+
+/* User: name in Headline small (prompt) or Body large (list), default avatar Filled tonal (secondary_container,
+   on_secondary_container icon); logged-in account (GDM list): primary border. */
+.login-dialog .user-widget .user-widget-label,
+.unlock-dialog .user-widget .user-widget-label {
+  color: {{colors.on_surface.dark.hex}};
+}
+.login-dialog .user-widget.vertical .user-widget-label,
+.unlock-dialog .user-widget.vertical .user-widget-label {
+  font-size: 18pt;
+}
+.login-dialog .user-widget.horizontal .user-widget-label,
+.unlock-dialog .user-widget.horizontal .user-widget-label {
+  font-size: 12pt;
+}
+.login-dialog .user-widget .user-icon,
+.unlock-dialog .user-widget .user-icon {
+  background-color: {{colors.secondary_container.dark.hex}};
+  color: {{colors.on_secondary_container.dark.hex}};
+}
+.login-dialog-user-list-view .login-dialog-user-list .login-dialog-user-list-item:logged-in .user-icon {
+  border-color: {{colors.primary.dark.hex}};
+}
+
+/* Round buttons = Filled tonal icon buttons: Medium (56 dp, 24 icon) to switch user, choose the session and
+   accessibility; Small (40 dp) to cancel, next to the field. on_secondary_container layers blended; pressed: corners
+   12 (Medium) / 8 (Small); open menu (:checked, :active set by the JS of the session menu) = selected (secondary). */
+.login-dialog-button.a11y-button,
+.login-dialog-button.switch-user-button,
+.login-dialog-button.login-dialog-session-list-button,
+.login-dialog-button.login-dialog-auth-menu-button,
+.unlock-dialog .login-dialog-button.a11y-button,
+.unlock-dialog .login-dialog-button.switch-user-button,
+.unlock-dialog .login-dialog-button.login-dialog-session-list-button,
+.unlock-dialog .login-dialog-button.login-dialog-auth-menu-button {
+  padding: 16px;
+  border: none;
+  border-radius: 9999px;
+  background-color: {{colors.secondary_container.dark.hex}};
+  color: {{colors.on_secondary_container.dark.hex}};
+  box-shadow: none;
+}
+.login-dialog-button.cancel-button,
+.unlock-dialog .login-dialog-button.cancel-button {
+  padding: 8px;
+  border: none;
+  border-radius: 9999px;
+  background-color: {{colors.secondary_container.dark.hex}};
+  color: {{colors.on_secondary_container.dark.hex}};
+  box-shadow: none;
+}
+.login-dialog-button StIcon {
+  icon-size: 24px;
+}
+.login-dialog-button.a11y-button:hover,
+.login-dialog-button.cancel-button:hover,
+.login-dialog-button.switch-user-button:hover,
+.login-dialog-button.login-dialog-session-list-button:hover,
+.login-dialog-button.login-dialog-auth-menu-button:hover,
+.unlock-dialog .login-dialog-button.a11y-button:hover,
+.unlock-dialog .login-dialog-button.cancel-button:hover,
+.unlock-dialog .login-dialog-button.switch-user-button:hover,
+.unlock-dialog .login-dialog-button.login-dialog-session-list-button:hover,
+.unlock-dialog .login-dialog-button.login-dialog-auth-menu-button:hover {
+  background-color: st-mix({{colors.on_secondary_container.dark.hex}}, {{colors.secondary_container.dark.hex}}, 8%); /* visual: on_secondary_container state layer at 8 % (State.HoverStateLayerOpacity) blended into the background */
+  color: {{colors.on_secondary_container.dark.hex}};
+  box-shadow: none;
+}
+.login-dialog-button.a11y-button:focus,
+.login-dialog-button.cancel-button:focus,
+.login-dialog-button.switch-user-button:focus,
+.login-dialog-button.login-dialog-session-list-button:focus,
+.login-dialog-button.login-dialog-auth-menu-button:focus,
+.unlock-dialog .login-dialog-button.a11y-button:focus,
+.unlock-dialog .login-dialog-button.cancel-button:focus,
+.unlock-dialog .login-dialog-button.switch-user-button:focus,
+.unlock-dialog .login-dialog-button.login-dialog-session-list-button:focus,
+.unlock-dialog .login-dialog-button.login-dialog-auth-menu-button:focus {
+  background-color: st-mix({{colors.on_secondary_container.dark.hex}}, {{colors.secondary_container.dark.hex}}, 10%); /* visual: on_secondary_container state layer at 10 % (State.FocusStateLayerOpacity) blended into the background */
+  color: {{colors.on_secondary_container.dark.hex}};
+}
+.login-dialog-button.a11y-button:active,
+.login-dialog-button.switch-user-button:active,
+.login-dialog-button.login-dialog-session-list-button:active,
+.login-dialog-button.login-dialog-auth-menu-button:active,
+.unlock-dialog .login-dialog-button.a11y-button:active,
+.unlock-dialog .login-dialog-button.switch-user-button:active,
+.unlock-dialog .login-dialog-button.login-dialog-session-list-button:active,
+.unlock-dialog .login-dialog-button.login-dialog-auth-menu-button:active {
+  border-radius: 9px;
+  background-color: st-mix({{colors.on_secondary_container.dark.hex}}, {{colors.secondary_container.dark.hex}}, 10%); /* visual: on_secondary_container state layer at 10 % (State.PressedStateLayerOpacity) blended into the background */
+  color: {{colors.on_secondary_container.dark.hex}};
+}
+.login-dialog-button.cancel-button:active,
+.unlock-dialog .login-dialog-button.cancel-button:active {
+  border-radius: 6px;
+  background-color: st-mix({{colors.on_secondary_container.dark.hex}}, {{colors.secondary_container.dark.hex}}, 10%); /* visual: on_secondary_container state layer at 10 % (State.PressedStateLayerOpacity) blended into the background */
+  color: {{colors.on_secondary_container.dark.hex}};
+}
+.login-dialog-button.a11y-button:checked,
+.login-dialog-button.login-dialog-session-list-button:checked,
+.login-dialog-button.login-dialog-auth-menu-button:checked,
+.unlock-dialog .login-dialog-button.a11y-button:checked,
+.unlock-dialog .login-dialog-button.login-dialog-session-list-button:checked,
+.unlock-dialog .login-dialog-button.login-dialog-auth-menu-button:checked {
+  border-radius: 12px;
+  background-color: {{colors.secondary.dark.hex}};
+  color: {{colors.on_secondary.dark.hex}};
+}
+.login-dialog-button.a11y-button:insensitive,
+.login-dialog-button.cancel-button:insensitive,
+.login-dialog-button.switch-user-button:insensitive,
+.login-dialog-button.login-dialog-session-list-button:insensitive,
+.login-dialog-button.login-dialog-auth-menu-button:insensitive,
+.unlock-dialog .login-dialog-button.a11y-button:insensitive,
+.unlock-dialog .login-dialog-button.cancel-button:insensitive,
+.unlock-dialog .login-dialog-button.switch-user-button:insensitive,
+.unlock-dialog .login-dialog-button.login-dialog-session-list-button:insensitive,
+.unlock-dialog .login-dialog-button.login-dialog-auth-menu-button:insensitive {
+  background-color: rgba({{colors.on_surface.dark.red}}, {{colors.on_surface.dark.green}}, {{colors.on_surface.dark.blue}}, 0.12);
+  color: rgba({{colors.on_surface.dark.red}}, {{colors.on_surface.dark.green}}, {{colors.on_surface.dark.blue}}, 0.38);
+}
+/* Shell 51: the login options menu (.login-dialog-auth-menu-button) replaces the session menu (same rules above), and
+   "switch user" is a labelled button (ui/unlockDialog.js): Filled tonal button Medium (56 dp, 24 dp side spaces, Title
+   medium label, pressed corners ButtonMedium), same colours and state layers as the round buttons above. */
+.login-dialog-button.switch-user-button,
+.unlock-dialog .login-dialog-button.switch-user-button {
+  min-height: 56px;
+  padding: 0 24px;
+  font-size: 12pt;
+}
+.login-dialog-button.switch-user-button:active,
+.unlock-dialog .login-dialog-button.switch-user-button:active {
+  border-radius: 9px;
+}
+
+/* User list and list of authentication methods: M3E list items placed alone (spaced by 12, like
+   the original): cards on the screens' surface (surface.lock-card: surface_container_highest in dark, as a card on a
+   panel), Large corners; margins List.ItemTopSpace / ItemLeadingSpace; on_surface layers blended
+   (the JS sets :selected and the focus on hover, the original's !important ring adds to it: limit). */
+.login-dialog-user-list-view .login-dialog-user-list .login-dialog-user-list-item,
+.login-dialog .login-dialog-auth-list-item,
+.unlock-dialog .login-dialog-auth-list-item {
+  padding: 10px 16px;
+  border-radius: 12px;
+  background-color: {{colors.surface_container_highest.dark.hex}};
+  color: {{colors.on_surface.dark.hex}};
+  box-shadow: none;
+}
+.login-dialog-user-list-view .login-dialog-user-list .login-dialog-user-list-item:hover,
+.login-dialog .login-dialog-auth-list-item:hover,
+.unlock-dialog .login-dialog-auth-list-item:hover {
+  background-color: st-mix({{colors.on_surface.dark.hex}}, {{colors.surface_container_highest.dark.hex}}, 8%); /* visual: on_surface state layer at 8 % (State.HoverStateLayerOpacity) blended into the background */
+  color: {{colors.on_surface.dark.hex}};
+}
+.login-dialog-user-list-view .login-dialog-user-list .login-dialog-user-list-item:focus,
+.login-dialog-user-list-view .login-dialog-user-list .login-dialog-user-list-item:selected,
+.login-dialog .login-dialog-auth-list-item:focus,
+.login-dialog .login-dialog-auth-list-item:selected,
+.unlock-dialog .login-dialog-auth-list-item:focus,
+.unlock-dialog .login-dialog-auth-list-item:selected {
+  background-color: st-mix({{colors.on_surface.dark.hex}}, {{colors.surface_container_highest.dark.hex}}, 10%); /* visual: on_surface state layer at 10 % (State.FocusStateLayerOpacity) blended into the background */
+  color: {{colors.on_surface.dark.hex}};
+}
+.login-dialog-user-list-view .login-dialog-user-list .login-dialog-user-list-item:active,
+.login-dialog .login-dialog-auth-list-item:active,
+.unlock-dialog .login-dialog-auth-list-item:active {
+  border-radius: 12px;
+  background-color: st-mix({{colors.on_surface.dark.hex}}, {{colors.surface_container_highest.dark.hex}}, 10%); /* visual: on_surface state layer at 10 % (State.PressedStateLayerOpacity) blended into the background */
+  color: {{colors.on_surface.dark.hex}};
+}
+.login-dialog-user-list-view .login-dialog-user-list .login-dialog-user-list-item .login-dialog-timed-login-indicator {
+  background-color: {{colors.primary.dark.hex}};
+}
+
+/* "Not listed?" = Text button Small: primary label in Label large, 40 dp pill on hover, primary layers
+   8 / 10 %, corners of 8 when pressed. */
+.login-dialog-not-listed-button,
+.login-dialog-not-listed-button:hover,
+.login-dialog-not-listed-button:focus,
+.login-dialog-not-listed-button:active {
+  min-height: 40px;
+  padding: 0 16px;
+  border-radius: 9999px;
+  background-color: transparent;
+  color: {{colors.primary.dark.hex}};
+  box-shadow: none;
+}
+.login-dialog-not-listed-button:hover {
+  background-color: rgba({{colors.primary.dark.red}}, {{colors.primary.dark.green}}, {{colors.primary.dark.blue}}, 0.08);
+}
+.login-dialog-not-listed-button:focus {
+  background-color: rgba({{colors.primary.dark.red}}, {{colors.primary.dark.green}}, {{colors.primary.dark.blue}}, 0.1);
+}
+.login-dialog-not-listed-button:active,
+.login-dialog-not-listed-button:active:hover {
+  border-radius: 6px;
+  background-color: rgba({{colors.primary.dark.red}}, {{colors.primary.dark.green}}, {{colors.primary.dark.blue}}, 0.1);
+}
+.login-dialog-not-listed-label {
+  padding: 0;
+  font-size: 10.5pt;
+  color: {{colors.primary.dark.hex}};
+}
+
+/* Lock screen notifications = Filled cards (like the session's notifications, batch 6), in dark
+   palette; critical = error_container; counter = secondary_container badge. */
+.unlock-dialog-notifications-container .message,
+.unlock-dialog-notifications-container .unlock-dialog-notification-source {
+  border-radius: 12px; 
+  background-color: {{colors.surface_container_highest.dark.hex}};
+  color: {{colors.on_surface.dark.hex}};
+}
+.unlock-dialog-notifications-container .message .message-header,
+.unlock-dialog-notifications-container .unlock-dialog-notification-source .message-header {
+  color: {{colors.on_surface_variant.dark.hex}};
+}
+.unlock-dialog-notifications-container .message.critical,
+.unlock-dialog-notifications-container .unlock-dialog-notification-source.critical {
+  background-color: {{colors.error_container.dark.hex}};
+  color: {{colors.on_error_container.dark.hex}};
+}
+.unlock-dialog-notifications-container .message:active,
+.unlock-dialog-notifications-container .unlock-dialog-notification-source:active {
+  background-color: {{colors.surface_container_highest.dark.hex}};
+  box-shadow: inset 0 0 0 100px rgba({{colors.on_surface.dark.red}}, {{colors.on_surface.dark.green}}, {{colors.on_surface.dark.blue}}, 0.1); /* on_surface state layer at 10 % (State.PressedStateLayerOpacity) as a full inner shadow, like the session's cards (50-notifications.css) */
+}
+/* Lock screen media message (MediaMessage): the rules of the Notifications block (mode palette, selectors more
+   precise than the card above) are taken over here in dark palette, otherwise dark text on a dark card in light mode. */
+.unlock-dialog-notifications-container .message:hover {
+  background-color: {{colors.surface_container_highest.dark.hex}};
+  box-shadow: inset 0 0 0 100px rgba({{colors.on_surface.dark.red}}, {{colors.on_surface.dark.green}}, {{colors.on_surface.dark.blue}}, 0.08); /* on_surface state layer at 8 % (State.HoverStateLayerOpacity) as a full inner shadow, St having only one background */
+  color: {{colors.on_surface.dark.hex}};
+}
+.unlock-dialog-notifications-container .message:active,
+.unlock-dialog-notifications-container .message:active:hover {
+  box-shadow: inset 0 0 0 100px rgba({{colors.on_surface.dark.red}}, {{colors.on_surface.dark.green}}, {{colors.on_surface.dark.blue}}, 0.1); /* on_surface state layer at 10 % (State.PressedStateLayerOpacity) as a full inner shadow, like the session's cards (50-notifications.css) */
+  color: {{colors.on_surface.dark.hex}};
+}
+.unlock-dialog-notifications-container .message .message-header,
+.unlock-dialog-notifications-container .message .message-header .message-header-content .event-time {
+  color: {{colors.on_surface_variant.dark.hex}};
+}
+.unlock-dialog-notifications-container .message .message-box .message-content .message-title {
+  color: {{colors.on_surface.dark.hex}};
+}
+.unlock-dialog-notifications-container .message .message-box .message-content .message-body {
+  color: {{colors.on_surface_variant.dark.hex}};
+}
+.unlock-dialog-notifications-container .message .message-box .message-icon.message-themed-icon {
+  background-color: {{colors.secondary_container.dark.hex}};
+  color: {{colors.on_secondary_container.dark.hex}};
+}
+.unlock-dialog-notifications-container .message .message-header .message-expand-button,
+.unlock-dialog-notifications-container .message .message-header .message-close-button {
+  color: {{colors.on_surface_variant.dark.hex}};
+}
+.unlock-dialog-notifications-container .message .message-header .message-expand-button:hover,
+.unlock-dialog-notifications-container .message .message-header .message-close-button:hover {
+  background-color: rgba({{colors.on_surface_variant.dark.red}}, {{colors.on_surface_variant.dark.green}}, {{colors.on_surface_variant.dark.blue}}, 0.08);
+  color: {{colors.on_surface_variant.dark.hex}};
+}
+.unlock-dialog-notifications-container .message .message-header .message-expand-button:focus,
+.unlock-dialog-notifications-container .message .message-header .message-close-button:focus {
+  background-color: rgba({{colors.on_surface_variant.dark.red}}, {{colors.on_surface_variant.dark.green}}, {{colors.on_surface_variant.dark.blue}}, 0.1);
+  color: {{colors.on_surface_variant.dark.hex}};
+}
+.unlock-dialog-notifications-container .message .message-header .message-expand-button:active,
+.unlock-dialog-notifications-container .message .message-header .message-close-button:active,
+.unlock-dialog-notifications-container .message .message-header .message-expand-button:active:hover,
+.unlock-dialog-notifications-container .message .message-header .message-close-button:active:hover {
+  background-color: rgba({{colors.on_surface_variant.dark.red}}, {{colors.on_surface_variant.dark.green}}, {{colors.on_surface_variant.dark.blue}}, 0.1);
+  color: {{colors.on_surface_variant.dark.hex}};
+}
+.unlock-dialog-notifications-container .message .message-media-control {
+  color: {{colors.on_surface_variant.dark.hex}};
+}
+.unlock-dialog-notifications-container .message .message-media-control:hover {
+  background-color: rgba({{colors.on_surface_variant.dark.red}}, {{colors.on_surface_variant.dark.green}}, {{colors.on_surface_variant.dark.blue}}, 0.08);
+  color: {{colors.on_surface_variant.dark.hex}};
+}
+.unlock-dialog-notifications-container .message .message-media-control:active,
+.unlock-dialog-notifications-container .message .message-media-control:active:hover {
+  background-color: rgba({{colors.on_surface_variant.dark.red}}, {{colors.on_surface_variant.dark.green}}, {{colors.on_surface_variant.dark.blue}}, 0.1);
+  color: {{colors.on_surface_variant.dark.hex}};
+}
+.unlock-dialog-notifications-container .message .message-media-control:insensitive {
+  color: rgba({{colors.on_surface.dark.red}}, {{colors.on_surface.dark.green}}, {{colors.on_surface.dark.blue}}, 0.38);
+}
+.unlock-dialog-notification-count-text {
+  background-color: {{colors.secondary_container.dark.hex}};
+  color: {{colors.on_secondary_container.dark.hex}};
+}
+
+/* Parental controls (blocked session): button = Filled button (primary). */
+.parental-controls-shield .parental-controls-shield-button {
+  background-color: {{colors.primary.dark.hex}};
+  color: {{colors.on_primary.dark.hex}};
+}
+
+/* Warning of the "session already open" dialog (modal dialog of the session: mode palette): error_container
+   instead of the original's amber. */
+.conflicting-session-dialog-content .conflicting-session-dialog-desc-warning {
+  background-color: {{colors.error_container.default.hex}};
+  color: {{colors.on_error_container.default.hex}};
+}
+
+/* Top bar of the lock and login screens: without a background (wallpaper below), buttons of the session's bar
+   (Top bar block: XSmall, on_surface content, Square variant: 12 dp on hover, full when selected in filled
+   primary, layers 8 / 10 / 10 %) in dark palette. GDM clock: shape on .clock, as in the session. */
+#panel.unlock-screen,
+#panel.login-screen,
+#m3e-panel-background.unlock-screen,
+#m3e-panel-background.login-screen {
+  background-color: transparent;
+}
+
+#m3e-panel-background.unlock-screen,
+#m3e-panel-background.login-screen {
+  transition-duration: 0ms;
+}
+#panel.unlock-screen .panel-button,
+#panel.login-screen .panel-button {
+  margin: 1px 1px; /* like the session's bar (10-top-bar.css): (bar − 32 dp XSmall button) / 2 above and below, 2 × half-gap between two buttons */
+  -natural-hpadding: 6px;
+  -minimum-hpadding: 6px;
+  border: none;
+  border-radius: 9px;
+  background-color: transparent;
+  box-shadow: none;
+  color: {{colors.on_surface.dark.hex}};
+}
+#panel.unlock-screen .panel-button:hover,
+#panel.login-screen .panel-button:hover {
+  background-color: rgba({{colors.on_surface.dark.red}}, {{colors.on_surface.dark.green}}, {{colors.on_surface.dark.blue}}, 0.08);
+  box-shadow: none;
+}
+#panel.unlock-screen .panel-button:focus,
+#panel.login-screen .panel-button:focus {
+  background-color: rgba({{colors.on_surface.dark.red}}, {{colors.on_surface.dark.green}}, {{colors.on_surface.dark.blue}}, 0.1);
+  box-shadow: none;
+}
+#panel.unlock-screen .panel-button:active,
+#panel.unlock-screen .panel-button:active:focus,
+#panel.unlock-screen .panel-button:checked,
+#panel.unlock-screen .panel-button:checked:focus,
+#panel.login-screen .panel-button:active,
+#panel.login-screen .panel-button:active:focus,
+#panel.login-screen .panel-button:checked,
+#panel.login-screen .panel-button:checked:focus {
+  border-radius: 9999px;
+  background-color: {{colors.primary.dark.hex}};
+  box-shadow: none;
+  color: {{colors.on_primary.dark.hex}};
+}
+#panel.unlock-screen .panel-button:active:hover,
+#panel.unlock-screen .panel-button:checked:hover,
+#panel.login-screen .panel-button:active:hover,
+#panel.login-screen .panel-button:checked:hover {
+  border-radius: 9999px;
+  background-color: {{colors.primary.dark.hex}};
+  box-shadow: inset 0 0 0 100px rgba({{colors.on_primary.dark.red}}, {{colors.on_primary.dark.green}}, {{colors.on_primary.dark.blue}}, 0.08); /* on_primary state layer at 8 % (State.HoverStateLayerOpacity) as a full inner shadow, like the session's bar (10-top-bar.css) */
+  color: {{colors.on_primary.dark.hex}};
+}
+/* Login screen with m3e-connexion (disposition.js): the greeter's login options and accessibility buttons sit in the
+   bar's right box like the lock's accessibility indicator, as plain St buttons with the bar button class. A
+   PanelMenu.ButtonBox gives its child the -natural-hpadding of .panel-button as room on each side and the panel sizes
+   the icon (.system-status-icon); a plain button reads neither, so the same room is its padding and its icon gets the
+   bar icon size. */
+#panel.login-screen .panel-button.login-dialog-bar-button {
+  padding: 0 6px;
+}
+#panel.login-screen .panel-button.login-dialog-bar-button StIcon {
+  icon-size: 16px;
+  padding: 0;
+  margin: 0;
+}
+#panel.unlock-screen .panel-button.clock-display,
+#panel.login-screen .panel-button.clock-display {
+  -natural-hpadding: 0;
+  -minimum-hpadding: 0;
+  color: {{colors.on_surface.dark.hex}};
+}
+#panel.unlock-screen .panel-button.clock-display .clock,
+#panel.login-screen .panel-button.clock-display .clock {
+  padding: 0 16px;
+  border: none;
+  border-radius: 9px;
+  background-color: transparent;
+  box-shadow: none;
+  color: {{colors.on_surface.dark.hex}};
+}
+#panel.unlock-screen .panel-button.clock-display:hover .clock,
+#panel.login-screen .panel-button.clock-display:hover .clock {
+  background-color: rgba({{colors.on_surface.dark.red}}, {{colors.on_surface.dark.green}}, {{colors.on_surface.dark.blue}}, 0.08);
+  box-shadow: none;
+}
+#panel.unlock-screen .panel-button.clock-display:focus .clock,
+#panel.login-screen .panel-button.clock-display:focus .clock {
+  background-color: rgba({{colors.on_surface.dark.red}}, {{colors.on_surface.dark.green}}, {{colors.on_surface.dark.blue}}, 0.1);
+  box-shadow: none;
+}
+#panel.unlock-screen .panel-button.clock-display:active .clock,
+#panel.login-screen .panel-button.clock-display:active .clock,
+#panel.unlock-screen .panel-button.clock-display:checked .clock,
+#panel.login-screen .panel-button.clock-display:checked .clock {
+  border-radius: 9999px;
+  background-color: {{colors.primary.dark.hex}};
+  box-shadow: none;
+  color: {{colors.on_primary.dark.hex}};
+}
+
+/* State transitions (hover, press, focus, selection): St cross-fades the old rendering into the new one (background, corners,
+   shadow; not the text or the icons of the children). */
+.login-dialog-button,
+.login-dialog-not-listed-button,
+.login-dialog .login-dialog-auth-list-item,
+.unlock-dialog .login-dialog-auth-list-item,
+.login-dialog-user-list-view .login-dialog-user-list .login-dialog-user-list-item {
+  transition-duration: 150ms;
+}

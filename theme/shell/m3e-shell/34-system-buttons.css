@@ -1,0 +1,147 @@
+/* == System buttons == */
+/* Icon buttons of the panel: Tonal icon button Small (40 dp, 24 dp icon, round, 6 dp when pressed); the system row
+   (.quick-settings-system-item) overrides them below with the Pixel's footer buttons. Flat buttons of the sliders (.icon-button.flat): Standard icon
+   button (no container, on_surface_variant). Battery (.power-item, QuickToggle): Tonal button Small. Focus:
+   !important ring of the original sheet, without a layer (see the tiles). */
+.quick-settings .icon-button {
+  padding: 8px;
+  border-radius: 9999px;
+  background-color: {{colors.secondary_container.default.hex}};
+  box-shadow: none;
+  color: {{colors.on_secondary_container.default.hex}};
+}
+.quick-settings .icon-button StIcon {
+  icon-size: 24px;
+}
+.quick-settings .icon-button:hover {
+  background-color: {{colors.secondary_container.default.hex}};
+  box-shadow: inset 0 0 0 100px rgba({{colors.on_secondary_container.default.red}}, {{colors.on_secondary_container.default.green}}, {{colors.on_secondary_container.default.blue}}, 0.08); /* on_secondary_container state layer at 8 % (State.HoverStateLayerOpacity) as a full inner shadow, St having only one background */
+  color: {{colors.on_secondary_container.default.hex}};
+}
+.quick-settings .icon-button:focus,
+.quick-settings .icon-button:focus:hover {
+  background-color: {{colors.secondary_container.default.hex}};
+  color: {{colors.on_secondary_container.default.hex}};
+}
+.quick-settings .icon-button:active,
+.quick-settings .icon-button:active:hover,
+.quick-settings .icon-button:active:focus {
+  border-radius: 6px;
+  background-color: {{colors.secondary_container.default.hex}};
+  box-shadow: inset 0 0 0 100px rgba({{colors.on_secondary_container.default.red}}, {{colors.on_secondary_container.default.green}}, {{colors.on_secondary_container.default.blue}}, 0.08); /* on_secondary_container hover state layer 8 % under the ripple (State.HoverStateLayerOpacity) as a full inner shadow, St having only one background */
+  color: {{colors.on_secondary_container.default.hex}};
+}
+.quick-settings .icon-button:insensitive {
+  background-color: rgba({{colors.on_surface.default.red}}, {{colors.on_surface.default.green}}, {{colors.on_surface.default.blue}}, 0.12);
+  box-shadow: none;
+  color: rgba({{colors.on_surface.default.red}}, {{colors.on_surface.default.green}}, {{colors.on_surface.default.blue}}, 0.38);
+}
+.quick-settings .icon-button.flat,
+.quick-settings .icon-button.flat:focus {
+  background-color: transparent;
+  box-shadow: none;
+  color: {{colors.on_surface_variant.default.hex}};
+}
+.quick-settings .icon-button.flat:hover {
+  background-color: rgba({{colors.on_surface_variant.default.red}}, {{colors.on_surface_variant.default.green}}, {{colors.on_surface_variant.default.blue}}, 0.08);
+  box-shadow: none;
+  color: {{colors.on_surface_variant.default.hex}};
+}
+/* Press: hover state layer (8 %) under m3e-motion's ripple, see 20-menus.css. */
+.quick-settings .icon-button.flat:active,
+.quick-settings .icon-button.flat:active:hover {
+  border-radius: 6px;
+  background-color: rgba({{colors.on_surface_variant.default.red}}, {{colors.on_surface_variant.default.green}}, {{colors.on_surface_variant.default.blue}}, 0.08);
+  box-shadow: none;
+  color: {{colors.on_surface_variant.default.hex}};
+}
+.quick-settings .icon-button.flat:insensitive {
+  background-color: transparent;
+  color: rgba({{colors.on_surface.default.red}}, {{colors.on_surface.default.green}}, {{colors.on_surface.default.blue}}, 0.38);
+}
+.quick-settings-system-item .power-item {
+  min-height: 40px;
+  border-radius: 9999px;
+}
+.quick-settings-system-item .power-item .quick-toggle-icon {
+  icon-size: 20px;
+  padding: 10px; /* 40 px high like the buttons next to it (the tile icon padding made it 42) */
+}
+.quick-settings-system-item .power-item:active,
+.quick-settings-system-item .power-item:active:hover {
+  border-radius: 6px;
+}
+/* Non-clickable battery (no Power panel): text only, like the original sheet. */
+.quick-settings-system-item .power-item:insensitive {
+  background-color: transparent;
+  color: {{colors.on_surface.default.hex}};
+}
+
+/* System row, after the Pixel's quick-settings footer (FooterActions.kt, 11-reglages-rapides.xml): 40 dp circles with a 20 dp
+   glyph, 8 dp apart. Settings (and the GNOME extras, screenshot and lock) = inactive button: surfaceEffect1 / onSurface, the
+   colours of the battery chip and of the tiles; power (the button m3e-extensions' qsPower.js marks with m3e-power-button) = active button: primary / onPrimary. Circle in every
+   state (CircleExpandable has no pressed shape). Hover and press: the content colour's state layer as a full inner shadow. */
+.quick-settings-system-item > StBoxLayout {
+  spacing: 8px;
+}
+.quick-settings-system-item .icon-button,
+.quick-settings-system-item .icon-button:active,
+.quick-settings-system-item .icon-button:active:hover,
+.quick-settings-system-item .icon-button:active:focus {
+  padding: 10px;
+  border-radius: 9999px;
+  background-color: {{colors.surface_container_low.default.hex}};
+  box-shadow: none;
+  color: {{colors.on_surface.default.hex}};
+}
+.quick-settings-system-item .icon-button StIcon {
+  icon-size: 20px;
+}
+.quick-settings-system-item .icon-button:hover {
+  background-color: {{colors.surface_container_low.default.hex}}; /* the panel's .icon-button:hover above sets secondary_container: it would win over the rest colour */
+  color: {{colors.on_surface.default.hex}};
+  box-shadow: inset 0 0 0 100px rgba({{colors.on_surface.default.red}}, {{colors.on_surface.default.green}}, {{colors.on_surface.default.blue}}, 0.08);
+}
+.quick-settings-system-item .icon-button:focus,
+.quick-settings-system-item .icon-button:focus:hover {
+  background-color: {{colors.surface_container_low.default.hex}};
+  color: {{colors.on_surface.default.hex}};
+}
+.quick-settings-system-item .icon-button:active,
+.quick-settings-system-item .icon-button:active:hover,
+.quick-settings-system-item .icon-button:active:focus {
+  box-shadow: inset 0 0 0 100px rgba({{colors.on_surface.default.red}}, {{colors.on_surface.default.green}}, {{colors.on_surface.default.blue}}, 0.08);
+}
+.quick-settings-system-item .icon-button:insensitive {
+  background-color: rgba({{colors.on_surface.default.red}}, {{colors.on_surface.default.green}}, {{colors.on_surface.default.blue}}, 0.12);
+  box-shadow: none;
+  color: rgba({{colors.on_surface.default.red}}, {{colors.on_surface.default.green}}, {{colors.on_surface.default.blue}}, 0.38);
+}
+.quick-settings-system-item .icon-button.m3e-power-button,
+.quick-settings-system-item .icon-button.m3e-power-button:focus,
+.quick-settings-system-item .icon-button.m3e-power-button:focus:hover,
+.quick-settings-system-item .icon-button.m3e-power-button:active,
+.quick-settings-system-item .icon-button.m3e-power-button:active:hover,
+.quick-settings-system-item .icon-button.m3e-power-button:active:focus {
+  background-color: {{colors.primary.default.hex}};
+  color: {{colors.on_primary.default.hex}};
+}
+.quick-settings-system-item .icon-button.m3e-power-button:hover {
+  box-shadow: inset 0 0 0 100px rgba({{colors.on_primary.default.red}}, {{colors.on_primary.default.green}}, {{colors.on_primary.default.blue}}, 0.08);
+}
+.quick-settings-system-item .icon-button.m3e-power-button:active,
+.quick-settings-system-item .icon-button.m3e-power-button:active:hover,
+.quick-settings-system-item .icon-button.m3e-power-button:active:focus {
+  box-shadow: inset 0 0 0 100px rgba({{colors.on_primary.default.red}}, {{colors.on_primary.default.green}}, {{colors.on_primary.default.blue}}, 0.08);
+}
+.quick-settings-system-item .icon-button.m3e-power-button:insensitive {
+  background-color: rgba({{colors.on_surface.default.red}}, {{colors.on_surface.default.green}}, {{colors.on_surface.default.blue}}, 0.12);
+  box-shadow: none;
+  color: rgba({{colors.on_surface.default.red}}, {{colors.on_surface.default.green}}, {{colors.on_surface.default.blue}}, 0.38);
+}
+
+/* State transitions (hover, press, focus, selection): St cross-fades the old rendering into the new one (background, corners,
+   shadow; not the text or the icons of the children). */
+.quick-settings .icon-button {
+  transition-duration: 150ms;
+}

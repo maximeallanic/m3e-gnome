@@ -121,7 +121,7 @@ l'installateur modifie est consigné, et `./uninstall.sh` remet les choses en pl
 - **Icônes.** Thème d'icônes symboliques `Material-Symbols` construit à partir de Material Symbols, avec repli sur
   Papirus (icônes d'applications en couleur, couleur des dossiers accordée à la palette).
 - **Curseur.** Pointeurs Googlebook issus d'AOSP, construits en fichiers Xcursor, noir (par défaut) ou blanc.
-- **Sons et police.** Thème sonore Materia ; Google Sans Flex comme police d'interface.
+- **Sons et police.** Thème sonore Materia ; Roboto comme police d'interface.
 - **Mouvement.** Animations M3E à ressorts pour le Shell et les fenêtres, fournies par le compagnon
   [m3e-gnome-extensions](https://github.com/maximeallanic/m3e-gnome-extensions).
 - **Aucun gras, nulle part.** Une règle voulue de ce thème (voir les [notes de conception](docs/design-notes.md), en anglais).
@@ -214,7 +214,7 @@ la commande et demandé confirmation.
 | Points d'entrée GTK | `~/.config/gtk-3.0/gtk.css`, `~/.config/gtk-4.0/{gtk.css,gtk-dark.css,colors.css}` |
 | Icônes : `Material-Symbols`, `Papirus`, `Papirus-Dark`, `Papirus-Symbolic` | `~/.local/share/icons/` |
 | Curseur : `Googlebook` ou `Googlebook-White` (aussi `~/.icons/default`) | `~/.local/share/icons/` |
-| Sons (`Materia`), police (Google Sans Flex) | `~/.local/share/sounds/`, `~/.local/share/fonts/` |
+| Sons (`Materia`), police (Roboto) | `~/.local/share/sounds/`, `~/.local/share/fonts/` |
 | Scripts de palette et matugen (s'il manque) | `~/.local/bin/`, `~/.local/lib/material-palette/` |
 | Service de palette | `~/.config/systemd/user/material-sync.service` |
 | Extensions complémentaires | `~/.local/share/gnome-shell/extensions/` |
@@ -268,9 +268,10 @@ invite à vous déconnecter et reconnecter. Détails : [docs/troubleshooting.md]
   l'installation.
 - **Applications Flatpak :** rien dans l'installateur ne donne aux applications isolées accès au thème ni aux feuilles
   de style de l'utilisateur. Non testé.
-- Passage de GNOME 50 à 51 en cours : la feuille du verrouillage et de la connexion et l'assistant GDM sont vérifiés
-  sur 51.0, le reste a été validé pour la dernière fois sur 50.5, et les extensions compagnes (qui modifient des
-  classes privées du Shell) déclarent encore Shell 50 à la révision épinglée : Shell 51 ne les charge donc pas encore.
+- **GNOME non modifié uniquement.** Le rendu tourne avec le GTK, la libadwaita, le Mutter et le Shell de votre
+  distribution. Une partie de ce que fait le bureau de l'auteur (poignées d'interrupteur et indicateurs d'onglet qui
+  glissent, pointeur qui change de forme en douceur, popovers qui s'effacent) demande des correctifs de ces paquets ;
+  le détail est dans [docs/patched-packages.md](docs/patched-packages.md) (en anglais).
 - Les animations de libadwaita écrites en dur dans la bibliothèque ne peuvent pas être restylées en CSS.
 - Quelques surfaces du Shell sont des approximations, car St (la boîte à outils du Shell) ne sait pas exprimer la forme
   Material.
@@ -285,7 +286,7 @@ notes de conception, développement, FAQ.
 ## Dépôts liés
 
 - [m3e-gnome-extensions](https://github.com/maximeallanic/m3e-gnome-extensions) : M3E Motion, M3E for Extensions et
-  Status Bar (GNOME Shell 50 à la révision épinglée ; pas encore portées vers 51).
+  Status Bar, les extensions compagnes du Shell (GNOME Shell 51).
 
 ## Langue
 
@@ -306,7 +307,7 @@ sécurité : [SECURITY.md](SECURITY.md). Changements : [CHANGELOG.md](CHANGELOG.
 - [material-color-utilities](https://github.com/material-foundation/material-color-utilities) : calcul de la palette.
 - [Material Symbols](https://github.com/google/material-design-icons) (Apache-2.0).
 - Dessins vectoriels des pointeurs d'AOSP (Apache-2.0), utilisés pour construire le curseur Googlebook.
-- [Google Sans Flex](https://github.com/google/fonts/tree/main/ofl/googlesansflex) (SIL OFL 1.1).
+- [Roboto](https://github.com/google/fonts/tree/main/ofl/roboto) (SIL OFL 1.1).
 - [Thème sonore Materia](https://github.com/nana-4/materia-sound-theme).
 - Jetons Material 3 et valeurs de mouvement d'AndroidX et de Material Components (Apache-2.0).
 

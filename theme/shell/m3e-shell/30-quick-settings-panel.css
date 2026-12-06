@@ -1,0 +1,19 @@
+/* == Quick settings: panel == */
+/* Panel = surface.bubble, the OSD's surface (2026-12-04; was surface_container; text colour: base of the Menus block), Extra large corners, level 3 shadow (spec §3).
+   GNOME's grid with Android's spacing (8 dp between tiles, qs_tile_margin_*) instead of the original sheet's 12 px; the columns are
+   the tiles' (31-quick-settings-tiles.css). */
+.popup-menu-content.quick-settings {
+  padding: 16px; /* visual: padding of the panel (GNOME: 18 px; the menu base sets 2/4), 16 dp like the margins of the tiles and the lists */
+  border-radius: 22px;
+  background-color: {{colors.surface.default.hex}}; /* the bubble (the OSD's surface, 2026-12-04), not a menu: the tile menu unfolded in it (surface.bubble-menu) keeps its step off it */
+  box-shadow: 0 2px 8px rgba({{colors.shadow.default.red}}, {{colors.shadow.default.green}}, {{colors.shadow.default.blue}}, 0.43); 
+}
+/* Android's spacing between tiles, in a row and between rows (qs_tile_margin_horizontal / _vertical, 8 dp). */
+.quick-settings-grid {
+  spacing-rows: 8px;
+  spacing-columns: 8px;
+}
+
+.m3e-qs-scroll {
+  -st-vfade-offset: 24px;
+}

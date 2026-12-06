@@ -1,0 +1,160 @@
+/* == Lock screen: clock and password field (spec 2026-10-09-m3e-verrouillage-design.md §6, §14, §15) == */
+
+/* Clock = the Pixel's large Flex clock: dark primary_fixed (measured #dae9b1), proportional digits, weight 400 (no
+   bold), centred lines. Size: single token component.lock.clock-size, set on the ink of the hour digits
+   (component.lock.clock-digits). Date in Title medium on_surface, hint unchanged. */
+.unlock-dialog-clock {
+  color: {{colors.on_surface.dark.hex}};
+}
+.unlock-dialog-clock .unlock-dialog-clock-time {
+  color: {{colors.primary_fixed.dark.hex}};
+  font-size: 156px;
+  font-feature-settings: "pnum";
+  text-align: center;
+}
+.unlock-dialog-clock .unlock-dialog-clock-date {
+  font-size: 12pt;
+  color: {{colors.on_surface.dark.hex}};
+}
+.unlock-dialog-clock .unlock-dialog-clock-hint {
+  font-size: 10.5pt;
+  color: {{colors.on_surface_variant.dark.hex}};
+}
+
+/* Prompt row (Shell 51): authPrompt.js puts the field in .login-dialog-prompt-entry-area (BinLayout, the field fills
+   it) inside .login-dialog-button-box, which the stock sheet fixes at 4em: minus the stock 0.5em margins of the entry
+   area, the field would get about 41 px whatever its own height. The row takes the natural height of its children
+   instead, so the field keeps component.lock.field-height at any text scale, and the entry area keeps the stock pitch
+   of the row in px (4em at the 14 px body size = 56 px) with the pill centred: (56 − 44) / 2 above and below. The
+   row never goes below that pitch, so it does not shrink when authPrompt hides the entry area (clear(), between PAM
+   questions, authentication list, web login). The horizontal margins of the stock sheet are kept. */
+.unlock-dialog .login-dialog-button-box,
+.login-dialog .login-dialog-button-box {
+  height: auto;
+  min-height: 56px;
+}
+.unlock-dialog .login-dialog-prompt-entry-area,
+.login-dialog .login-dialog-prompt-entry-area {
+  margin-top: 6px;
+  margin-bottom: 6px;
+}
+
+/* Password field = Outlined text field as a pill (PasswordBouncer.kt: OutlinedSecureTextField,
+   RoundedCornerShape(28.dp)), on the lock and login screens (decision D4). Outline on_surface_variant at rest (1 px)
+   and at focus (2 px, decision D6: the phone is the reference), transparent container. Shell 51 draws its Submit
+   button (and the spinner) inside the field, at the end of the line: it is a trailing icon, so the text stays at the
+   start (PasswordBouncer.kt: TextAlign.Start as soon as there is a trailing icon) and the end of the field is kept
+   for it. St counts min-height without the border: 44 px − 2 × the border. */
+.unlock-dialog .login-dialog-prompt-entry,
+.unlock-dialog .login-dialog-prompt-entry:hover,
+.unlock-dialog .login-dialog-prompt-entry:focus,
+.unlock-dialog .login-dialog-prompt-entry:insensitive,
+.login-dialog .login-dialog-prompt-entry,
+.login-dialog .login-dialog-prompt-entry:hover,
+.login-dialog .login-dialog-prompt-entry:focus,
+.login-dialog .login-dialog-prompt-entry:insensitive {
+  min-width: 215px;
+  min-height: 42px;
+  padding: 0 12px;
+  border: 1px solid {{colors.on_surface_variant.dark.hex}};
+  border-radius: 22px;
+  background-color: transparent;
+  color: {{colors.on_surface.dark.hex}};
+  box-shadow: none;
+  font-size: 12pt;
+  caret-color: {{colors.primary.dark.hex}};
+  selection-background-color: rgba({{colors.primary.dark.red}}, {{colors.primary.dark.green}}, {{colors.primary.dark.blue}}, 0.4);
+  selected-color: {{colors.on_surface.dark.hex}};
+}
+.unlock-dialog .login-dialog-prompt-entry:hover,
+.login-dialog .login-dialog-prompt-entry:hover {
+  background-color: rgba({{colors.on_surface.dark.red}}, {{colors.on_surface.dark.green}}, {{colors.on_surface.dark.blue}}, 0.08);
+}
+.unlock-dialog .login-dialog-prompt-entry:focus,
+.unlock-dialog .login-dialog-prompt-entry:focus:hover,
+.login-dialog .login-dialog-prompt-entry:focus,
+.login-dialog .login-dialog-prompt-entry:focus:hover {
+  min-height: 40px;
+  border-width: 2px;
+  border-color: {{colors.on_surface_variant.dark.hex}};
+  background-color: transparent;
+  box-shadow: none !important; /* important: the stock sheet draws a 2 px inset focus ring with !important on this field (.login-dialog and .unlock-dialog); added to the 2 px focus outline it would double the stroke (bench: 5.3 px at scale 1.333) */
+}
+.unlock-dialog .login-dialog-prompt-entry:insensitive,
+.login-dialog .login-dialog-prompt-entry:insensitive {
+  border-color: rgba({{colors.on_surface.dark.red}}, {{colors.on_surface.dark.green}}, {{colors.on_surface.dark.blue}}, 0.12);
+  background-color: transparent;
+  color: rgba({{colors.on_surface.dark.red}}, {{colors.on_surface.dark.green}}, {{colors.on_surface.dark.blue}}, 0.38);
+}
+.unlock-dialog .login-dialog-prompt-entry StLabel.hint-text,
+.login-dialog .login-dialog-prompt-entry StLabel.hint-text {
+  color: {{colors.on_surface_variant.dark.hex}};
+}
+
+/* Trailing icon (Shell 51): .login-dialog-default-button-well is laid at the end of .login-dialog-prompt-entry-area,
+   over the field. The field keeps its end for it (48 dp × 56/72, after the rules above to win over "padding"); the
+   stock sheet keeps that room on every descendant of the field instead (".login-dialog-prompt-entry :ltr", the
+   peek icon and the hint included), which is cancelled so it is not counted twice. The well centres the 24 px icon
+   (common rule .login-dialog-button StIcon of 80) in that room, inside the outline at rest (the focus outline grows
+   inwards without moving it), and the margin the stock sheet sets on the children of the well
+   (".login-dialog-default-button-well :ltr") is cancelled. Transparent button (stock sheet); icon on_surface_variant
+   like the IconButton of the bouncer, also under the pointer (the stock sheet turns it to its light text colour). */
+.unlock-dialog .login-dialog-prompt-entry:ltr,
+.login-dialog .login-dialog-prompt-entry:ltr {
+  padding-right: 37px;
+}
+.unlock-dialog .login-dialog-prompt-entry:rtl,
+.login-dialog .login-dialog-prompt-entry:rtl {
+  padding-left: 37px;
+}
+.unlock-dialog .login-dialog-prompt-entry :ltr,
+.login-dialog .login-dialog-prompt-entry :ltr {
+  padding-right: 0;
+}
+.unlock-dialog .login-dialog-prompt-entry :rtl,
+.login-dialog .login-dialog-prompt-entry :rtl {
+  padding-left: 0;
+}
+.unlock-dialog .login-dialog-default-button-well:ltr,
+.login-dialog .login-dialog-default-button-well:ltr {
+  margin-right: 7px;
+}
+.unlock-dialog .login-dialog-default-button-well:rtl,
+.login-dialog .login-dialog-default-button-well:rtl {
+  margin-left: 7px;
+}
+.unlock-dialog .login-dialog-default-button-well :ltr,
+.login-dialog .login-dialog-default-button-well :ltr {
+  margin-right: 0;
+}
+.unlock-dialog .login-dialog-default-button-well :rtl,
+.login-dialog .login-dialog-default-button-well :rtl {
+  margin-left: 0;
+}
+.unlock-dialog .login-dialog-button.next-button,
+.unlock-dialog .login-dialog-button.next-button:hover,
+.unlock-dialog .login-dialog-button.next-button:active,
+.login-dialog .login-dialog-button.next-button,
+.login-dialog .login-dialog-button.next-button:hover,
+.login-dialog .login-dialog-button.next-button:active {
+  color: {{colors.on_surface_variant.dark.hex}};
+}
+/* Insensitive while the prompt waits (AuthPrompt.updateSensitivity): disabled trailing icon of the Outlined text
+   field. */
+.unlock-dialog .login-dialog-button.next-button:insensitive,
+.login-dialog .login-dialog-button.next-button:insensitive {
+  color: rgba({{colors.on_surface.dark.red}}, {{colors.on_surface.dark.green}}, {{colors.on_surface.dark.blue}}, 0.38);
+}
+
+/* Scrim of the clock page (decision D3): sharp wallpaper as on the Pixel, under a dark surface scrim; set above the
+   backgrounds by m3e-motion (lock-prompt.js), its opacity follows the inverse of the prompt page's background. */
+.unlock-dialog-m3e-scrim {
+  background-color: rgba({{colors.surface.dark.red}}, {{colors.surface.dark.green}}, {{colors.surface.dark.blue}}, 0.2);
+}
+/* Background of the prompt page (2026-11-16 user, surface.lock): the panels' surface over the sharp wallpaper, laid by
+   m3e-motion (lock-prompt.js, which turns the Shell's blur of the wallpaper off), its opacity the prompt page's
+   progress. Opaque here, as the panels are without their blur; m3e-extensions blurs under it in the panels' material
+   while the panels are blurred (lockBlur.js, shell/src-extensions/94-lock-blur.css: their floor and legibility). */
+.unlock-dialog-m3e-material {
+  background-color: {{colors.surface_container.dark.hex}};
+}

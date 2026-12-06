@@ -5,11 +5,23 @@
   "contrast": 0.0,
   "fallback_color": "#b7966a",
   "custom_colors": {
-    "ansi_red": { "color": "#f44336", "blend": true },
-    "ansi_green": { "color": "#4caf50", "blend": true },
-    "ansi_yellow": { "color": "#ffc107", "blend": true },
-    "ansi_blue": { "color": "#2196f3", "blend": true },
-    "ansi_magenta": { "color": "#9c27b0", "blend": true },
-    "ansi_cyan": { "color": "#00bcd4", "blend": true }
+    "ansi_red": { "color": "#bf616a", "blend": true },
+    "ansi_green": { "color": "#a3be8c", "blend": true },
+    "ansi_yellow": { "color": "#ebcb8b", "blend": true },
+    "ansi_blue": { "color": "#81a1c1", "blend": true },
+    "ansi_magenta": { "color": "#b48ead", "blend": true },
+    "ansi_cyan": { "color": "#88c0d0", "blend": true }
+  },
+  "terminal": {
+    "background": { "light": "surface", "dark": "surface_container_high" },
+    "ratio": 4.5,
+    "bright_ratio": 7.0,
+    "colors": ["ansi_red", "ansi_green", "ansi_yellow", "ansi_blue", "ansi_magenta", "ansi_cyan"],
+    "neutral": {
+      "black": { "light": 12, "dark": 4.5 },
+      "bright_black": { "light": 7, "dark": 5.5 },
+      "white": { "light": 5.5, "dark": 8 },
+      "bright_white": { "light": 4.5, "dark": 12 }
+    }
   }
 }

@@ -14,7 +14,6 @@ step_palette_files() {
     # into the theme directories.
     put_tree "$REPO_ROOT/theme/shell/m3e-shell" "$M3E_CONFIG/shell"
     put_tree "$REPO_ROOT/theme/overrides" "$M3E_CONFIG/overrides" --exclude README.md
-    put_file "$REPO_ROOT/theme/motion/gtk/m3e-gtk4-motion.css" "$M3E_CONFIG/overrides/m3e-gtk4-motion.css" 644
     put_file "$REPO_ROOT/theme/shell/m3e-extensions-template.css" "$M3E_CONFIG/m3e-extensions-template.css" 644
     # Our own matugen directory: a user's ~/.config/matugen/ is neither read nor replaced (the scripts pass --config).
     put_file "$REPO_ROOT/theme/matugen/config.toml" "$MATUGEN_DIR/config.toml" 644
@@ -46,7 +45,6 @@ write_gtk_imports() {
     for f in gtk.css gtk-dark.css; do
         put_text "$CONFIG_HOME/gtk-4.0/$f" 644 <<EOT
 @import url("$t/gtk-4.0/$f");
-@import url("$o/m3e-gtk4-motion.css");
 @import url("$o/m3e-gtk4.css");
 @import url("$o/window-buttons-gtk4.css");
 @import url("$o/no-bold-gtk4.css");
@@ -114,6 +112,13 @@ record_generated() {
 
 step_palette_service() {
     msg_step "Palette service ($SERVICE)"
+    # No systemd user manager (a container, a session started without systemd): nothing can watch the wallpaper.
+    # The theme itself is installed; `material-sync` re-renders the palette when run by hand.
+    if ! ((DRY_RUN)) && ! systemctl --user show-environment >/dev/null 2>&1; then
+        msg_warn "no systemd user session: the palette will not follow the wallpaper by itself (run material-sync after a change)"
+        state_set service none
+        return 0
+    fi
     run systemctl --user daemon-reload
     run systemctl --user enable --now "$SERVICE"
     state_set service enabled

@@ -1,0 +1,94 @@
+/* == Tile menu == */
+/* Unfolded menu of a tile (.quick-toggle-menu): surface_container_high (spec §3), Large corners, M3E menu
+   items (one line of 48 dp, 16 dp margins, Body large; on_surface layer edge to edge, over the whole
+   width of the card, as in all menus: user's decision of 2026-10-15, which replaces the Expressive
+   corners 4/12/16 of the items). The original sheet makes it a card that lightens on hover: fixed background in
+   all states. Header: icon = Tonal icon button Small (Filled when the tile is active),
+   title Title large, subtitle on_surface_variant. */
+.quick-toggle-menu,
+.quick-toggle-menu:hover,
+.quick-toggle-menu:active,
+.quick-toggle-menu:active:hover,
+.quick-toggle-menu:active:focus,
+.quick-toggle-menu:focus,
+.quick-toggle-menu:focus:hover,
+.quick-toggle-menu:insensitive {
+  padding: 12px 0; /* visual: 12 dp at the top and the bottom (GNOME: 0.818em); nothing on the sides, the items' state layer goes from one edge to the other (decision 2026-10-15) */
+  border: none;
+  border-radius: 12px; /* corners of the menu inscribed in the panel (Extra large) */
+  background-color: <* if {{ is_dark_mode }} *>{{colors.surface_container.default.hex}}<* else *>{{colors.surface_container_low.default.hex}}<* endif *>;
+  color: {{colors.on_surface.default.hex}};
+}
+/* Header: on the same column as the items' content (ItemLeadingSpace). */
+.quick-toggle-menu .header {
+  padding-left: 16px;
+  padding-right: 16px;
+}
+.quick-toggle-menu .header .icon {
+  icon-size: 24px;
+  padding: 8px;
+  border-radius: 9999px;
+  background-color: {{colors.secondary_container.default.hex}};
+  color: {{colors.on_secondary_container.default.hex}};
+}
+.quick-toggle-menu .header .icon.active {
+  background-color: {{colors.primary.default.hex}};
+  color: {{colors.on_primary.default.hex}};
+}
+.quick-toggle-menu .header .title {
+  font-size: 16.5pt;
+  color: {{colors.on_surface.default.hex}};
+}
+.quick-toggle-menu .header .subtitle {
+  font-size: 9pt;
+  color: {{colors.on_surface_variant.default.hex}};
+}
+.quick-toggle-menu .popup-menu-item {
+  min-height: 48px; 
+  padding: 0 16px;
+  border-radius: 0;
+  background-color: transparent;
+  box-shadow: none;
+  font-size: 12pt;
+  color: {{colors.on_surface.default.hex}};
+}
+.quick-toggle-menu .popup-menu-item > StIcon {
+  icon-size: 20px;
+  color: {{colors.on_surface_variant.default.hex}};
+}
+.quick-toggle-menu .popup-menu-item:hover {
+  background-color: rgba({{colors.on_surface.default.red}}, {{colors.on_surface.default.green}}, {{colors.on_surface.default.blue}}, 0.08);
+  color: {{colors.on_surface.default.hex}};
+}
+.quick-toggle-menu .popup-menu-item:focus,
+.quick-toggle-menu .popup-menu-item:selected {
+  background-color: rgba({{colors.on_surface.default.red}}, {{colors.on_surface.default.green}}, {{colors.on_surface.default.blue}}, 0.1);
+  color: {{colors.on_surface.default.hex}};
+}
+/* Press: hover state layer (8 %) under m3e-motion's ripple, see 20-menus.css. */
+.quick-toggle-menu .popup-menu-item:active,
+.quick-toggle-menu .popup-menu-item:active:hover,
+.quick-toggle-menu .popup-menu-item:active:focus {
+  background-color: rgba({{colors.on_surface.default.red}}, {{colors.on_surface.default.green}}, {{colors.on_surface.default.blue}}, 0.08);
+  color: {{colors.on_surface.default.hex}};
+}
+.quick-toggle-menu .popup-menu-item:insensitive {
+  background-color: transparent;
+  color: rgba({{colors.on_surface.default.red}}, {{colors.on_surface.default.green}}, {{colors.on_surface.default.blue}}, 0.38);
+}
+/* Separator of a tile menu: the divider between two groups of the Menus block (20-menus.css,
+   outline_variant at component.menu.divider-opacity over the card). A separator is a
+   .popup-menu-item too: the row rule above gave it the height and the margins of a row, a blank row between
+   two groups (measured at the bench, 2026-10-12). `auto`, not 0: St takes a CSS min-height as the
+   actor's minimum in place of its content's, and a scrolled list gives each row its minimum (a scrolled extension list): at 0
+   the divider disappears there. */
+.quick-toggle-menu .popup-menu-item.popup-separator-menu-item {
+  min-height: auto;
+  padding: 0;
+}
+
+/* State transitions (hover, press, focus, selection): St cross-fades the old rendering into the new one (background, corners,
+   shadow; not the text or the icons of the children). */
+.quick-toggle-menu .popup-menu-item {
+  transition-duration: 150ms;
+}

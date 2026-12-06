@@ -29,7 +29,7 @@ flowchart LR
    - GTK colours: `~/.themes/Material-Gnome/gtk-{3,4}.0/colors.css` rendered from the base theme's
      `colors-template.css`. The installer rewrites the GTK 4 template (`tools/gtk4-two-modes.sh`) so that its
      `colors.css` holds both palettes, light by default and dark inside `@media (prefers-color-scheme: dark)`.
-   - Shell: the Shell stylesheet is split into 21 parts (`theme/shell/m3e-shell/NN-*.css`, one concern each). matugen
+   - Shell: the Shell stylesheet is split into 32 parts (`theme/shell/m3e-shell/NN-*.css`, one concern each). matugen
      renders each part to `~/.cache/m3e-gnome/shell/`, and the `post_hook` of the last part concatenates them, in order,
      into `~/.themes/M3E-Shell/gnome-shell/gnome-shell.css`. They are concatenated rather than `@import`ed because St
      gives imported sheets a lower priority than the main one. Three small SVG templates (`theme/overrides/event-dot*.svg.template`)
@@ -43,9 +43,8 @@ flowchart LR
 
 ## GTK stylesheet cascade
 
-`~/.config/gtk-4.0/gtk.css` and `gtk-dark.css` import, in this order: the Material-Gnome stylesheet, the generated
-spring table (`m3e-gtk4-motion.css`), `m3e-gtk4.css` (an index that imports the component parts), `window-buttons-gtk4.css`
-and `no-bold-gtk4.css`. `~/.config/gtk-3.0/gtk.css` imports `m3e-gtk3.css`, `window-buttons-gtk3.css` and
+`~/.config/gtk-4.0/gtk.css` and `gtk-dark.css` import, in this order: the Material-Gnome stylesheet, `m3e-gtk4.css` (one sheet; the
+springs are written into it as `cubic-bezier()` and `linear()` easings), `window-buttons-gtk4.css` and `no-bold-gtk4.css`. `~/.config/gtk-3.0/gtk.css` imports `m3e-gtk3.css`, `window-buttons-gtk3.css` and
 `no-bold-gtk3.css`. Chrome reads GTK 4, so these files style it too. `~/.config/gtk-4.0/colors.css` is a link to the
 generated colours.
 

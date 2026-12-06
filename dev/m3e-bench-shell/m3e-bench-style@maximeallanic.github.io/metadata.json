@@ -3,7 +3,7 @@
   "name": "M3E Shell style bench",
   "description": "Bench extension: puts a candidate stylesheet and captures the Shell surfaces in a nested Shell (never enabled in the real session).",
   "shell-version": [
-    "50"
+    "51"
   ],
   "version": 1,
   "m3e-bench-name": "io.github.maximeallanic.M3eBenchStyle",

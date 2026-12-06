@@ -2,7 +2,7 @@
 # m3e-gnome installer: Material 3 Expressive theme for GNOME. Runs as your user (no root), changes only your home
 # directory, is idempotent, and is fully reversible with ./uninstall.sh.
 #
-#   ./install.sh [options]
+#   ./install.sh [options]          (from a clone or an unpacked release)
 #
 # Options:
 #   --dry-run             print what would be done, change nothing
@@ -23,7 +23,46 @@
 #   --version, -h, --help
 #
 # See README.md. Backups of everything replaced: ~/.local/share/m3e-gnome/backup/<timestamp>/ (restore.sh).
+# One line: curl -fsSL https://raw.githubusercontent.com/maximeallanic/m3e-gnome/main/install.sh | bash -s -- [options]
 set -euo pipefail
+
+# Release this script installs when it is piped into bash. Written by `scripts/release.sh pin`, never by hand.
+RELEASE_VERSION=""
+RELEASE_SHA256=""
+
+# One-line install (`curl ... | bash`): download the pinned release, check its SHA-256, run the installer it holds.
+bootstrap() {
+    local base=${M3E_RELEASE_BASE_URL:-https://github.com/maximeallanic/m3e-gnome/releases/download} file work status
+    if [[ -z "$RELEASE_VERSION" || -z "$RELEASE_SHA256" ]]; then
+        cat >&2 <<'EOT'
+error: no release of m3e-gnome is pinned in this script yet, so there is nothing to download. Install from a clone:
+    git clone https://github.com/maximeallanic/m3e-gnome.git && cd m3e-gnome && ./install.sh
+EOT
+        exit 1
+    fi
+    for cmd in curl tar sha256sum; do
+        command -v "$cmd" >/dev/null || { echo "error: $cmd is required to download the release" >&2; exit 1; }
+    done
+    file="m3e-gnome-$RELEASE_VERSION.tar.gz"
+    work=$(mktemp -d)
+    echo "Downloading m3e-gnome $RELEASE_VERSION..."
+    curl -fsSL --proto '=https,file' -o "$work/$file" "$base/v$RELEASE_VERSION/$file" ||
+        { rm -rf -- "$work"; echo "error: could not download $base/v$RELEASE_VERSION/$file" >&2; exit 1; }
+    if ! echo "$RELEASE_SHA256  $work/$file" | sha256sum -c --quiet - >/dev/null 2>&1; then
+        rm -rf -- "$work"
+        echo "error: the downloaded release does not match its pinned SHA-256: refusing to run it" >&2
+        exit 1
+    fi
+    tar -xzf "$work/$file" -C "$work"
+    status=0
+    bash "$work/m3e-gnome-$RELEASE_VERSION/install.sh" "$@" || status=$?
+    rm -rf -- "$work"
+    exit "$status"
+}
+# Piped into bash there is no script file: bootstrap. (A copy that sits outside a tree is not a valid installer.)
+if [[ -z "${BASH_SOURCE[0]:-}" || ! -f "${BASH_SOURCE[0]}" || ! -d "$(dirname -- "${BASH_SOURCE[0]}")/lib" ]]; then
+    bootstrap "$@"
+fi
 
 REPO_ROOT="$(dirname -- "$(readlink -f -- "${BASH_SOURCE[0]}")")"
 LIB="$REPO_ROOT/lib"

@@ -1,0 +1,43 @@
+/* == Sliders == */
+
+.slider,
+.slider:hover,
+.slider:active,
+.slider:focus {
+  color: {{colors.primary.default.hex}};
+  -barlevel-height: 31px; /* visual: BrightnessSlider track 40 dp × 56/72 */
+  -barlevel-background-color: rgba({{colors.surface_effect_1.default.red}}, {{colors.surface_effect_1.default.green}}, {{colors.surface_effect_1.default.blue}}, {{colors.surface_effect_1.default.opacity}}); /* visual: BrightnessSlider : piste inactive = surfaceEffect1 */
+  -barlevel-active-background-color: {{colors.primary.default.hex}};
+  -barlevel-overdrive-color: {{colors.error.default.hex}};
+  -slider-handle-radius: 2px; /* half of the bar handle (Slider.HandleWidth = 4 dp) drawn by m3e-motion: value travel from 2 px to width − 2 px, like the centre of the bar */
+}
+/* The quick settings' sliders sit on the bubble (surface.bubble): their inactive track is the tile's colour (surface.bubble-tile), not the translucent
+   surface_effect_1 above, which is the bubble's own colour in light (2026-12-04, the bubbles on the OSD's surface). */
+.quick-slider .slider,
+.quick-slider .slider:hover,
+.quick-slider .slider:active,
+.quick-slider .slider:focus {
+  -barlevel-background-color: {{colors.surface_container_low.default.hex}};
+}
+/* Focus ring of the slider: on its .slider-bin container (original !important ring); background = focus layer. */
+.quick-slider .slider-bin:focus,
+.quick-slider .slider-bin:focus:hover {
+  background-color: rgba({{colors.primary.default.red}}, {{colors.primary.default.green}}, {{colors.primary.default.blue}}, 0.1);
+  color: {{colors.on_surface.default.hex}};
+}
+
+.quick-slider .slider-bin {
+  transition-duration: 150ms;
+}
+
+/* Icon of the sliders (40 px flat button: 8 + 24 + 8) on the column of the tile icons: centre at 8 + 56 / 2 =
+   36 px from the row's edge (tile padding, 56 px target), against 20 px without a margin (measured 2026-10-07:
+   11 physical px further left). */
+/* Leading icon only (:first-child): on the volume's trailing chevron, the margin shortened its track by 8 px
+   compared with the other sliders (measured 2026-10-07: end at 300 px against 308). */
+.quick-slider .icon-button.flat:first-child:ltr {
+  margin-left: 12px; /* padding-start 8 + 48 / 2 − 40 / 2 */
+}
+.quick-slider .icon-button.flat:first-child:rtl {
+  margin-right: 12px; /* padding-start 8 + 48 / 2 − 40 / 2 */
+}

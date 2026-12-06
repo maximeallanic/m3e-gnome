@@ -116,7 +116,7 @@ changes is recorded, and `./uninstall.sh` puts it back.
 - **Icons.** `Material-Symbols` symbolic icon theme built from Material Symbols, falling back to Papirus (colour app
   icons, folder colour matched to the palette).
 - **Cursor.** Googlebook pointers from AOSP, built as Xcursor files, black (default) or white.
-- **Sounds and font.** Materia sound theme; Google Sans Flex as interface font.
+- **Sounds and font.** Materia sound theme; Roboto as interface font.
 - **Motion.** Spring-based M3E animations for the Shell and windows, from the
   [m3e-gnome-extensions](https://github.com/maximeallanic/m3e-gnome-extensions) companion.
 - **No bold anywhere.** A deliberate rule of this theme (see [design notes](docs/design-notes.md)).
@@ -144,7 +144,18 @@ Only the default XDG layout is supported (`~/.config`, `~/.cache`, `~/.local/sha
 
 ## Install
 
-Run it from your GNOME session (it needs `gsettings`/dconf and a session bus), as your user, without `sudo`:
+In your GNOME session, as your user, without `sudo` (the script asks for it only to install missing system packages,
+and only if you pass `--install-deps`):
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/maximeallanic/m3e-gnome/main/install.sh | bash
+```
+
+That script holds the version and the SHA-256 of one release tarball. It downloads it, refuses to go on if the hash does
+not match, and runs the installer inside. Read it first if you prefer: it is the `install.sh` of this repository. Pass
+options after `bash -s --`, for example `| bash -s -- --dry-run`.
+
+To read everything before running it:
 
 ```sh
 git clone https://github.com/maximeallanic/m3e-gnome
@@ -206,7 +217,7 @@ packages: `./install.sh --install-deps` runs your package manager with `sudo` af
 | GTK entry points | `~/.config/gtk-3.0/gtk.css`, `~/.config/gtk-4.0/{gtk.css,gtk-dark.css,colors.css}` |
 | Icons: `Material-Symbols`, `Papirus`, `Papirus-Dark`, `Papirus-Symbolic` | `~/.local/share/icons/` |
 | Cursor: `Googlebook` or `Googlebook-White` (also `~/.icons/default`) | `~/.local/share/icons/` |
-| Sounds (`Materia`), font (Google Sans Flex) | `~/.local/share/sounds/`, `~/.local/share/fonts/` |
+| Sounds (`Materia`), font (Roboto) | `~/.local/share/sounds/`, `~/.local/share/fonts/` |
 | Palette scripts and matugen (if missing) | `~/.local/bin/`, `~/.local/lib/material-palette/` |
 | Palette service | `~/.config/systemd/user/material-sync.service` |
 | Companion extensions | `~/.local/share/gnome-shell/extensions/` |
@@ -258,9 +269,9 @@ out and in. Details: [docs/troubleshooting.md](docs/troubleshooting.md).
   The login screen follows the stylesheet only, not your wallpaper colours live: it is frozen at install time.
 - **Flatpak applications:** nothing in the installer gives sandboxed applications access to the theme or the user
   stylesheets. Untested.
-- Being moved from GNOME 50 to 51: the lock and login stylesheet and the GDM helper are verified on 51.0, the rest was
-  last validated on 50.5, and the companion extensions (which patch private Shell classes) still declare Shell 50 at
-  the pinned revision, so Shell 51 does not load them yet.
+- **Stock GNOME only.** The look runs on the GTK, libadwaita, Mutter and Shell your distribution ships. Some of what the
+  author's own desktop does (sliding switch handles and tab indicators, a pointer that changes shape smoothly, popovers
+  that fade out) needs patches to those packages; what and where is in [docs/patched-packages.md](docs/patched-packages.md).
 - Libadwaita animations that are hard-coded in the library cannot be restyled in CSS.
 - A few Shell surfaces are approximations because St (the Shell's toolkit) cannot express the Material shape.
 
@@ -274,7 +285,7 @@ development, FAQ.
 ## Related repositories
 
 - [m3e-gnome-extensions](https://github.com/maximeallanic/m3e-gnome-extensions): M3E Motion, M3E for Extensions and
-  Status Bar (GNOME Shell 50 at the pinned revision; not ported to 51 yet).
+  Status Bar, the companion Shell extensions (GNOME Shell 51).
 
 ## Language
 
@@ -295,7 +306,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) and [docs/development.md](docs/developmen
 - [material-color-utilities](https://github.com/material-foundation/material-color-utilities): palette maths.
 - [Material Symbols](https://github.com/google/material-design-icons) (Apache-2.0).
 - AOSP pointer drawables (Apache-2.0), used to build the Googlebook cursor.
-- [Google Sans Flex](https://github.com/google/fonts/tree/main/ofl/googlesansflex) (SIL OFL 1.1).
+- [Roboto](https://github.com/google/fonts/tree/main/ofl/roboto) (SIL OFL 1.1).
 - [Materia sound theme](https://github.com/nana-4/materia-sound-theme).
 - Material 3 tokens and motion values from AndroidX and Material Components (Apache-2.0).
 

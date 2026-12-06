@@ -3,7 +3,7 @@
   "name": "M3E screenshot driver",
   "description": "Capture driver of dev/screenshots: stages the theme into the private directories of a nested Shell, opens Shell surfaces, places windows, drives the virtual pointer and keyboard and takes screenshots. Never enable it in a real session.",
   "shell-version": [
-    "50"
+    "51"
   ],
   "version": 1,
   "m3e-bench-name": "io.github.maximeallanic.M3eShots",

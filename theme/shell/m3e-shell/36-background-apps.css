@@ -1,0 +1,13 @@
+/* == Background Apps item (js/ui/status/backgroundApps.js) == */
+/* « N Background Apps »: a QuickToggle with a menu that has no icon badge on its start side (the Shell moves its icon to
+   the end and fakes a chevron), so the title sits at the tile's edge: the generic tile rule (31-quick-settings-tiles.css,
+   `.quick-toggle > StBoxLayout`: 6 px at the start, where the other tiles carry their 44 px badge) leaves it 6 px from the
+   pill's rounded end. The title starts on the column the menu rows and the tile menu header start on
+   (compose.List.ItemLeadingSpace); the other side keeps the tile's own padding next to the chevron. Physical sides: the box lays
+   its children out right to left in RTL, so the rule moves to the right side there. */
+.background-apps-quick-toggle:ltr > StBoxLayout {
+  padding-left: 16px;
+}
+.background-apps-quick-toggle:rtl > StBoxLayout {
+  padding-right: 16px;
+}

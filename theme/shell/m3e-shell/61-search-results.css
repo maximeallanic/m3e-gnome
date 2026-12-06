@@ -1,0 +1,99 @@
+/* == Search results == */
+/* List sections (.search-section-content): surface_container_high container with Large corners (spec §3; "docked"
+   view of search image 12). List results (.list-search-result) and provider (.search-provider-icon):
+   M3E list items, same values as the tile menu (batch 5): 56 dp, 16 dp margins, Body large on_surface,
+   description on_surface_variant; Expressive corners 4 dp, 12 on hover, 16 when pressed and on focus; on_surface layer.
+   Default result (:selected, :highlighted) and :checked = selected item (secondary_container, corners 16).
+   Grid results: App grid block (same tiles). Replaces the colour rule of the Extensions block
+   (.list-search-result, .search-provider-icon, .grid-search-result: on_surface), removed at task 7. */
+.search-section-content {
+  padding: 12px; /* visual: GNOME padding kept (12 dp), the items carry their 16 dp margins */
+  border: none;
+  border-radius: 12px;
+  background-color: {{colors.surface_container_high.default.hex}};
+  color: {{colors.on_surface.default.hex}};
+}
+.search-statustext {
+  color: {{colors.on_surface_variant.default.hex}};
+}
+.list-search-result,
+.search-provider-icon {
+  min-height: 56px;
+  padding: 0 16px;
+  border: none;
+  border-radius: 3px;
+  background-color: transparent;
+  box-shadow: none;
+  font-size: 12pt;
+  color: {{colors.on_surface.default.hex}};
+}
+.list-search-result:hover,
+.search-provider-icon:hover {
+  border-radius: 9px;
+  background-color: rgba({{colors.on_surface.default.red}}, {{colors.on_surface.default.green}}, {{colors.on_surface.default.blue}}, 0.08);
+  color: {{colors.on_surface.default.hex}};
+}
+.list-search-result:focus,
+.search-provider-icon:focus,
+.list-search-result:focus:hover,
+.search-provider-icon:focus:hover {
+  border-radius: 12px;
+  background-color: rgba({{colors.on_surface.default.red}}, {{colors.on_surface.default.green}}, {{colors.on_surface.default.blue}}, 0.1);
+  color: {{colors.on_surface.default.hex}};
+}
+.list-search-result:active,
+.search-provider-icon:active,
+.list-search-result:active:hover,
+.search-provider-icon:active:hover,
+.list-search-result:active:focus,
+.search-provider-icon:active:focus {
+  border-radius: 12px;
+  background-color: rgba({{colors.on_surface.default.red}}, {{colors.on_surface.default.green}}, {{colors.on_surface.default.blue}}, 0.1);
+  color: {{colors.on_surface.default.hex}};
+}
+.list-search-result:highlighted,
+.search-provider-icon:highlighted,
+.list-search-result:selected,
+.search-provider-icon:selected,
+.list-search-result:checked,
+.search-provider-icon:checked,
+.list-search-result:selected:hover,
+.search-provider-icon:selected:hover,
+.list-search-result:selected:active,
+.search-provider-icon:selected:active {
+  border-radius: 12px;
+  background-color: {{colors.secondary_container.default.hex}};
+  color: {{colors.on_secondary_container.default.hex}};
+}
+.list-search-result:insensitive,
+.search-provider-icon:insensitive {
+  background-color: transparent;
+  color: rgba({{colors.on_surface.default.red}}, {{colors.on_surface.default.green}}, {{colors.on_surface.default.blue}}, 0.38);
+}
+.list-search-result .list-search-result-description {
+  font-size: 10.5pt;
+  color: {{colors.on_surface_variant.default.hex}};
+}
+.list-search-result:selected .list-search-result-description,
+.list-search-result:highlighted .list-search-result-description {
+  color: {{colors.on_secondary_container.default.hex}};
+}
+/* Provider name: section header in Title small (14); at 16 (Body large of the items), the original's fixed width of
+   120 px truncated it earlier than in the initial state ("Documents d…" instead of "Documents de …"). */
+.search-provider-icon .list-search-provider-content .list-search-provider-details {
+  font-size: 10.5pt;
+  color: {{colors.on_surface.default.hex}};
+}
+/* System actions (power off, lock… as results): tonal badge (Tonal icon button) rather than the original sheet's white at
+   10 %, invisible in light mode. */
+.system-action-icon {
+  background-color: {{colors.secondary_container.default.hex}};
+  color: {{colors.on_secondary_container.default.hex}};
+}
+
+/* State transitions (hover, press, focus, selection): St cross-fades the old rendering into the new one (background, corners,
+   shadow; not the text or the icons of the children). */
+.list-search-result,
+.search-provider-icon {
+  transition-duration: 150ms;
+}

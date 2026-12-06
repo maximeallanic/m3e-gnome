@@ -15,7 +15,7 @@ if cmd in ("enable", "disable"):
     p.write_text(json.dumps(svc))
 elif cmd == "is-active":
     sys.exit(0 if svc.get(names[0]) else 3)
-elif cmd == "daemon-reload":
+elif cmd in ("daemon-reload", "show-environment"):
     pass
 else:
     f.fail("unsupported systemctl call: " + " ".join(a))

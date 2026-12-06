@@ -1,19 +1,1489 @@
-/* Material 3 Expressive for GTK 3 (see the project docs).
- * GTK 3: colours are @role names (@define-color from Material-Gnome), no var().
- * Imported by the user's gtk-3.0/gtk.css (first: the user gtk.css already ranks above the theme).
- * Every numeric value cites its token (dev/reference/m3e-tokens.json) or "M3E-visual: <reason>".
- * Check: dev/m3e-bench/verify_tokens.py (run by dev/verify-theme-material.sh).
- *
- * This file is only an index. The rules live in the m3e-gtk3-<concern>.css files below, imported
- * in the original cascade order: do not reorder them. GTK 3 resolves each @import url() relative
- * to this file, and @import statements must come first.
- */
-@import url("m3e-gtk3-buttons.css");
-@import url("m3e-gtk3-selection-controls.css");
-@import url("m3e-gtk3-entries.css");
-@import url("m3e-gtk3-sliders-progress.css");
-@import url("m3e-gtk3-popovers-dialogs.css");
-@import url("m3e-gtk3-navigation.css");
-@import url("m3e-gtk3-lists.css");
-@import url("m3e-gtk3-motion.css");
-@import url("m3e-gtk3-misc.css");
+/* == buttons == */
+/* Default button = Filled tonal, Small size. State layer = label colour (currentColor) at 8 / 10 %.
+   The GTK 3 theme draws its states with inset box-shadow and radial gradient: reset. */
+button {
+  min-height: 40px;
+  min-width: 0;
+  padding: 0 16px 0 16px;
+  border: none;
+  border-radius: 20px; /* CornerFull (ButtonSmall.ContainerShapeRound) as half the height in px: GTK interpolates the value, 9999px made the shape morph invisible */
+  outline: 3px solid transparent; /* the ring's width is always there and only its colour moves: GTK 3 cannot animate outline: none to a solid outline */
+  outline-offset: 2px;
+  box-shadow: none;
+  background-image: none;
+  background-size: auto;
+  -gtk-icon-effect: none;
+}
+button,
+button:hover,
+button:active,
+button.keyboard-activating,
+button:focus {
+  background-color: @secondary_container;
+  color: @on_secondary_container;
+}
+button:hover {
+  border-radius: 20px; /* CornerFull (ButtonSmall.ContainerShapeRound) as half the height in px: GTK interpolates the value, 9999px made the shape morph invisible */
+  background-image: image(alpha(currentColor, 0.08));
+  box-shadow: 0 1px 2px alpha(@shadow, 0.3), 0 1px 3px 1px alpha(@shadow, 0.15); /* ombre Elevation niveau 1 (FilledTonalButton.HoverContainerElevation = 1 dp) */
+}
+button:active,
+button.keyboard-activating {
+  border-radius: 6px;
+  background-image: image(alpha(currentColor, 0.1));
+  box-shadow: none;
+  outline: none;
+}
+button:focus {
+  outline: 3px solid @secondary; /* 3 dp focus ring in secondary (Switch.FocusIndicatorColor, "states" images); GTK 3 has no :focus-visible and only shows it with the keyboard */
+}
+button:checked,
+button:checked:hover,
+button:checked:active {
+  border-radius: 9px;
+  background-color: @secondary;
+  color: @on_secondary;
+}
+button:checked label,
+button:checked image {
+  color: inherit;
+}
+
+/* Filled: suggested action */
+button.suggested-action,
+button.suggested-action:hover,
+button.suggested-action:active,
+button.suggested-action:focus {
+  background-color: @primary;
+  color: @on_primary;
+}
+/* Filled, error role: destructive action */
+button.destructive-action,
+button.destructive-action:hover,
+button.destructive-action:active,
+button.destructive-action:focus {
+  background-color: @error;
+  color: @on_error;
+}
+
+/* Text button (flat): primary label (image "default text button style states") */
+button.flat,
+button.flat:hover,
+button.flat:active,
+button.flat:focus {
+  background-color: transparent;
+  color: @primary;
+}
+button.flat:hover {
+  box-shadow: none;
+}
+
+/* Icon buttons: lone icon button = Filled tonal icon button, flat = Standard icon button.
+   GTK 3 cannot enlarge an icon through CSS: 16 px pictogram scaled at display. */
+button.image-button,
+button.circular {
+  min-width: 0;
+  min-height: 0;
+  padding: 8px; 
+}
+button.image-button:active,
+button.circular:active {
+  border-radius: 6px;
+}
+button.image-button.flat,
+button.circular.flat,
+button.image-button.flat:hover,
+button.circular.flat:hover,
+button.image-button.flat:active,
+button.circular.flat:active {
+  color: @on_surface_variant;
+}
+
+button.pill {
+  min-height: 40px;
+  padding: 0 16px 0 16px;
+  border-radius: 20px; /* CornerFull (ButtonSmall.ContainerShapeRound) as half the height in px, for the shape morph */
+}
+button.pill:active {
+  border-radius: 6px;
+}
+
+headerbar button:not(.suggested-action):not(.destructive-action),
+headerbar button:hover:not(.suggested-action):not(.destructive-action),
+headerbar button:active:not(.suggested-action):not(.destructive-action) {
+  background-color: transparent;
+  color: @on_surface;
+  box-shadow: none;
+}
+headerbar button,
+headerbar button:hover,
+.inline-toolbar button:not(.text-button),
+.inline-toolbar button:not(.text-button):hover {
+  border-radius: 16px; /* CornerFull (ButtonXSmall.ContainerShapeRound) as half the height in px, for the shape morph */
+}
+headerbar button {
+  min-height: 32px;
+  padding: 0 16px 0 16px;
+}
+headerbar button.image-button {
+  min-width: 0;
+  min-height: 0;
+  padding: 7px; /* 16 px pictogram + 2 × 7 = 30 px, the circle of the window buttons (size.icon.header-circle), like GTK 4 */
+}
+headerbar button.image-button image {
+  -gtk-icon-transform: scale(0.75); 
+}
+.inline-toolbar button:not(.text-button) {
+  min-width: 0;
+  min-height: 0;
+  padding: 8px; /* visual: 16 px icon in GTK 3: 8 + 16 + 8 = 32 dp (XSmallIconButton.ContainerHeight) */
+}
+.inline-toolbar button:not(.text-button) image {
+  -gtk-icon-transform: scale(1.25); /* visual: 16 px × 1,25 = 20 dp (XSmallIconButton.IconSize) */
+}
+headerbar button:active,
+.inline-toolbar button:not(.text-button):active {
+  border-radius: 6px;
+}
+headerbar button:checked:not(.suggested-action):not(.destructive-action) {
+  border-radius: 9px;
+  background-color: @secondary;
+  color: @on_secondary;
+}
+
+/* Disabled (last: they come after the variants) */
+button:disabled,
+button:checked:disabled {
+  border-radius: 20px; /* CornerFull (ButtonSmall.ContainerShapeRound) as half the height in px: GTK interpolates the value, 9999px made the shape morph invisible */
+  background-color: alpha(@on_surface, 0.12);
+  background-image: none;
+  color: alpha(@on_surface, 0.38);
+  box-shadow: none;
+  opacity: 1;
+}
+button:disabled label,
+button:disabled image,
+button label:disabled {
+  color: inherit;
+}
+button.suggested-action:disabled,
+button.destructive-action:disabled {
+  background-color: alpha(@on_surface, 0.12);
+  color: alpha(@on_surface_variant, 0.38);
+}
+button.flat:disabled {
+  background-color: alpha(@on_surface, 0.12);
+  color: alpha(@on_surface_variant, 0.38);
+}
+button.image-button.flat:disabled,
+button.circular.flat:disabled {
+  background-color: transparent;
+  color: alpha(@on_surface, 0.38);
+}
+
+/* Window buttons: set by window-buttons-gtk3.css (imported after, stronger selectors) */
+.titlebar button.titlebutton,
+.titlebar button.titlebutton:hover,
+.titlebar button.titlebutton:active {
+  box-shadow: none;
+}
+
+/* == switch-check-radio == */
+/* Switch: 52 × 32 dp track, 2 dp outline. GTK places the handle in a half width of the content;
+   content 40 + padding 2 × 4 + outline 2 × 2 = 52 puts the handle centres at 16 and 36 dp, like M3E.
+   Handle with an icon, like the Pixel's Settings (see m3e-gtk4.css): 24 dp, ✕ off, ✓ on, 28 when pressed. */
+switch {
+  min-width: 40px; /* visual: 52 dp (Switch.TrackWidth) − 2 × 2 (outline) − 2 × 4 (padding) */
+  min-height: 28px; /* visual: 32 dp (Switch.TrackHeight) − 2 × 2 (outline) */
+  padding: 0 4px; /* visual: handle centres at 16 and 36 dp (see min-width) */
+  margin: 0; /* the theme's 6 px above and below made a 44 px box around the 32 px track; GTK 4's switch is the 32 px track alone (the halo is a box-shadow, outside the box) */
+  border: 2px solid @outline;
+  border-radius: 9999px;
+  background-color: @surface_container_highest;
+  background-image: none;
+  box-shadow: none;
+  outline: 0 solid transparent;
+  outline-offset: 2px;
+  opacity: 1;
+}
+switch:checked {
+  border-color: @primary;
+  background-color: @primary;
+}
+switch:focus {
+  outline: 3px solid @secondary; /* 3 dp focus ring (Switch.FocusIndicatorColor); GTK 3: keyboard focus only */
+}
+/* The handle box stays 24 dp with its margins, in every state: a box that changed its size and its negative margins on
+   a press moved the whole switch (GtkSwitch measures twice what its slider takes, margins included, and the transitions
+   of the size and of the margins are truncated apart: 52 × 32 became 56 × 34 on press and again on release). The 28 dp
+   pressed handle is the same box plus a first box-shadow layer of the handle's colour (2 dp), which takes no room and
+   fades with it (same duration); the halo is the second layer: the same 8 dp in every state, (40 − 24) / 2 (halo-spread-gtk3). GTK 3
+   draws the CSS outline of a slider only with the keyboard focus, so the ring is a shadow here (GTK 4 uses the outline). */
+switch slider {
+  min-width: 24px;
+  min-height: 24px;
+  margin: 2px -2px; /* visual: (28 − 24) / 2 and (20 − 24) / 2: handle centred in its half track */
+  border: none;
+  border-radius: 9999px;
+  outline: none;
+  background-color: @outline;
+  background-image: -gtk-icontheme("window-close-symbolic");
+  background-size: 16px 16px;
+  background-position: center;
+  background-repeat: no-repeat;
+  color: @surface_container_highest;
+  box-shadow: 0 0 0 0 @outline, 0 0 0 8px transparent;
+}
+switch:checked slider {
+  background-color: @on_primary;
+  background-image: -gtk-icontheme("object-select-symbolic");
+  color: @primary;
+  box-shadow: 0 0 0 0 @on_primary, 0 0 0 8px transparent;
+}
+
+switch:hover slider {
+  background-color: @on_surface_variant;
+  box-shadow: 0 0 0 0 @on_surface_variant, 0 0 0 8px alpha(@on_surface, 0.08);
+}
+switch:checked:hover slider {
+  background-color: @on_primary;
+  box-shadow: 0 0 0 0 @on_primary, 0 0 0 8px alpha(@primary, 0.08);
+}
+switch:active slider,
+switch slider:active {
+  background-color: @on_surface_variant;
+  box-shadow: 0 0 0 2px @on_surface_variant, 0 0 0 8px alpha(@on_surface, 0.1);
+}
+switch:checked:active slider {
+  background-color: @on_primary;
+  box-shadow: 0 0 0 2px @on_primary, 0 0 0 8px alpha(@primary, 0.1);
+}
+switch:disabled {
+  border-color: alpha(@on_surface, 0.12);
+  background-color: alpha(@surface_container_highest, 0.12);
+}
+switch:disabled slider {
+  background-color: alpha(@on_surface, 0.38);
+  color: alpha(@surface_container_highest, 0.38);
+  box-shadow: none;
+}
+switch:checked:disabled {
+  border-color: transparent;
+  background-color: alpha(@on_surface, 0.12);
+}
+switch:checked:disabled slider {
+  background-color: @surface;
+  color: alpha(@on_surface, 0.38);
+}
+
+/* Checkbox: 18 dp, 2 dp outline, 2 dp corners; 40 dp state area (margins of 11) */
+check {
+  min-width: 14px; /* visual: 18 dp (Checkbox.ContainerSize) − 2 × 2 (contour) */
+  min-height: 14px; /* visual: 18 dp (Checkbox.ContainerSize) − 2 × 2 (contour) */
+  margin: 11px; /* visual: (40 dp of Checkbox.StateLayerSize − 18) / 2 */
+  padding: 0;
+  border: 2px solid @on_surface_variant;
+  border-radius: 2px;
+  background-color: transparent;
+  background-image: image(transparent), -gtk-icontheme("object-select-symbolic");
+  background-size: 100% 100%, calc(18px - 2px - 2px) calc(18px - 2px - 2px);
+  background-position: 0 0, 50% 50%;
+  background-repeat: no-repeat;
+  color: transparent;
+  -gtk-icon-source: none;
+  box-shadow: none;
+  opacity: 1;
+  animation: none;
+}
+check:hover {
+  border-color: @on_surface;
+}
+check:active {
+  border-color: @on_surface;
+}
+/* Check mark drawn from left to right: same construction as m3e-gtk4.css (glyph as a background layer under a cover
+   of the box colour that slides out to the right). */
+check:checked,
+check:indeterminate {
+  border-color: @primary;
+  background-color: @primary;
+  background-image: image(@primary), -gtk-icontheme("object-select-symbolic");
+  background-position: 18px 0, 50% 50%;
+  color: @on_primary;
+}
+check:indeterminate {
+  background-image: image(@primary), -gtk-icontheme("list-remove-symbolic");
+}
+check:disabled {
+  border-color: alpha(@on_surface, 0.38);
+  box-shadow: none;
+}
+check:checked:disabled,
+check:indeterminate:disabled {
+  border-color: transparent;
+  background-color: alpha(@on_surface, 0.38);
+  color: @surface;
+}
+
+/* Radio button: 20 dp, 2 dp outline, 10 dp dot; 40 dp state area (margins of 10) */
+radio {
+  min-width: 16px; /* visual: 20 dp (RadioButton.IconSize) − 2 × 2 (contour) */
+  min-height: 16px; /* visual: 20 dp (RadioButton.IconSize) − 2 × 2 (contour) */
+  margin: 10px; /* visual: (40 dp of RadioButton.StateLayerSize − 20) / 2 */
+  padding: 0;
+  border: 2px solid @on_surface_variant; /* visual: 2 dp outline ("radio button" images) */
+  border-radius: 9999px; /* circle */
+  background-color: transparent;
+  background-image: none;
+  color: transparent;
+  -gtk-icon-source: none;
+  box-shadow: none;
+  opacity: 1;
+  animation: none;
+}
+radio:hover {
+  border-color: @on_surface;
+}
+radio:active {
+  border-color: @on_surface;
+}
+radio:checked {
+  border-color: @primary;
+  background-color: transparent;
+  color: @primary;
+  /* 10 dp dot in 16 px (icon): GTK 3 blurs gradients at fractional scales */
+  -gtk-icon-source: -gtk-recolor(url("m3e-point-radio-symbolic.svg"));
+}
+radio:disabled {
+  border-color: alpha(@on_surface, 0.38);
+  box-shadow: none;
+}
+radio:checked:disabled {
+  color: alpha(@on_surface, 0.38);
+}
+/* Chromium reads the colour of its menu icons from the foreground of an unchecked `menu menuitem radio`
+   (ui/gtk/gtk_color_mixers.cc, kColorMenuIcon): the transparent colour above made them invisible at rest. An
+   unchecked radio draws no glyph (-gtk-icon-source: none), so GTK 3 menus do not change. */
+menu menuitem radio {
+  color: @on_surface_variant; /* Menu.ListItem.LeadingIconColor */
+}
+
+/* The 40 dp state area is the indicator and its margin: the button adds nothing around it, in GTK 3 as in GTK 4 (the
+   theme's text-button padding gave 44 with a label here, libadwaita's 3 to 4 px gave 46 to 48 there). */
+checkbutton,
+radiobutton,
+checkbutton.text-button,
+radiobutton.text-button {
+  padding: 0;
+}
+
+checkbutton,
+radiobutton {
+  background-repeat: no-repeat;
+}
+checkbutton:hover,
+radiobutton:hover {
+  background-image: radial-gradient(circle 20px at 20px 50%, alpha(@on_surface, 0.08) 19.5px, alpha(@on_surface, 0) 20px); /* visual: 40 dp disc (Checkbox.StateLayerSize); State.HoverStateLayerOpacity */
+}
+checkbutton:active,
+radiobutton:active {
+  background-image: radial-gradient(circle 20px at 20px 50%, alpha(@on_surface, 0.1) 19.5px, alpha(@on_surface, 0) 20px); /* visual: 40 dp disc; State.PressedStateLayerOpacity */
+}
+checkbutton:checked:hover,
+radiobutton:checked:hover {
+  background-image: radial-gradient(circle 20px at 20px 50%, alpha(@primary, 0.08) 19.5px, alpha(@primary, 0) 20px); /* visual: 40 dp disc; State.HoverStateLayerOpacity */
+}
+checkbutton:checked:active,
+radiobutton:checked:active {
+  background-image: radial-gradient(circle 20px at 20px 50%, alpha(@primary, 0.1) 19.5px, alpha(@primary, 0) 20px); /* visual: 40 dp disc; State.PressedStateLayerOpacity */
+}
+checkbutton:focus,
+radiobutton:focus {
+  background-image: radial-gradient(circle 20px at 20px 50%, alpha(@secondary, 0) 16.5px, @secondary 17px, @secondary 19.5px, alpha(@secondary, 0) 20px); /* visual: 3 dp focus ring (Checkbox.FocusIndicatorColor) in the 40 dp area */
+}
+checkbutton:disabled,
+radiobutton:disabled {
+  background-image: none;
+}
+
+/* == fields == */
+/* Filled text field at desktop density (component.field.*: 44 px high, 12 px margins; the M3 spec's 56 dp and 16 dp x
+   56/72, decision 2026-11-19, as the lock field), top corners 4, bottom indicator 1 dp -> 2 dp on focus (inner shadow:
+   the text does not move). GTK has no floating label: the typed text is centred. Same field for the drop-down lists
+   (dropdown, combobox: "exposed dropdown menu") and the spin button. The Filled field has no hover container layer in the
+   Compose tokens (FilledTextField: hover changes the indicator, label and icons only): hover only changes the indicator. */
+entry,
+spinbutton,
+dropdown > button,
+combobox > box > button,
+row.entry {
+  min-height: 44px;
+  padding: 0 12px;
+  border: none;
+  border-radius: 4px 4px 0 0;
+  background-color: @surface_container_highest;
+  background-image: none;
+  color: @on_surface;
+  caret-color: @primary;
+  box-shadow: inset 0 -1px @on_surface_variant; /* visual: the indicator as an inner shadow */
+  outline: none;
+  font-size: 12pt;
+  animation: none;
+  opacity: 1;
+}
+entry:hover,
+spinbutton:hover,
+dropdown > button:hover,
+combobox > box > button:hover,
+row.entry:hover {
+  border-radius: 4px 4px 0 0;
+  background-color: @surface_container_highest;
+  background-image: none;
+  color: @on_surface;
+  box-shadow: inset 0 -1px @on_surface;
+}
+dropdown > button:active,
+dropdown > button:checked,
+combobox > box > button:active,
+combobox > box > button:checked {
+  border-radius: 4px 4px 0 0;
+  background-color: @surface_container_highest;
+  background-image: none;
+  color: @on_surface;
+}
+entry:focus,
+spinbutton:focus,
+dropdown > button:focus-visible,
+dropdown > button:checked,
+combobox > box > button:focus-visible,
+combobox > box > button:checked,
+row.entry:focus{
+  box-shadow: inset 0 -2px @primary;
+  outline: none;
+}
+/* Error: indicator, caret and trailing icon in error; under the pointer the indicator takes the error container's
+   content colour (ErrorHover*); focused, the error focus indicator (ErrorFocus*), which comes last. libadwaita sets
+   .error on its rows too (and turns their text to the accent: the row keeps its input colour here). */
+entry.error,
+spinbutton.error,
+row.entry.error {
+  caret-color: @error;
+  color: @on_surface;
+  box-shadow: inset 0 -1px @error;
+}
+entry.error:hover,
+spinbutton.error:hover,
+row.entry.error:hover {
+  color: @on_surface;
+  box-shadow: inset 0 -1px @on_error_container;
+}
+entry.error:focus,
+spinbutton.error:focus,
+row.entry.error:focus {
+  color: @on_surface;
+  box-shadow: inset 0 -2px @error;
+}
+entry:disabled,
+spinbutton:disabled,
+dropdown > button:disabled,
+combobox > box > button:disabled,
+row.entry:disabled{
+  border-radius: 4px 4px 0 0;
+  background-color: alpha(@on_surface, 0.04);
+  background-image: none;
+  color: alpha(@on_surface, 0.38);
+  box-shadow: inset 0 -1px alpha(@on_surface, 0.38);
+}
+/* Read-only field (audit ETA-12): the container stays, the editing cues go: no active indicator, no hover layer,
+   no focus indicator (the text can still be selected and copied). .read-only on the entry node needs the local GTK
+   patch text-entry-Set-the-read-only-class-on-read-only-fields (GTK 4.24 sets it inverted, on the inner text only). */
+entry.read-only,
+entry.read-only:hover,
+entry.read-only:focus {
+  background-image: none;
+  box-shadow: none;
+}
+/* Text selection (every text widget: entries, text views, labels; the `selection` node): TextSelectionColors of Compose, the primary role at
+   component.field.selection-opacity behind the text, which keeps its colour; same value as the Shell sheets and Qt's
+   Highlight. */
+selection,
+selection:focus {
+  background-color: alpha(@primary, 0.4);
+  color: @on_surface;
+}
+dropdown > button label,
+dropdown > button row,
+dropdown > button row label,
+dropdown > button cellview,
+combobox > box > button label,
+combobox > box > button cellview {
+  color: inherit;
+}
+/* Leading icons: size.icon.field (20 dp), LeadingIconColor (on_surface_variant, on focus too).
+   GTK 3 does not change an icon's size through CSS: the 16 px image is scaled by 1.5 (-gtk-icon-transform, which
+   scales the node's background too). */
+entry image,
+entry:focus image {
+  -gtk-icon-transform: scale(1.25); /* visual: 16 px icon x 1.25 = 20 dp (size.icon.field) */
+  color: @on_surface_variant;
+}
+entry image:disabled {
+  color: alpha(@on_surface, 0.38);
+}
+/* Trailing icons (clear, reveal the password) = icon button in the field: the glyph in a round target with the state
+   layers of an icon button (hover, press) in the trailing icon colour; TrailingIconColor, on_error_container under
+   the pointer and error in the error state (ErrorTrailingIconColor), disabled at the field's trailing opacity. The
+   target is scaled with the glyph: a 16 px image with 3 px of padding is 22 px, 33 px after the 1.5 scale (the
+   component.field.icon-button-size of 32, rounded up to the next whole padding). */
+entry image.right {
+  padding: 3px; /* visual: 16 + 2 x 3 = 22 px, x 1.5 = 33 px for the 32 px target */
+  border-radius: 16px;
+  background-color: transparent;
+  color: @on_surface_variant;
+}
+entry image.right:hover {
+  background-color: alpha(@on_surface_variant, 0.08);
+}
+entry image.right:active {
+  background-color: alpha(@on_surface_variant, 0.1);
+}
+entry:focus image.right {
+  color: @on_surface_variant;
+}
+entry.error image.right {
+  color: @error;
+}
+entry.error image.right:hover,
+entry.error:hover image.right {
+  color: @on_error_container;
+}
+entry.error:focus image.right {
+  color: @error;
+}
+entry:disabled image.right {
+  color: alpha(@on_surface, 0.38);
+  background-color: transparent;
+}
+dropdown > button arrow,
+combobox > box > button arrow {
+  min-width: 20px;
+  min-height: 20px;
+  color: @on_surface_variant;
+}
+/* GtkComboBox: its button is a toggle, active while the list is open; the arrow turns (GTK 3 has no `transform`). */
+combobox > box > button:checked arrow {
+  -gtk-icon-transform: rotate(180deg);
+}
+/* Spin button: text on the left, +/- buttons as icon buttons of component.field.icon-button-size centred in the
+   field, the room after the last button being the one above and below it. */
+spinbutton {
+  padding: 0 6px 0 12px;
+}
+spinbutton > entry,
+spinbutton:not(.vertical) > entry,
+spinbutton > entry:focus {
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  background: none;
+  box-shadow: none;
+}
+spinbutton > button,
+spinbutton > button:hover,
+spinbutton > button:active,
+spinbutton:not(.vertical) > button {
+  min-width: 32px;
+  min-height: 32px;
+  margin: 6px 0;
+  background-color: transparent;
+  color: @on_surface_variant;
+  box-shadow: none;
+}
+spinbutton > button,
+spinbutton > button image {
+  -gtk-icon-transform: scale(1.5); /* visual: 16 px icon x 1.5 = 24 dp (SmallIconButton.IconSize) */
+}
+spinbutton:disabled > button,
+spinbutton > button:disabled {
+  background-color: transparent;
+  color: alpha(@on_surface, 0.38);
+}
+
+headerbar entry,
+headerbar spinbutton,
+headerbar dropdown > button,
+headerbar combobox > box > button {
+  min-height: 32px;
+  font-size: 10.5pt;
+}
+headerbar spinbutton > button {
+  margin: 0;
+}
+/* M3E search bar: surface_container_high pill, without an indicator and without a focus cue (the caret and the
+   text; the Compose SearchBar draws no focus indicator), at component.field.search-height. Hover = on_surface layer at
+   8 % (State.HoverStateLayerOpacity), as the Shell's overview search. */
+entry.search,
+searchentry {
+  min-height: 44px;
+  border-radius: 9999px; /* pill-shaped search bar ("search bar" component) */
+  background-color: @surface_container_high;
+  box-shadow: none;
+}
+entry.search:hover,
+searchentry:hover {
+  background-color: @surface_container_high;
+  background-image: image(alpha(@on_surface, 0.08));
+  box-shadow: none;
+}
+entry.search:focus,
+searchentry:focus {
+  background-image: none;
+  box-shadow: none;
+}
+
+/* == slider-progress == */
+
+scale {
+  padding: 14px 0; /* visual: (44 − 16) / 2: room for the handle that sticks out of the track */
+  outline: none;
+}
+scale trough {
+  min-height: 16px;
+  border-radius: 9999px;
+  outline: none;
+  opacity: 1;
+  background-color: @secondary_container;
+  background-image: radial-gradient(circle 2px at calc(100% - 8px) 50%, @primary 1.5px, alpha(@primary, 0) 2px); /* visual: 4 dp stop indicator (Slider.StopIndicatorSize) 6 dp from the end (Slider.StopIndicatorTrailingSpace); primary colour (Slider.HoverStopColor) */
+  background-repeat: no-repeat;
+}
+scale trough > highlight {
+  min-height: 16px;
+  border-radius: 9999px 2px 2px 9999px; /* full outer end, 2 dp inner corner near the handle ("sliders" images) */
+  background-color: @primary;
+  opacity: 1;
+}
+scale trough > highlight:dir(rtl) {
+  border-radius: 2px 9999px 9999px 2px; /* mirror for right-to-left writing */
+}
+scale trough > slider {
+  min-width: 4px;
+  min-height: 44px;
+  margin: -14px 0; /* visual: (44 − 16) / 2: handle centred on the track */
+  border: none;
+  border-radius: 9999px;
+  outline: 0 solid transparent;
+  outline-offset: 2px;
+  background-color: @primary;
+  box-shadow: 0 0 0 6px @surface; /* visual: 6 dp gap (Slider.ActiveHandleLeadingSpace) drawn in the background colour */
+}
+scale trough > slider:hover {
+  background-color: @primary;
+  box-shadow: 0 0 0 6px @surface; /* visual: 6 dp gap (Slider.ActiveHandleLeadingSpace) */
+}
+scale:active trough > slider,
+scale trough > slider:active {
+  min-width: 2px; /* visual: handle thinned on press (image "5 states of sliders") */
+  margin: -14px 1px; /* visual: keeps the centre of the 4 dp handle */
+  background-color: @primary;
+  box-shadow: 0 0 0 7px @surface; /* visual: 6 dp gap + 1 dp given back by the thinning */
+}
+scale:focus trough > slider {
+  outline: 3px solid @secondary; /* 3 dp focus ring */
+}
+scale.vertical {
+  padding: 0 14px; /* visual: (44 − 16) / 2 */
+}
+scale.vertical trough {
+  min-width: 16px;
+  min-height: 0;
+  background-image: none;
+}
+scale.vertical trough > highlight {
+  min-width: 16px;
+  min-height: 0;
+  border-radius: 9999px;
+}
+scale.vertical trough > slider {
+  min-width: 44px;
+  min-height: 4px;
+  margin: 0 -14px; /* visual: (44 − 16) / 2 */
+}
+scale.vertical:active trough > slider,
+scale.vertical trough > slider:active {
+  min-height: 2px; /* visual: handle thinned on press, as horizontally */
+  margin: 1px -14px; /* visual: keeps the centre of the 4 dp handle */
+}
+scale trough:disabled,
+scale:disabled trough {
+  background-color: alpha(@on_surface, 0.12);
+  background-image: none;
+  opacity: 1;
+}
+scale:disabled trough > highlight,
+scale trough > highlight:disabled {
+  background-color: alpha(@on_surface, 0.38);
+}
+scale:disabled trough > slider,
+scale trough > slider:disabled {
+  background-color: mix(@surface, @on_surface, 0.38);
+}
+
+/* Linear progress bar: 4 dp, active primary, secondary_container track, 4 dp gap between the two
+   (shadow in the background colour, as for the slider), 4 dp stop indicator at the end of the track. */
+progressbar > trough {
+  min-height: 4px;
+  min-width: 0;
+  border: none;
+  border-radius: 9999px;
+  background-color: @secondary_container;
+  background-image: radial-gradient(circle 2px at calc(100% - 2px) 50%, @primary 1.5px, alpha(@primary, 0) 2px); /* visual: 4 dp stop indicator (LinearProgressIndicator.StopSize) at the end of the track (StopTrailingSpace = 0) */
+  background-repeat: no-repeat;
+  box-shadow: none;
+}
+progressbar > trough > progress {
+  min-height: 4px;
+  border: none;
+  border-radius: 9999px;
+  background-color: @primary;
+  background-image: none;
+  box-shadow: 4px 0 0 0 @surface; /* visual: 4 dp gap (LinearProgressIndicator.TrackActiveSpace) drawn in the background colour */
+}
+progressbar > trough > progress:dir(rtl) {
+  box-shadow: -4px 0 0 0 @surface; /* visual: 4 dp gap, mirrored */
+}
+progressbar.vertical > trough,
+progressbar.vertical > trough > progress {
+  min-height: 0;
+  min-width: 4px;
+  background-image: none;
+  box-shadow: none;
+}
+
+/* == menus-tooltips-dialogs == */
+
+popover.background {
+  padding: 2px 4px 2px 4px; /* visual: image "vertical menu marked with spacing and padding" (popovers that are not menus) */
+  border: none;
+  border-radius: 12px;
+  background-color: @surface_container_high;
+  color: @on_surface;
+  box-shadow: 0 1px 3px alpha(@shadow, 0.3), 0 4px 8px 3px alpha(@shadow, 0.15); /* Elevation level 3: a menu opened from a window stands above it (a focused window casts more, elevation.window) */
+}
+/* GTK 3 menus are popup windows: their decoration carries the shape and the shadow */
+window.popup.csd > decoration,
+.csd.popup decoration {
+  border-radius: 12px;
+  box-shadow: 0 1px 3px alpha(@shadow, 0.3), 0 4px 8px 3px alpha(@shadow, 0.15); /* Elevation level 3: a menu opened from a window stands above it (a focused window casts more, elevation.window) */
+}
+menu,
+.menu {
+  padding: 0;
+  border: none;
+  border-radius: 12px;
+  background-color: @surface_container_high;
+  color: @on_surface;
+}
+
+/* Menu (user decision 2026-10-15; same model as the GTK 4 sheet, overrides/src/gtk4/50-menus-tooltips-dialogs.css):
+   one continuous block, groups separated by a visible divider, state layer of the items edge to edge. GtkPopoverMenu
+   (popover.menu) and GtkMenu (window.popup > menu, menus of the GtkComboBox lists) have no padding: every item spans
+   the menu's full width and carries the label's distance from the side (component.menu.item-padding). GTK 3 does
+   not clip children to a rounded box: the first and the last item of the menu take the menu's corners. */
+popover.menu.background {
+  padding: 0;
+}
+/* GtkPopoverMenu builds each page (the top-level section box and every submenu page) with a widget margin of 10 px
+   set in code (gtk/gtkmenusectionbox.c, gtk_menu_section_box_new_toplevel / _new_submenu: "margin", 10), which CSS
+   cannot unset; a negative CSS margin of the same size brings the items back to the popover's edges. */
+popover.menu.background > stack > box {
+  margin: -10px; /* visual: cancels the 10 px margin GTK 3 sets on each page (gtkmenusectionbox.c) */
+}
+/* Icon of a menu item: GTK 3 has no -gtk-icon-size and draws menu icons at 16; the paint is scaled to the row icon
+   (16 px × 1.25 = 20 = size.icon.row), the layout stays at 16 (the 2 px each side are inside the item padding). */
+popover.background modelbutton image,
+menu menuitem image {
+  -gtk-icon-transform: scale(1.25);
+}
+popover.background modelbutton,
+menu menuitem {
+  min-height: 48px;
+  margin: 0;
+  padding: 0 16px 0 16px;
+  border-radius: 0;
+  background: none;
+  color: @on_surface;
+}
+/* First and last item of the menu. GtkPopoverMenu (gtk/gtkmenusectionbox.c, GTK 3.24) builds
+     popover.menu > stack > box (page) > [modelbutton (back, submenu pages)] box (items of the page) > [modelbutton…]
+     [box (section) > [separator | box (title)] box (items of the section)]…
+   and CSS position pseudo-classes skip hidden nodes (GtkMenu's scroll arrows, a section's hidden separator). */
+menu > menuitem:first-child,
+popover.menu.background > stack > box > modelbutton:first-child,
+popover.menu.background > stack > box > box:first-child > modelbutton:first-child,
+popover.menu.background > stack > box > box:first-child > box:first-child > box:last-child > modelbutton:first-child {
+  border-top-left-radius: 12px;
+  border-top-right-radius: 12px;
+}
+menu > menuitem:last-child,
+popover.menu.background > stack > box > box:last-child > modelbutton:last-child,
+popover.menu.background > stack > box > box:last-child > box:last-child > box:last-child > modelbutton:last-child {
+  border-bottom-left-radius: 12px;
+  border-bottom-right-radius: 12px;
+}
+popover.background modelbutton:hover,
+menu menuitem:hover {
+  background-image: image(alpha(@on_surface, 0.08));
+  color: @on_surface;
+}
+/* Keyboard selection (:selected) = focus layer (Compose menu item: hovered 8 %, focused 10 %), not the hover one. */
+popover.background modelbutton:selected {
+  background-image: image(alpha(@on_surface, 0.1));
+  color: @on_surface;
+}
+popover.background modelbutton:active,
+menu menuitem:active {
+  background-image: image(alpha(@on_surface, 0.1));
+}
+popover.background modelbutton:disabled,
+menu menuitem:disabled {
+  color: alpha(@on_surface, 0.38);
+}
+popover.background modelbutton label,
+popover.background modelbutton accelerator,
+menu menuitem label,
+menu menuitem accelerator {
+  color: inherit;
+}
+/* Group divider (Compose HorizontalDivider in a menu): 1 dp outline_variant, MenuDefaults.HorizontalDividerPadding
+   12 dp from the menu's sides and 2 dp above and below. outline_variant at component.menu.divider-opacity (50 %,
+   user decision 2026-10-15: more discreet than the opaque M3 line); alpha over the opaque menu surface is the same
+   mix of the two colours, and it follows the surface under it (the menu surface under it). */
+popover.menu.background separator,
+menu separator {
+  min-height: 1px;
+  margin: 2px 16px 2px 16px;
+  background-color: alpha(@outline_variant, 0.5);
+}
+/* Title of a group: GTK 3 centres it between two lines (a horizontal box: separator, label.separator, separator;
+   alignment set in code). The box carries the divider on its top edge, the two lines are hidden; supporting-text
+   colour. */
+popover.menu.background > stack > box > box > box > box:first-child:not(:last-child) {
+  margin: 2px 16px 0 16px;
+  border-top: 1px solid alpha(@outline_variant, 0.5);
+}
+popover.menu.background > stack > box > box > box > box:first-child:not(:last-child) > separator {
+  min-height: 0;
+  margin: 0;
+  background: none;
+}
+popover.menu.background label.separator {
+  margin: 0;
+  padding: 8px 0 4px 0; /* visual: 8 dp above and 4 below, like the Shell's group title */
+  color: @on_surface_variant;
+}
+
+/* Plain tooltip (Compose PlainTooltipTokens and Tooltip.kt, androidx-main; same values as the GTK 4 sheet):
+   inverse_surface, corners of 4 dp, Body small in inverse_on_surface, padding 4 / 8 dp, at least 24 dp high and 40 dp
+   wide, no elevation. The root carries the surface (GTK 3 has no entrance to carry). `.csd`: on Wayland the tooltip
+   window is client-side decorated and the theme gives it a 12 px decoration and a shadow. */
+tooltip,
+tooltip.background,
+tooltip.background.csd {
+  padding: 0;
+  border: none;
+  border-radius: 3px;
+  background-color: @inverse_surface;
+  color: @inverse_on_surface;
+  box-shadow: none;
+  font-size: 9pt;
+}
+tooltip.csd decoration {
+  border-radius: 3px;
+  box-shadow: none;
+}
+/* The padding is on the box: the tooltip window (a GtkWindow) draws no CSS padding of its own (measured 2026-10-15,
+   gtk3.text-tooltip). GtkTooltipWindow sets a widget margin of 6 px on its box in code (gtk/ui/gtktooltipwindow.ui,
+   margin-* 6), added to the CSS margin: −6 px brings the box to the window's edges. The box's minimum content size is
+   one Body small line high and min-width − 2 × padding-inline wide, so the tooltip is at least 24 × 40. */
+tooltip box {
+  min-width: 24px;
+  min-height: 16px;
+  margin: -6px; /* visual: cancels the 6 px widget margin of gtktooltipwindow.ui (GTK 3.24) */
+  padding: 4px 8px;
+}
+tooltip label {
+  padding: 0;
+  color: inherit;
+}
+
+/* Dialog: surface_container_high, 28 dp corners, 24 dp margins, actions as text buttons.
+   ".background.csd": more specific than window-buttons-gtk3.css (12 px), imported after. */
+messagedialog.background.csd > decoration {
+  border-radius: 22px;
+}
+/* GTK 3 paints the (empty) title bar above the window background: bar rounded at the top, background rounded
+   at the bottom, as the theme does. The bar serves as the top margin. */
+messagedialog.background,
+messagedialog.background.csd {
+  border-radius: 0 0 22px 22px; /* bottom corners of the dialog (Dialog.ContainerShape = 28) */
+  background-color: @surface_bright;
+  color: @on_surface;
+}
+messagedialog.background .titlebar,
+messagedialog.background .titlebar:backdrop,
+messagedialog.background.csd .titlebar {
+  min-height: 22px; /* at least the 28 dp radius (GTK caps the radius at the height); top margin of the spec: 24 dp */
+  padding: 0;
+  border: none;
+  border-radius: 22px 22px 0 0; /* top corners of the dialog (Dialog.ContainerShape = 28) */
+  background-color: @surface_bright;
+  background-image: none;
+  box-shadow: none;
+}
+messagedialog .dialog-action-box {
+  padding: 0 24px 24px 24px; /* visual: margins of 24 dp (image "annotated diagram showing padding values") */
+}
+messagedialog .dialog-action-box button,
+messagedialog .dialog-action-box button:hover,
+messagedialog .dialog-action-box button:focus {
+  border: none;
+  border-radius: 9999px;
+  background-color: transparent;
+  color: @primary;
+  box-shadow: none;
+}
+
+messagedialog .dialog-action-box button:active {
+  border: none;
+  border-radius: 6px;
+  background-color: transparent;
+  color: @primary;
+  box-shadow: none;
+}
+
+/* == tabs-navigation == */
+/* Primary tabs: 48 dp, active label primary and 3 dp indicator under the content, inactive ones
+   on_surface_variant, 1 dp separator at the bottom (outline_variant). Same style for GtkStackSwitcher and
+   AdwViewSwitcher (view switchers). The indicator is a solid gradient as wide as the content. */
+notebook,
+notebook.frame {
+  border-radius: 0;
+  background-color: @surface;
+}
+stackswitcher,
+viewswitcher {
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  background: none;
+  box-shadow: inset 0 -1px @outline_variant; /* divider under the tabs */
+}
+notebook > header {
+  margin: 0;
+  border-radius: 0;
+  padding: 0;
+  border: none;
+  background-color: @surface;
+  box-shadow: inset 0 -1px @outline_variant; /* divider (image "6 elements of primary tabs") */
+}
+notebook > header > tabs > tab,
+stackswitcher > button,
+viewswitcher > button {
+  min-height: 48px;
+  padding: 0 16px 0 16px; /* visual: margins of 16 dp (image "measurements for four and two tabs") */
+  margin: 0;
+  border: none;
+  border-radius: 0;
+  background-color: transparent;
+  background-image: linear-gradient(@primary, @primary);
+  background-size: 0 3px;
+  background-position: 100% 100%;
+  background-repeat: no-repeat;
+  color: @on_surface_variant;
+  box-shadow: none;
+  animation: none;
+}
+/* Indicator (micro-interactions, lot 5): same construction as m3e-gtk4.css — one gradient per tab, sized and placed
+   by the state; an inactive tab parks a zero-width indicator on the edge that faces the active tab. */
+notebook > header > tabs > tab:checked ~ tab,
+notebook > header > tabs > tab:selected ~ tab,
+stackswitcher > button:checked ~ button,
+viewswitcher > button:checked ~ button {
+  background-position: 0 100%;
+}
+notebook > header > tabs > tab:dir(rtl),
+stackswitcher > button:dir(rtl),
+viewswitcher > button:dir(rtl) {
+  background-position: 0 100%;
+}
+notebook > header > tabs > tab:checked ~ tab:dir(rtl),
+notebook > header > tabs > tab:selected ~ tab:dir(rtl),
+stackswitcher > button:checked ~ button:dir(rtl),
+viewswitcher > button:checked ~ button:dir(rtl) {
+  background-position: 100% 100%;
+}
+
+notebook > header > tabs > tab:hover,
+stackswitcher > button:hover,
+viewswitcher > button:hover {
+  background-color: alpha(@on_surface, 0.08);
+  color: @on_surface;
+}
+notebook > header > tabs > tab:active,
+stackswitcher > button:active,
+viewswitcher > button:active {
+  border-radius: 0;
+  background-color: alpha(@on_surface, 0.1);
+  color: @on_surface;
+}
+notebook > header > tabs > tab:checked,
+notebook > header > tabs > tab:selected,
+stackswitcher > button:checked,
+viewswitcher > button:checked {
+  border-radius: 0;
+  background-color: transparent;
+  background-size: calc(100% - 32px) 3px; /* visual: indicator as wide as the content (16 dp side margins of the tab) */
+  background-position: 50% 100%;
+  color: @primary;
+}
+notebook > header > tabs > tab:checked:hover,
+stackswitcher > button:checked:hover,
+viewswitcher > button:checked:hover {
+  background-color: alpha(@primary, 0.08);
+}
+notebook > header > tabs > tab label,
+stackswitcher > button label,
+stackswitcher > button image,
+viewswitcher > button label,
+viewswitcher > button image {
+  color: inherit;
+}
+notebook > header > tabs > tab:disabled,
+stackswitcher > button:disabled {
+  background-color: transparent;
+  color: alpha(@on_surface, 0.38);
+}
+/* GTK 3: the generic "button:checked:…" rules (more specific) must not take over the active tab */
+stackswitcher > button:checked:hover,
+stackswitcher > button:checked:active,
+stackswitcher > button:checked:disabled,
+stackswitcher > button:disabled {
+  border-radius: 0;
+  box-shadow: none;
+}
+stackswitcher > button:checked:active {
+  background-color: alpha(@primary, 0.1);
+  color: @primary;
+}
+stackswitcher > button:checked:hover {
+  color: @primary;
+}
+stackswitcher > button:checked:disabled {
+  background-color: transparent;
+  color: alpha(@on_surface, 0.38);
+}
+
+headerbar stackswitcher > button,
+headerbar viewswitcher > button {
+  min-height: 32px;
+}
+
+stacksidebar list > row,
+list.navigation-sidebar > row {
+  min-height: 44px;
+  margin: 0 12px 0 12px; /* visual: margins of 12 dp (image "standard navigation drawer … padding and margins") */
+  padding: 0 16px 0 16px; /* visual: 16 dp before the label */
+  border-radius: 9999px;
+  background-color: transparent;
+  background-image: none;
+  color: @on_surface_variant;
+  box-shadow: none;
+}
+stacksidebar list > row:hover,
+list.navigation-sidebar > row:hover {
+  background-image: image(alpha(@on_surface, 0.08));
+  color: @on_surface;
+}
+stacksidebar list > row:active,
+list.navigation-sidebar > row:active {
+  background-image: image(alpha(@on_surface, 0.1));
+}
+stacksidebar list > row:selected,
+list.navigation-sidebar > row:selected {
+  border-radius: 9999px;
+  background-color: @secondary_container;
+  color: @on_secondary_container;
+}
+stacksidebar list > row:selected:hover,
+list.navigation-sidebar > row:selected:hover {
+  background-image: image(alpha(@on_secondary_container, 0.08));
+}
+/* Drop target: same rule as m3e-gtk4.css (tint, pill widened by the margin, content held by the padding). */
+list.navigation-sidebar > row:drop(active),
+list.navigation-sidebar > row:selected:drop(active) {
+  margin: 0 8px 0 8px;
+  padding: 0 20px 0 20px;
+  background-color: @primary_container;
+  background-image: none;
+  color: @on_primary_container;
+  box-shadow: none;
+}
+stacksidebar list > row label,
+list.navigation-sidebar > row label,
+list.navigation-sidebar > row image {
+  color: inherit;
+}
+/* Sidebar icon at the row icon size: GTK 3 draws it at 16, the paint is scaled to 20 = size.icon.row (see the menus). */
+stacksidebar list > row image,
+list.navigation-sidebar > row image {
+  -gtk-icon-transform: scale(1.25);
+}
+stacksidebar,
+stacksidebar scrolledwindow,
+stacksidebar viewport,
+stacksidebar list,
+stacksidebar .sidebar,
+stacksidebar.sidebar {
+  border: none;
+  box-shadow: none;
+}
+stacksidebar list,
+.navigation-sidebar {
+  background-color: @surface;
+}
+
+/* Icon of a tab = colour of its label. */
+notebook > header > tabs > tab image {
+  color: inherit;
+}
+
+/* == cross-cutting == */
+/* Lists (GtkListBox): one-line item of 56 dp, margins of 16, on_surface label; selection in
+   secondary_container. Dense data views (listview, columnview) keep the theme. */
+list > row {
+  min-height: 56px;
+  padding: 0 16px 0 16px;
+  color: @on_surface;
+}
+/* libhandy rows: the icon-name image of HdyActionRow is built with pixel_size 32 (hdy-action-row.ui, libhandy 1.x) and the
+   prefix and suffix images the apps add are 16: GTK 3 CSS cannot set a GtkImage's size, only scale its paint
+   (-gtk-icon-transform), so the layout keeps 32 and 16 and the paint is brought to 20 = size.icon.row. */
+row > box.header > image {
+  -gtk-icon-transform: scale(0.625);
+}
+row > box.header > box.prefixes > image,
+row > box.header > box.suffixes > image {
+  -gtk-icon-transform: scale(1.25);
+}
+list > row.activatable:hover {
+  background-image: image(alpha(@on_surface, 0.08));
+}
+list > row.activatable:active {
+  background-image: image(alpha(@on_surface, 0.1));
+}
+list > row:selected {
+  border-radius: 12px;
+  background-color: @secondary_container;
+  color: @on_secondary_container;
+}
+list > row label {
+  color: inherit;
+}
+list > row label.subtitle,
+list > row .dim-label {
+  color: @on_surface_variant;
+  opacity: 1;
+}
+
+list.boxed-list {
+  border: none;
+  border-radius: 12px;
+  background: none;
+  box-shadow: none;
+}
+list.boxed-list > row:not(.entry) {
+  margin-bottom: 2px; /* visual: 2 dp between the items of a segmented list (SettingsLib: 2 dp) */
+  border: none;
+  border-radius: 3px;
+  background-color: @surface_container;
+}
+list.boxed-list > row:not(.entry):first-child {
+  border-top-left-radius: 12px;
+  border-top-right-radius: 12px;
+}
+list.boxed-list > row:not(.entry):last-child {
+  margin-bottom: 0;
+  border-bottom-left-radius: 12px;
+  border-bottom-right-radius: 12px;
+}
+list.boxed-list > row:not(.entry).activatable:hover {
+  background-color: @surface_container;
+  background-image: image(alpha(@on_surface, 0.08));
+}
+list.boxed-list > row:not(.entry).activatable:active {
+  background-color: @surface_container;
+  background-image: image(alpha(@on_surface, 0.1));
+}
+/* Settings page (HdyPreferencesPage): surface_container, like the page of the Pixel's Settings. */
+preferencespage {
+  background-color: @surface_container;
+}
+preferencespage list.boxed-list > row:not(.entry),
+preferencespage list.boxed-list > row:not(.entry).activatable:hover,
+preferencespage list.boxed-list > row:not(.entry).activatable:active {
+  background-color: @surface_bright;
+}
+
+/* Drop target: a button under a dragged item takes primary_container (GTK 3 has no `transform`: no growth). */
+button:drop(active) {
+  background-color: @primary_container;
+  color: @on_primary_container;
+  box-shadow: none;
+}
+
+treeview.view header button,
+treeview.view header button:hover,
+treeview.view header button:active,
+treeview.view header button:focus {
+  min-height: 0;
+  padding: 2px 6px 2px 6px;
+  border-radius: 0;
+  background-color: transparent;
+  background-image: none;
+  box-shadow: none;
+  color: @on_surface_variant;
+  font-size: 9pt;
+}
+treeview.view header button:hover {
+  background-image: image(alpha(@on_surface, 0.08));
+}
+treeview.view header button:active {
+  background-image: image(alpha(@on_surface, 0.1));
+}
+/* Rows of a GtkTreeView, as the list rows: selection in secondary_container (compose.List.ItemSelectedContainerColor), the label
+   and the cell icons in on_secondary_container; the height of a row is the one of a GTK 4 list row (the vertical separator).
+   GtkTreeView draws the background of each COLUMN on its own (one node, no first or last cell to address): a radius would
+   round every column of a row, so a tree keeps square selection corners, except a tree that declares itself a sidebar
+   (one column, as the navigation sidebars): it takes the radius of the list selection. */
+treeview.view {
+  -GtkTreeView-vertical-separator: 12px;
+}
+treeview.view:selected,
+treeview.view:selected:focus {
+  background-color: @secondary_container;
+  color: @on_secondary_container;
+}
+treeview.view.sidebar:selected,
+treeview.view.sidebar:selected:focus,
+.sidebar treeview.view:selected,
+.sidebar treeview.view:selected:focus,
+treeview.view.navigation-sidebar:selected,
+treeview.view.navigation-sidebar:selected:focus {
+  border-radius: 12px;
+}
+/* Focus ring of the items their container clips (lists, sidebars, menus, tabs, view switchers): the one ring of the
+   contract (component.focus-ring.*, as the buttons, 10-buttons.css), just inside the item
+   (component.focus-ring.inner-offset). GTK 3 has no :focus-visible, but its widgets only render the focus outline while
+   the window shows the keyboard focus (gtk_widget_has_visible_focus), as for the buttons. Their rules elsewhere in this
+   sheet no longer remove it.
+   A notebook's tabs are not widgets and never carry :focus (gtknotebook.c update_tab_state strips the focused flag);
+   the notebook draws the outline of its current tab's node while it has the visible focus (draw_tab), so the ring is
+   on the current tab itself and shows only then.
+   No ring on the items of a GtkMenu: an item never has the focus (the menu shell keeps the keyboard and moves a
+   selection), GtkMenuItem draws no outline, and keyboard selection and pointer hover are one state, :hover (prelight).
+   A ring there would ring every row under the pointer; the selected item keeps its state layer, as the Shell's menu
+   rows (shell/src/87-focus-ring.css). */
+list > row,
+stacksidebar list > row,
+list.navigation-sidebar > row,
+popover.background modelbutton,
+stackswitcher > button,
+viewswitcher > button {
+  outline: 0 solid transparent;
+  outline-offset: -3px;
+}
+list > row:focus,
+stacksidebar list > row:focus,
+list.navigation-sidebar > row:focus,
+popover.background modelbutton:focus,
+notebook > header > tabs > tab:checked,
+stackswitcher > button:focus,
+viewswitcher > button:focus {
+  outline: 3px solid @secondary;
+  outline-offset: -3px;
+}
+
+/* == type scale == */
+
+.large-title {
+  font-size: 27pt;
+}
+.title-1 {
+  font-size: 21pt;
+}
+.title-2 {
+  font-size: 18pt;
+}
+.title-3 {
+  font-size: 16.5pt;
+}
+.title-4 {
+  font-size: 12pt;
+}
+.heading {
+  font-size: 10.5pt;
+}
+.body {
+  font-size: 10.5pt;
+}
+.caption {
+  font-size: 9pt;
+}
+.caption-heading {
+  font-size: 9pt;
+}
+
+/* == label weight == */
+
+button label,
+tab label {
+  font-weight: 500;
+}
+combobox button label,
+spinbutton button label {
+  font-weight: 400;
+}
+
+/* Headings: the Medium weight of the M3 title roles (TitleSmall for .heading, TitleMedium for .title-4, LabelMedium for
+   .caption-heading, all 500, never bold: user rule), so that a heading is told from the body text by weight and not by
+   size alone (.heading and .body share 14 px). The other title classes keep their regular token weight. */
+.heading {
+  font-weight: 500;
+}
+.title-4 {
+  font-weight: 500;
+}
+.caption-heading {
+  font-weight: 500;
+}
+
+/* == motion == */
+/* M3E springs from the contract: @{motion.spring.<name>.duration} / .curve are inlined by contract/build.py
+   (GTK 3 has no CSS variables). Same choices as m3e-gtk4.css, motion section. */
+
+/* Entrance of GtkPopover (GtkPopoverMenu included): a fade on FastEffects (Compose Menu.kt fades alpha on FastEffects).
+   GTK 3 CSS has no `transform`, so the scale of the GTK 4 entrance (m3e-scale-in) cannot be played. The animation runs
+   on the popover's own node: its visibility changes at every popup, so it replays each time (probed 2026-11-28, three
+   popups in a row).
+   GtkMenu (GIMP, Inkscape, KiCad, combo box lists...) is left out on purpose: GTK 3 starts a CSS animation when the
+   `menu` node is first styled (at show_all), not when its popup window is mapped, and never restarts it. A menu
+   popped up later than ~100 ms after it was built (a menu bar's, any prebuilt one) would appear at once and only some
+   would fade: two behaviours for one component. A toplevel's own opacity is never applied either (window.popup,
+   probed). It needs a GTK 3 patch (not patched locally); no exit animation either (GTK unmaps at once, F-f5-01). */
+@keyframes m3e-menu-fade-in { from { opacity: 0; } }
+popover.background {
+  animation: m3e-menu-fade-in 103ms cubic-bezier(0.2352, 0.1637, 0.1936, 0.9434);
+}
+
+/* State transitions (normal, hover, press, focus, selection): colours, state layers, shadows and outlines on
+   DefaultEffects; radius on FastSpatial except the buttons (below) (shape morph on press: full radius in px, see the buttons block). The GTK 3
+   theme changed curve and duration depending on the state. */
+modelbutton,
+menuitem,
+row,
+entry,
+spinbutton,
+calendar {
+  transition: background-color 159ms cubic-bezier(0.2295, 0.1781, 0.2051, 0.9454), background-image 159ms cubic-bezier(0.2295, 0.1781, 0.2051, 0.9454), box-shadow 159ms cubic-bezier(0.2295, 0.1781, 0.2051, 0.9454), color 159ms cubic-bezier(0.2295, 0.1781, 0.2051, 0.9454), border-color 159ms cubic-bezier(0.2295, 0.1781, 0.2051, 0.9454), outline-width 159ms cubic-bezier(0.2295, 0.1781, 0.2051, 0.9454), outline-color 159ms cubic-bezier(0.2295, 0.1781, 0.2051, 0.9454), border-radius 271ms cubic-bezier(0.3897, 0.6966, 0.0182, 1.2757);
+}
+
+/* Buttons: the shape of a pressed or toggled button rides the contract's shape spring (motion.shape.pressed), like the Shell and GTK 4. */
+button {
+  transition: background-color 159ms cubic-bezier(0.2295, 0.1781, 0.2051, 0.9454), background-image 159ms cubic-bezier(0.2295, 0.1781, 0.2051, 0.9454), box-shadow 159ms cubic-bezier(0.2295, 0.1781, 0.2051, 0.9454), color 159ms cubic-bezier(0.2295, 0.1781, 0.2051, 0.9454), border-color 159ms cubic-bezier(0.2295, 0.1781, 0.2051, 0.9454), outline-width 159ms cubic-bezier(0.2295, 0.1781, 0.2051, 0.9454), outline-color 159ms cubic-bezier(0.2295, 0.1781, 0.2051, 0.9454), border-radius 159ms cubic-bezier(0.2295, 0.1781, 0.2051, 0.9454);
+}
+/* Arriving checked / pressed: the checked and pressed shape springs (GTK runs the transition of the state it arrives in). */
+button:checked {
+  transition: background-color 159ms cubic-bezier(0.2295, 0.1781, 0.2051, 0.9454), background-image 159ms cubic-bezier(0.2295, 0.1781, 0.2051, 0.9454), box-shadow 159ms cubic-bezier(0.2295, 0.1781, 0.2051, 0.9454), color 159ms cubic-bezier(0.2295, 0.1781, 0.2051, 0.9454), border-color 159ms cubic-bezier(0.2295, 0.1781, 0.2051, 0.9454), outline-width 159ms cubic-bezier(0.2295, 0.1781, 0.2051, 0.9454), outline-color 159ms cubic-bezier(0.2295, 0.1781, 0.2051, 0.9454), border-radius 159ms cubic-bezier(0.2295, 0.1781, 0.2051, 0.9454);
+}
+button:active {
+  transition: background-color 159ms cubic-bezier(0.2295, 0.1781, 0.2051, 0.9454), background-image 159ms cubic-bezier(0.2295, 0.1781, 0.2051, 0.9454), box-shadow 159ms cubic-bezier(0.2295, 0.1781, 0.2051, 0.9454), color 159ms cubic-bezier(0.2295, 0.1781, 0.2051, 0.9454), border-color 159ms cubic-bezier(0.2295, 0.1781, 0.2051, 0.9454), outline-width 159ms cubic-bezier(0.2295, 0.1781, 0.2051, 0.9454), outline-color 159ms cubic-bezier(0.2295, 0.1781, 0.2051, 0.9454), border-radius 159ms cubic-bezier(0.2295, 0.1781, 0.2051, 0.9454);
+}
+
+/* Tabs: the state transitions above, plus the indicator's size and position on DefaultSpatial. */
+notebook > header > tabs > tab,
+stackswitcher > button,
+viewswitcher > button {
+  transition: background-color 159ms cubic-bezier(0.2295, 0.1781, 0.2051, 0.9454), background-image 159ms cubic-bezier(0.2295, 0.1781, 0.2051, 0.9454), box-shadow 159ms cubic-bezier(0.2295, 0.1781, 0.2051, 0.9454), color 159ms cubic-bezier(0.2295, 0.1781, 0.2051, 0.9454), border-color 159ms cubic-bezier(0.2295, 0.1781, 0.2051, 0.9454), outline-width 159ms cubic-bezier(0.2295, 0.1781, 0.2051, 0.9454), outline-color 159ms cubic-bezier(0.2295, 0.1781, 0.2051, 0.9454), border-radius 271ms cubic-bezier(0.3897, 0.6966, 0.0182, 1.2757), background-size 313ms cubic-bezier(0.1878, 0.0167, 0.2225, 1.2043), background-position 313ms cubic-bezier(0.1878, 0.0167, 0.2225, 1.2043);
+}
+
+/* Slider: handle thinned on press, width and margin on the same spring (centre kept); colours cross-faded. */
+scale trough > slider {
+  transition: min-width 271ms cubic-bezier(0.3897, 0.6966, 0.0182, 1.2757), min-height 271ms cubic-bezier(0.3897, 0.6966, 0.0182, 1.2757), margin 271ms cubic-bezier(0.3897, 0.6966, 0.0182, 1.2757), background-color 159ms cubic-bezier(0.2295, 0.1781, 0.2051, 0.9454), box-shadow 159ms cubic-bezier(0.2295, 0.1781, 0.2051, 0.9454);
+}
+scale trough,
+scale trough > highlight {
+  transition: background-color 159ms cubic-bezier(0.2295, 0.1781, 0.2051, 0.9454);
+}
+
+/* Scrollbars: thickness of the handle on FastSpatial, colour cross-faded (the theme: 0.2 s ease and 75 ms). */
+scrollbar slider {
+  transition: min-width 271ms cubic-bezier(0.3897, 0.6966, 0.0182, 1.2757), min-height 271ms cubic-bezier(0.3897, 0.6966, 0.0182, 1.2757), background-color 159ms cubic-bezier(0.2295, 0.1781, 0.2051, 0.9454);
+}
+
+/* Switch: handle that grows by its shadow ring only (never its layout box: the switch must not move), only when pressed, on MDC's pressed transition (short2,
+   standard, no bounce: see m3e-gtk4.css); track cross-faded. GTK 3 is not patched: it still slides the handle in
+   100 ms and sets :checked when the slide ends, so the colours come after it. */
+switch {
+  transition: background-color 159ms cubic-bezier(0.2295, 0.1781, 0.2051, 0.9454), border-color 159ms cubic-bezier(0.2295, 0.1781, 0.2051, 0.9454);
+}
+switch slider {
+  transition: background-color 159ms cubic-bezier(0.2295, 0.1781, 0.2051, 0.9454), box-shadow 159ms cubic-bezier(0.2295, 0.1781, 0.2051, 0.9454);
+}
+
+/* Checkbox and radio: outline and background cross-faded; radio dot growing from the centre (icon from 0 to its size). */
+radio {
+  transition: background-color 159ms cubic-bezier(0.2295, 0.1781, 0.2051, 0.9454), border-color 159ms cubic-bezier(0.2295, 0.1781, 0.2051, 0.9454), color 159ms cubic-bezier(0.2295, 0.1781, 0.2051, 0.9454), -gtk-icon-transform 271ms cubic-bezier(0.3897, 0.6966, 0.0182, 1.2757);
+}
+/* Check box: see m3e-gtk4.css, motion section (cover opaque from the first frame, slid on DefaultSpatial). */
+check {
+  transition: background-color 103ms cubic-bezier(0.2352, 0.1637, 0.1936, 0.9434), border-color 103ms cubic-bezier(0.2352, 0.1637, 0.1936, 0.9434);
+}
+check:checked,
+check:indeterminate {
+  transition: border-color 159ms cubic-bezier(0.2295, 0.1781, 0.2051, 0.9454), background-position 313ms cubic-bezier(0.1878, 0.0167, 0.2225, 1.2043);
+}
+radio {
+  -gtk-icon-transform: scale(0); /* visual: zero-size dot outside selection, start of the spring */
+}
+radio:checked {
+  -gtk-icon-transform: none;
+}
+
+/* Arrows and chevrons: rotations on DefaultEffects (the theme turns the expander arrow in 75 ms). */
+combobox > box > button arrow {
+  transition: -gtk-icon-transform 159ms cubic-bezier(0.2295, 0.1781, 0.2051, 0.9454);
+}
+expander title > arrow {
+  transition: -gtk-icon-transform 159ms cubic-bezier(0.2295, 0.1781, 0.2051, 0.9454), color 159ms cubic-bezier(0.2295, 0.1781, 0.2051, 0.9454);
+}
+
+/* Sidebar rows: colours and shape only. The drop target's wider pill comes at once: an animated margin or padding
+   resizes the sidebar and the window at every frame (2026-11-23). */
+list.navigation-sidebar > row {
+  transition: background-color 159ms cubic-bezier(0.2295, 0.1781, 0.2051, 0.9454), background-image 159ms cubic-bezier(0.2295, 0.1781, 0.2051, 0.9454), box-shadow 159ms cubic-bezier(0.2295, 0.1781, 0.2051, 0.9454), color 159ms cubic-bezier(0.2295, 0.1781, 0.2051, 0.9454), border-color 159ms cubic-bezier(0.2295, 0.1781, 0.2051, 0.9454), outline-width 159ms cubic-bezier(0.2295, 0.1781, 0.2051, 0.9454), outline-color 159ms cubic-bezier(0.2295, 0.1781, 0.2051, 0.9454), border-radius 271ms cubic-bezier(0.3897, 0.6966, 0.0182, 1.2757);
+}
+
+/* Level bar, discrete mode: block colour on DefaultEffects. */
+levelbar block {
+  transition: background-color 159ms cubic-bezier(0.2295, 0.1781, 0.2051, 0.9454);
+}
+
+/* Scroll stop: no glow (flash when scrolling; M3 stretches the content instead of a glow). */
+scrolledwindow overshoot.top,
+scrolledwindow overshoot.bottom,
+scrolledwindow overshoot.left,
+scrolledwindow overshoot.right {
+  background: none;
+  box-shadow: none;
+}

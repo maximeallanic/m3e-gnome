@@ -1,0 +1,57 @@
+/* == Overview: search == */
+/* Overview background: surface in dark mode, primary in light mode (user's choice 2026-10-04: surface too light; content laid on this background in on_primary, "Light overview" block at the end of App grid) (the original sheet sets the same dark grey #222226 in dark AND in light mode,
+   the on_surface texts would be unreadable on it in light mode). Search bar (.search-entry) = M3E Search bar:
+   component.search-bar.height (48 px, the one height of the overview and launcher search bars, 2026-12-06) surface_container_high pill, without a shadow (search image 11: flat "contained" bar; the level 3
+   SearchBar.ContainerElevation token is not drawn there), 24 dp leading icon 16 dp from the edge, text at 56 dp
+   (search image 13: 4 + 48 + 4), typed text Body large on_surface, hint on_surface_variant. Hover: on_surface
+   layer 8 % (image 11, state 2). Focus: no ring and no indicator, like the GTK search bar and the Compose SearchBar
+   (the caret is the cue): the original sheet's accent ring ("StEntry:focus", !important, GNOME accent, blue whatever the
+   palette) is replaced by none under the same !important, as the lock field does (83-lock-screen.css). Selection: primary at
+   component.field.selection-opacity (Compose TextSelectionColors). The clear icon carries the same class as the leading icon (.search-entry-icon): on_surface
+   and not TrailingIconColor (limit). */
+#overviewGroup {
+  background-color: <* if {{ is_dark_mode }} *>{{colors.surface.default.hex}}<* else *>{{colors.primary.default.hex}}<* endif *>; /* visual: primary in light mode only (user's choice) */
+}
+.search-entry,
+.search-entry:hover,
+.search-entry:focus,
+.search-entry:insensitive {
+  min-height: 48px;
+  width: 24em; /* visual: GNOME width kept (24em), within the 360 to 720 dp range of the M3E bar (search image 17) */
+  padding: 0 12px; /* the field padding (search image 13 at desktop density) */
+  spacing: 12px; /* leading icon, then the text after the same room */
+  border: none;
+  border-radius: 9999px;
+  background-color: {{colors.surface_container_high.default.hex}};
+  color: {{colors.on_surface.default.hex}};
+  box-shadow: none;
+  font-size: 12pt;
+  caret-color: {{colors.primary.default.hex}};
+  selection-background-color: rgba({{colors.primary.default.red}}, {{colors.primary.default.green}}, {{colors.primary.default.blue}}, 0.4);
+  selected-color: {{colors.on_surface.default.hex}};
+}
+.search-entry:focus,
+.search-entry:focus:hover {
+  box-shadow: none !important; /* important: replaces the stock sheet's !important accent ring */
+}
+.search-entry:hover {
+  box-shadow: inset 0 0 0 100px rgba({{colors.on_surface.default.red}}, {{colors.on_surface.default.green}}, {{colors.on_surface.default.blue}}, 0.08); /* on_surface state layer at 8 % (State.HoverStateLayerOpacity) as a full inner shadow, St having only one background */
+}
+.search-entry:insensitive {
+  color: rgba({{colors.on_surface.default.red}}, {{colors.on_surface.default.green}}, {{colors.on_surface.default.blue}}, 0.38); /* visual: disabled text at 38 % (List.ItemDisabledLabelTextOpacity, same value as the M3E fields) */
+}
+.search-entry .search-entry-icon {
+  icon-size: 20px;
+  margin-top: 0;
+  padding: 0;
+  color: {{colors.on_surface.default.hex}};
+}
+.search-entry StLabel.hint-text {
+  color: {{colors.on_surface_variant.default.hex}};
+}
+
+/* State transitions (hover, press, focus, selection): St cross-fades the old rendering into the new one (background, corners,
+   shadow; not the text or the icons of the children). */
+.search-entry {
+  transition-duration: 150ms;
+}

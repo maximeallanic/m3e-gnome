@@ -1,0 +1,25 @@
+.m3e-corner-stack {
+  spacing: 6px;
+}
+.m3e-copy-chip {
+  background-color: {{colors.inverse_surface.default.hex}};
+  color: {{colors.inverse_on_surface.default.hex}};
+  border-radius: 9999px;
+  padding: 8px 12px;
+  spacing: 6px;
+  font-size: 10.5pt;
+}
+.m3e-copy-chip StIcon {
+  icon-size: 14px;
+}
+.m3e-screenshot-thumb {
+  background-color: {{colors.surface_container.default.hex}};
+  border-radius: 12px;
+}
+.m3e-screenshot-thumb-close {
+  background-color: {{colors.surface_container_highest.default.hex}};
+  color: {{colors.on_surface.default.hex}};
+  border-radius: 9999px;
+  width: 24px;
+  height: 24px;
+}

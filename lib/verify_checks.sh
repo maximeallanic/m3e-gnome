@@ -60,7 +60,7 @@ check_settings() {
         v_equal org.gnome.desktop.wm.preferences button-layout 'appmenu:minimize,maximize,close'; }
     step_enabled icons && v_equal $I icon-theme Material-Symbols
     step_enabled cursor && v_equal $I cursor-theme "$cursor"
-    step_enabled font && v_equal $I font-name 'Google Sans Flex 10.5'
+    step_enabled font && v_equal $I font-name 'Roboto 10.5'
     step_enabled sounds && v_equal org.gnome.desktop.sound theme-name Materia
     if step_enabled palette; then
         if gs_schema_exists org.gnome.shell.extensions.user-theme; then
@@ -99,8 +99,8 @@ check_files() {
         v_if "sound theme Materia installed" "sound theme Materia missing" test -f "$DATA_HOME/sounds/Materia/index.theme"
     fi
     if step_enabled font; then
-        if [[ "$(fc-list : family 2>/dev/null)" == *'Google Sans Flex'* ]]; then v_ok "font Google Sans Flex installed"
-        else v_fail "font Google Sans Flex not found by fontconfig"; fi
+        if [[ "$(fc-list : family 2>/dev/null)" == *'Roboto'* ]]; then v_ok "font Roboto installed"
+        else v_fail "font Roboto not found by fontconfig"; fi
     fi
 }
 
@@ -110,7 +110,6 @@ check_palette_files() {
         name="$(basename "$f")"
         [[ "$name" == README.md ]] || v_same "$f" "$M3E_CONFIG/overrides/$name"
     done
-    v_same "$REPO_ROOT/theme/motion/gtk/m3e-gtk4-motion.css" "$M3E_CONFIG/overrides/m3e-gtk4-motion.css"
     for f in "$REPO_ROOT"/theme/shell/m3e-shell/*.css; do v_same "$f" "$M3E_CONFIG/shell/$(basename "$f")"; done
     v_same "$REPO_ROOT/theme/shell/m3e-extensions-template.css" "$M3E_CONFIG/m3e-extensions-template.css"
     v_same "$REPO_ROOT/theme/matugen/config.toml" "$MATUGEN_DIR/config.toml"
@@ -149,7 +148,7 @@ check_rendered() {
         v_rendered "$THEMES_DIR/M3E-Shell/gnome-shell/assets/$f.svg"
     done
     v_rendered "$M3E_CONFIG/m3e-extensions.css"
-    v_rendered "$M3E_CONFIG/overrides/chrome-dark-gtk4.css"
+    v_rendered "$M3E_CONFIG/overrides/chrome-gtk4.css"
     f="$DATA_HOME/org.gnome.Ptyxis/palettes/material.palette"
     v_rendered "$f"
     if [[ -s "$f" ]]; then
@@ -191,6 +190,10 @@ check_extensions() {
 }
 
 check_service() {
+    if ! systemctl --user show-environment >/dev/null 2>&1; then
+        v_warn "no systemd user session: material-sync.service cannot be checked"
+        return 0
+    fi
     if systemctl --user is-active -q material-sync.service; then v_ok "material-sync.service is active"
     else v_fail "material-sync.service is not active (systemctl --user status material-sync.service)"; fi
 }

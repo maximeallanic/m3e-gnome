@@ -1,0 +1,102 @@
+/* == Extensions (provisional, redone in E) == */
+
+/* Slider of display-brightness-ddcutil (external screen, setting show-display-name=false: no more name before the
+   track): a QuickSlider without a menu, hence without a chevron, whose track ran to the panel's edge. Any slider
+   without a menu button (.slider-bin last visible child of its row) keeps the room of that button: 40 px (Small icon
+   button, System buttons block) + 6 px (spacing of the original row); its track ends at the same x as
+   those of the volume and the brightness. */
+.quick-slider .slider-bin:last-child:ltr {
+  margin-right: 46px; /* visual: room of the missing menu button, 40 px (Small icon button) + 6 px (original row spacing) */
+}
+.quick-slider .slider-bin:last-child:rtl {
+  margin-left: 46px; /* visual: room of the missing menu button, 40 px (Small icon button) + 6 px (original row spacing) */
+}
+
+/* ── Without borders ─────────────────────────────────────────────── */
+/* Top bar: the three parts, in all their states (lock screen included) */
+#panel .panel-button,
+#panel .panel-button:hover,
+#panel .panel-button:active,
+#panel .panel-button:checked,
+#panel .panel-button:focus,
+#panel .panel-button:overview,
+#panel:overview .panel-button,
+#panel.unlock-screen .panel-button,
+#panel.login-screen .panel-button {
+  border: none !important;
+}
+#panel .panel-button.clock-display .clock,
+#panel .panel-button.clock-display:hover .clock,
+#panel .panel-button.clock-display:active .clock,
+#panel .panel-button.clock-display:checked .clock,
+#panel .panel-button.clock-display:focus .clock,
+#panel .panel-button.clock-display:overview .clock {
+  border: none !important;
+}
+
+/* OSD (volume, brightness…) and floating windows of the same style */
+.osd-window,
+.switcher-list,
+.workspace-switcher-container,
+.resize-popup {
+  border: none;
+}
+
+/* Notifications: banners and calendar list */
+.notification-banner,
+.popup-menu .message,
+.popup-menu .message:hover,
+.popup-menu .message:focus,
+.message:second-in-stack {
+  border: none !important;
+}
+
+/* ── Full top bar, stuck to the top/left/right edges, translucent background ──
+   No blur (user's choice 2026-10-04: the dynamic blur of an extension is too fragile under GNOME 50):
+   M3 tinted surface, same role and same opacity as the dock, covering enough to stay readable on the animated wallpaper. */
+#panel,
+#m3e-panel-background {
+  background-color: rgba({{colors.surface_container.default.red}}, {{colors.surface_container.default.green}}, {{colors.surface_container.default.blue}}, 0.85); /* visual: translucent surface_container without blur (2026-10-04) */
+}
+#panel {
+  height: auto; /* the stock sheet's 2.2em would fix it again */
+  min-height: 34px; /* a minimum: the bar holds the clock, which follows the text scaling factor (D4) */
+  margin: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+#m3e-panel-background {
+  transition-duration: 250ms; /* a change of state (lock screen, blur trial) fades as #panel's did: 250 ms in the Shell's sheet */
+}
+#panel.m3e-panel-background-layer {
+  background-color: transparent; /* painted by the layer */
+  transition-duration: 0ms; /* the hand-over is not a fade: the layer appears with it */
+}
+
+/* ── Dock (Dash to Dock): palette background, without a border, without blur (see #panel).
+   Selectors .transparent-dash / .light-dash / .dark-dash: classes that Dash to Dock (or Blur my Shell) sets depending on
+   its transparency mode; !important to come before its own background colour. */
+#dashtodockContainer #dash .dash-background,
+#dashtodockContainer .transparent-dash .dash-background,
+#dashtodockContainer.transparent-dash #dash .dash-background,
+#dashtodockContainer .light-dash .dash-background,
+#dashtodockContainer .dark-dash .dash-background {
+  background-color: rgba({{colors.surface_container.default.red}}, {{colors.surface_container.default.green}}, {{colors.surface_container.default.blue}}, 0.85) !important; /* visual: like #panel */
+  border: none !important;
+  box-shadow: none;
+}
+/* Dock content: the original sheet paints it light (#fafafb), its dash being always dark; here the background
+   follows the mode. "Show Apps" button and running-app dot in primary (as in the app
+   grid; button in primary: user's choice 2026-10-04). */
+#dashtodockContainer #dash .dash-item-container .show-apps .overview-icon,
+#dashtodockContainer #dash .dash-item-container .show-apps:hover .overview-icon,
+#dashtodockContainer #dash .dash-item-container .show-apps:focus .overview-icon,
+#dashtodockContainer #dash .dash-item-container .show-apps:active .overview-icon,
+#dashtodockContainer #dash .dash-item-container .show-apps:checked .overview-icon {
+  color: {{colors.primary.default.hex}};
+}
+#dashtodockContainer #dash .dash-item-container .app-grid-running-dot,
+#dashtodockContainer #dash .dash-item-container .app-well-app-running-dot {
+  background-color: {{colors.primary.default.hex}};
+}

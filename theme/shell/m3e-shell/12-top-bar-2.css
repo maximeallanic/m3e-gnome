@@ -1,0 +1,186 @@
+/* Clock = Text button XSmall in Title medium (weight 400: no bold). The original sheet forces
+   "background: none; box-shadow: none" (!important) on the .clock-display button and draws the states on
+   .clock: the pill is therefore set on .clock, the button has no padding. */
+#panel .panel-button.clock-display,
+#panel:overview .panel-button.clock-display {
+  -natural-hpadding: 0;
+  -minimum-hpadding: 0;
+}
+/* Content of the button outside the pill (message indicator): on_surface in all states. The original
+   sheet sets a hardcoded colour on .clock-display, and the on_primary of the selected button (calendar
+   open) only applies to the .clock pill. */
+#panel .panel-button.clock-display,
+#panel .panel-button.clock-display:hover,
+#panel .panel-button.clock-display:focus,
+#panel .panel-button.clock-display:active,
+#panel .panel-button.clock-display:checked,
+#panel .panel-button.clock-display:checked:hover,
+#panel .panel-button.clock-display:checked:focus,
+#panel:overview .panel-button.clock-display,
+#panel:overview .panel-button.clock-display:hover,
+#panel:overview .panel-button.clock-display:focus,
+#panel:overview .panel-button.clock-display:active,
+#panel:overview .panel-button.clock-display:checked,
+#panel:overview .panel-button.clock-display:checked:hover,
+#panel:overview .panel-button.clock-display:checked:focus {
+  color: {{colors.on_surface.default.hex}};
+}
+/* Message indicator (ui/dateMenu.js MessagesIndicator, the Material Symbols bell): box = [pad][.clock][indicator],
+   the pad bound to the indicator's size (Clutter.BindConstraint SIZE: preferred and allocated size, padding and
+   min-width included, margins not) so that the clock stays centred in its button. The bell takes the slot of a
+   neighbouring XSmall icon button: icon at the bar's icon size (ink on the status icons' grid), centred in the icon
+   slot (IconSize) with the button's leading and trailing space, and the gap of two bar buttons (half-gap on each side)
+   from the clock pill. That gap is box spacing (the original sheet's 2 px, restated from the contract), never a
+   margin of the indicator: the spacing falls on both sides of the clock (pad | clock | indicator) and the pad does
+   not copy margins. Before: the original sheet's 1.091 em icon (15 px) with no room of its own, its ink against the
+   edge of the date button, hence against whatever follows it in the bar. */
+#panel .panel-button.clock-display .clock-display-box,
+#panel:overview .panel-button.clock-display .clock-display-box {
+  spacing: 2px;
+}
+#panel .panel-button.clock-display .messages-indicator,
+#panel:overview .panel-button.clock-display .messages-indicator {
+  icon-size: 16px;
+  min-width: 20px;
+  padding: 0 6px 0 6px;
+}
+#panel .panel-button.clock-display .clock,
+#panel:overview .panel-button.clock-display .clock {
+  font-size: 12pt;
+  padding: 2px 16px 0 16px; /* top: digits on the centre of the icons, pill always centred */
+  border-radius: 9px;
+  background-color: transparent;
+  box-shadow: none;
+  color: {{colors.on_surface.default.hex}};
+}
+#panel .panel-button.clock-display:hover .clock,
+#panel:overview .panel-button.clock-display:hover .clock {
+  background-color: rgba({{colors.on_surface.default.red}}, {{colors.on_surface.default.green}}, {{colors.on_surface.default.blue}}, 0.08);
+  box-shadow: none;
+}
+#panel .panel-button.clock-display:focus .clock,
+#panel:overview .panel-button.clock-display:focus .clock {
+  background-color: rgba({{colors.on_surface.default.red}}, {{colors.on_surface.default.green}}, {{colors.on_surface.default.blue}}, 0.1);
+  box-shadow: none;
+}
+#panel .panel-button.clock-display:active .clock,
+#panel .panel-button.clock-display:active .clock:hover,
+#panel .panel-button.clock-display:active:focus .clock,
+#panel:overview .panel-button.clock-display:active .clock,
+#panel:overview .panel-button.clock-display:active .clock:hover,
+#panel:overview .panel-button.clock-display:active:focus .clock,
+#panel .panel-button.clock-display:checked .clock,
+#panel .panel-button.clock-display:checked .clock:hover,
+#panel .panel-button.clock-display:checked:focus .clock,
+#panel:overview .panel-button.clock-display:checked .clock,
+#panel:overview .panel-button.clock-display:checked .clock:hover,
+#panel:overview .panel-button.clock-display:checked:focus .clock {
+  border-radius: 9999px;
+  background-color: {{colors.primary.default.hex}};
+  box-shadow: none;
+  color: {{colors.on_primary.default.hex}};
+}
+
+/* Workspace indicator: on_surface dots, the active workspace's stretches into a pill (width and
+   opacity of the other dots set by the Shell's code). */
+#panel .panel-button#panelActivities .workspace-dot,
+#panel:overview .panel-button#panelActivities .workspace-dot {
+  background-color: {{colors.on_surface.default.hex}};
+}
+#panel .panel-button#panelActivities:active .workspace-dot,
+#panel:overview .panel-button#panelActivities:active .workspace-dot,
+#panel .panel-button#panelActivities:checked .workspace-dot,
+#panel:overview .panel-button#panelActivities:checked .workspace-dot {
+  background-color: {{colors.on_primary.default.hex}};
+}
+
+#panel .panel-button#panelActivities.m3e-activities-follows-overview:checked {
+  border-radius: 9999px;
+  background-color: transparent;
+  box-shadow: none;
+  color: {{colors.on_surface.default.hex}};
+}
+#panel .panel-button#panelActivities.m3e-activities-follows-overview:checked:hover {
+  background-color: rgba({{colors.on_surface.default.red}}, {{colors.on_surface.default.green}}, {{colors.on_surface.default.blue}}, 0.08);
+}
+#panel .panel-button#panelActivities.m3e-activities-follows-overview:checked:focus {
+  background-color: rgba({{colors.on_surface.default.red}}, {{colors.on_surface.default.green}}, {{colors.on_surface.default.blue}}, 0.1);
+}
+#panel .panel-button#panelActivities.m3e-activities-follows-overview:checked .workspace-dot {
+  background-color: {{colors.on_surface.default.hex}};
+}
+#panel .panel-button#panelActivities .m3e-activities-selected {
+  border-radius: 9999px;
+  background-color: {{colors.primary.default.hex}};
+  box-shadow: none;
+  color: {{colors.on_primary.default.hex}};
+}
+#panel .panel-button#panelActivities:hover .m3e-activities-selected {
+  box-shadow: inset 0 0 0 100px rgba({{colors.on_primary.default.red}}, {{colors.on_primary.default.green}}, {{colors.on_primary.default.blue}}, 0.08); /* on_primary state layer at 8 % (State.HoverStateLayerOpacity) as a full inset shadow, as the hovered selected button of 10-top-bar.css */
+}
+
+/* State transitions (hover, press, focus, selection): St cross-fades the old rendering into the new one (background, corners,
+   shadow; not the text or the icons of the children). */
+#panel .panel-button {
+  transition-duration: 150ms;
+}
+
+/* Bar over the overview, light mode (class m3e-on-overview, see the end of 10-top-bar.css): the clock, the message
+   indicator next to it and the workspace dots in on_primary on the overview's primary background; clock pill state
+   layers on_primary; selected (calendar open, Activities checked in the overview) inverted: container on_primary,
+   clock text and active workspace dots primary. */
+<* if {{ is_dark_mode }} *><* else *>
+#panel.m3e-on-overview .panel-button.clock-display,
+#panel.m3e-on-overview .panel-button.clock-display:hover,
+#panel.m3e-on-overview .panel-button.clock-display:focus,
+#panel.m3e-on-overview .panel-button.clock-display:active,
+#panel.m3e-on-overview .panel-button.clock-display:checked,
+#panel.m3e-on-overview .panel-button.clock-display:checked:hover,
+#panel.m3e-on-overview .panel-button.clock-display:checked:focus {
+  color: {{colors.on_primary.default.hex}};
+}
+#panel.m3e-on-overview .panel-button.clock-display .clock {
+  color: {{colors.on_primary.default.hex}};
+}
+#panel.m3e-on-overview .panel-button.clock-display:hover .clock {
+  background-color: rgba({{colors.on_primary.default.red}}, {{colors.on_primary.default.green}}, {{colors.on_primary.default.blue}}, 0.08);
+}
+#panel.m3e-on-overview .panel-button.clock-display:focus .clock {
+  background-color: rgba({{colors.on_primary.default.red}}, {{colors.on_primary.default.green}}, {{colors.on_primary.default.blue}}, 0.1);
+}
+#panel.m3e-on-overview .panel-button.clock-display:active .clock,
+#panel.m3e-on-overview .panel-button.clock-display:active .clock:hover,
+#panel.m3e-on-overview .panel-button.clock-display:active:focus .clock,
+#panel.m3e-on-overview .panel-button.clock-display:checked .clock,
+#panel.m3e-on-overview .panel-button.clock-display:checked .clock:hover,
+#panel.m3e-on-overview .panel-button.clock-display:checked:focus .clock {
+  background-color: {{colors.on_primary.default.hex}};
+  color: {{colors.primary.default.hex}};
+}
+#panel.m3e-on-overview .panel-button#panelActivities .workspace-dot {
+  background-color: {{colors.on_primary.default.hex}};
+}
+#panel.m3e-on-overview .panel-button#panelActivities:active .workspace-dot,
+#panel.m3e-on-overview .panel-button#panelActivities:checked .workspace-dot {
+  background-color: {{colors.primary.default.hex}};
+}
+#panel.m3e-on-overview .panel-button#panelActivities.m3e-activities-follows-overview:checked {
+  color: {{colors.on_primary.default.hex}};
+}
+#panel.m3e-on-overview .panel-button#panelActivities.m3e-activities-follows-overview:checked:hover {
+  background-color: rgba({{colors.on_primary.default.red}}, {{colors.on_primary.default.green}}, {{colors.on_primary.default.blue}}, 0.08);
+}
+#panel.m3e-on-overview .panel-button#panelActivities.m3e-activities-follows-overview:checked:focus {
+  background-color: rgba({{colors.on_primary.default.red}}, {{colors.on_primary.default.green}}, {{colors.on_primary.default.blue}}, 0.1);
+}
+#panel.m3e-on-overview .panel-button#panelActivities.m3e-activities-follows-overview:checked .workspace-dot {
+  background-color: {{colors.on_primary.default.hex}};
+}
+#panel.m3e-on-overview .panel-button#panelActivities .m3e-activities-selected {
+  background-color: {{colors.on_primary.default.hex}};
+  color: {{colors.primary.default.hex}};
+}
+#panel.m3e-on-overview .panel-button#panelActivities:hover .m3e-activities-selected {
+  box-shadow: inset 0 0 0 100px rgba({{colors.primary.default.red}}, {{colors.primary.default.green}}, {{colors.primary.default.blue}}, 0.08); /* primary state layer (the inverted selected button's content) at 8 % (State.HoverStateLayerOpacity) as a full inset shadow */
+}
+<* endif *>
