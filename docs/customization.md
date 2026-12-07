@@ -98,7 +98,7 @@ This builds the cursor theme `Googlebook` or `Googlebook-White` into `~/.local/s
 
 ## Fonts
 
-The installer sets the interface font to `Google Sans Flex 10.5` and the title-bar font to `Google Sans Flex Bold 11`.
+The installer sets the interface font to `Roboto 10.5` and the title-bar font to `Roboto 11` (Roboto, SIL OFL 1.1, variable font).
 The title-bar font is a window-manager setting, so the CSS rule below does not govern it. Change them in GNOME Tweaks or
 with `gsettings`; skip the step with `--skip font`.
 

@@ -116,7 +116,7 @@ State lives in `~/.local/share/m3e-gnome/`: `manifest` (the paths we own), `stat
 
 Third-party code that cannot be embedded under the MIT licence is never committed. The installer fetches it from
 upstream at the exact commit or checksum in `lib/pins.sh` (Material-Gnome, Papirus, papirus-folders, Materia sounds,
-Google Sans Flex, matugen, and the AOSP and Material Symbols inputs of the build tools). See `NOTICE.md`.
+Roboto, matugen, and the AOSP and Material Symbols inputs of the build tools). See `NOTICE.md`.
 
 ## What is not here
 

@@ -14,7 +14,7 @@ do.
 <!-- screenshots:start -->
 <p align="center">
   <a href="screenshots/animations.mp4">
-    <img src="screenshots/animations.webp" width="720" alt="15-second recording of the theme's Material 3 Expressive animations: overview and app grid, an application window opening from its icon and closing, Quick Settings tile morph, a popup menu switch, notification banner and list, Alt+Tab, and the light palette">
+    <img src="screenshots/animations.webp" width="720" alt="15-second recording of the theme's Material 3 Expressive animations: overview and app grid, an application window opening from its icon and closing, Quick Settings tile morph, a popup menu switch, notification banner and list, and Alt+Tab">
   </a>
   <br><sub>The animations (15 s, spring motion). <a href="screenshots/animations.mp4">Full-quality MP4</a>.</sub>
 </p>
@@ -24,6 +24,14 @@ do.
     <source media="(prefers-color-scheme: light)" srcset="screenshots/desktop-light.png">
     <img src="screenshots/desktop-dark.png" width="880" alt="M3E-themed GNOME desktop: Settings, Files and a terminal over a generated wallpaper">
   </picture>
+</p>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: light)" srcset="screenshots/before-after-light.png">
+    <img src="screenshots/before-after-dark.png" width="880" alt="The same session twice: stock GNOME 51 on the left, with m3e-gnome on the right">
+  </picture>
+  <br><sub>Stock GNOME 51 (left) and the same session with m3e-gnome (right).</sub>
 </p>
 
 <table>
@@ -74,11 +82,6 @@ do.
     <td><img src="screenshots/status-bar-light.png" width="440" alt="Status bar, light"></td>
   </tr>
 </table>
-
-<p align="center">
-  <img src="screenshots/login-dark.png" width="440" alt="GDM login screen (password prompt), dark, rendered by a nested Shell in gdm mode">
-  <br><sub>Opt-in GDM login screen, see <a href="docs/gdm.md">docs/gdm.md</a> (flat background: no wallpaper in the capture).</sub>
-</p>
 
 <p align="center">
   <img src="screenshots/alt-tab-dark.png" width="440" alt="Alt+Tab window switcher">

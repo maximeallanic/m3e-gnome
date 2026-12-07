@@ -1,7 +1,7 @@
 # GDM login screen (opt-in)
 
 `./install.sh --gdm` gives the GDM login screen the M3E-Shell dark sheet, the Material-Symbols icons, the Googlebook
-cursor, Google Sans Flex and (when your wallpaper is a plain image) a blurred copy of it as background. It is the only
+cursor, Roboto and (when your wallpaper is a plain image) a blurred copy of it as background. It is the only
 part of this project that uses root, it is never part of the default path, and it is built so that **once installed, the
 root helper never runs, sources, imports or follows anything a user can write**. The one moment the checkout is trusted is
 the install itself: `sudo install` copies the helper from your checkout into a root-owned directory, exactly like

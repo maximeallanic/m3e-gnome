@@ -14,6 +14,7 @@ import os
 import subprocess
 import sys
 import time
+import traceback
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "m3e-bench-gtk"))
@@ -242,6 +243,7 @@ def main():
             print(f"scenario {name}: played in {time.time() - t0:.0f} s", flush=True)
         except Exception as e:  # noqa: BLE001 - a failing scenario does not stop the next one
             print(f"scenario {name}: error {e!r}", file=sys.stderr)
+            traceback.print_exc()
             code = 1
     return code
 

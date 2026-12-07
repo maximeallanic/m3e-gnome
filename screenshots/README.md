@@ -21,7 +21,8 @@ scale 1.
 | `terminal-{dark,light}.png` | Ptyxis with the "Material" palette |
 | `dialogs-{dark,light}.png` | Modal Shell dialog (crop) |
 | `alt-tab-dark.png` | Alt+Tab window switcher |
-| `animations.mp4`, `animations.webp`, `animations-poster.png` | 15 s, 60 fps recording of the Shell animations (captured in slow motion and retimed, so each animation has its real duration) (overview and app grid, window open/close, Quick Settings tile morph, switch, notifications, Alt+Tab, light palette); WebP is the inline fallback, the poster its first still |
+| `animations.mp4`, `animations.webp`, `animations-poster.png` | 15 s, 60 fps recording of the Shell animations (captured in slow motion and retimed, so each animation has its real duration) (overview and app grid, window open/close, Quick Settings tile morph, switch, notifications, Alt+Tab); WebP is the inline fallback, the poster its first still |
+| `before-after-{dark,light}.png` | The same session with stock GNOME 51 (left) and with the theme (right), made with `capture.sh --stock` |
 | `palette-from-wallpaper.png` | Four generated wallpapers, the resulting desktop and the palette roles |
 
 ## Regenerate
@@ -45,7 +46,7 @@ same demo data, procedural wallpapers and private buses as the images.
 ```html
 <p align="center">
   <a href="screenshots/animations.mp4">
-    <img src="screenshots/animations.webp" width="720" alt="15-second recording of the theme's Material 3 Expressive animations: overview and app grid, an application window opening from its icon and closing, Quick Settings tile morph, a popup menu switch, notification banner and list, Alt+Tab, and the light palette">
+    <img src="screenshots/animations.webp" width="720" alt="15-second recording of the theme's Material 3 Expressive animations: overview and app grid, an application window opening from its icon and closing, Quick Settings tile morph, a popup menu switch, notification banner and list, and Alt+Tab">
   </a>
 </p>
 ```

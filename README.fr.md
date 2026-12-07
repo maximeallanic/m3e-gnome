@@ -17,7 +17,7 @@ pour le README.
 <!-- screenshots:start -->
 <p align="center">
   <a href="screenshots/animations.mp4">
-    <img src="screenshots/animations.webp" width="720" alt="Enregistrement de 15 secondes des animations Material 3 Expressive du thème : vue d'ensemble et grille d'applications, ouverture et fermeture d'une fenêtre, morphing d'une tuile des réglages rapides, interrupteur d'un menu, bannière et liste de notifications, Alt+Tab et palette claire">
+    <img src="screenshots/animations.webp" width="720" alt="Enregistrement de 15 secondes des animations Material 3 Expressive du thème : vue d'ensemble et grille d'applications, ouverture et fermeture d'une fenêtre, morphing d'une tuile des réglages rapides, interrupteur d'un menu, bannière et liste de notifications, Alt+Tab">
   </a>
   <br><sub>Les animations (15 s, mouvement à ressorts). <a href="screenshots/animations.mp4">MP4 pleine qualité</a>.</sub>
 </p>
@@ -27,6 +27,14 @@ pour le README.
     <source media="(prefers-color-scheme: light)" srcset="screenshots/desktop-light.png">
     <img src="screenshots/desktop-dark.png" width="880" alt="Bureau GNOME habillé en M3E : Paramètres, Fichiers et un terminal sur un fond d'écran généré">
   </picture>
+</p>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: light)" srcset="screenshots/before-after-light.png">
+    <img src="screenshots/before-after-dark.png" width="880" alt="La même session deux fois : GNOME 51 d'origine à gauche, avec m3e-gnome à droite">
+  </picture>
+  <br><sub>GNOME 51 d'origine (à gauche) et la même session avec m3e-gnome (à droite).</sub>
 </p>
 
 <table>
@@ -77,11 +85,6 @@ pour le README.
     <td><img src="screenshots/status-bar-light.png" width="440" alt="Barre d'état, clair"></td>
   </tr>
 </table>
-
-<p align="center">
-  <img src="screenshots/login-dark.png" width="440" alt="Écran de connexion GDM (saisie du mot de passe), sombre, rendu par un Shell imbriqué en mode gdm">
-  <br><sub>Écran de connexion GDM (optionnel), voir <a href="docs/gdm.md">docs/gdm.md</a> (en anglais ; fond uni : pas de fond d'écran dans la capture).</sub>
-</p>
 
 <p align="center">
   <img src="screenshots/alt-tab-dark.png" width="440" alt="Sélecteur de fenêtres Alt+Tab">
