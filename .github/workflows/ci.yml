@@ -37,8 +37,14 @@ jobs:
       # the temporary home and renders the real templates with it (the template render smoke test).
       - name: Round trip and guard tests
         run: tests/run.sh
+      # gitiles rate-limits shared runner addresses (HTTP 429): the drawables are kept between runs.
+      - name: Cache the AOSP cursor drawables
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/m3e-cursor-drawables
+          key: aosp-cursors-${{ hashFiles('tools/googlebook-cursors/build.py') }}
       - name: Same, with the cursor built from AOSP
-        run: M3E_TEST_NETWORK=1 tests/roundtrip.sh
+        run: M3E_CURSOR_CACHE=$HOME/.cache/m3e-cursor-drawables M3E_TEST_NETWORK=1 tests/roundtrip.sh
 
   deb:
     name: Debian package (build, lintian, unpacked round trip is in the installer job)

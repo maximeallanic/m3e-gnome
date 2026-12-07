@@ -66,17 +66,18 @@ def gtk4_css():
 
 def rule_px(css, selector, prop):
     """Value in px of `prop` in the last rule whose selector list contains `selector` exactly (later rules win, as in
-    the cascade between rules of equal specificity). Raises LookupError when no rule declares it."""
+    the cascade between rules of equal specificity). A value in pt is converted (1 pt = 4/3 px, the CSS ratio).
+    Raises LookupError when no rule declares it."""
     value = None
     # Comments and matugen placeholders ({{colors.primary.default.hex}}) out of the way of the rule braces.
     css = re.sub(r'\{\{.*?\}\}', 'placeholder', re.sub(r'/\*.*?\*/', '', css, flags=re.S))
     for sel, body in re.findall(r'([^{}]+)\{([^{}]*)\}', css):
         if selector not in (' '.join(s.split()) for s in sel.split(',')):
             continue
-        for m in re.finditer(rf'(?:^|[;\s]){re.escape(prop)}\s*:\s*([\d.]+)px\s*;', body):
-            value = float(m.group(1))
+        for m in re.finditer(rf'(?:^|[;\s]){re.escape(prop)}\s*:\s*([\d.]+)(px|pt)\s*;', body):
+            value = float(m.group(1)) * (4 / 3 if m.group(2) == 'pt' else 1)
     if value is None:
-        raise LookupError(f'no "{prop}: <n>px" in a rule for "{selector}"')
+        raise LookupError(f'no "{prop}: <n>px|pt" in a rule for "{selector}"')
     return value
 
 

@@ -21,7 +21,10 @@ from xcursor import A, parse_xml, render, vector_to_svg, xcursor  # noqa: E402
 
 REV = '1cdfff555f4a21f71ccc978290e2e212e2f8b168'
 SRC = f'https://android.googlesource.com/platform/frameworks/base/+/{REV}/core/res/res/drawable'
-CACHE = Path(os.environ.get('XDG_CACHE_HOME') or Path.home() / '.cache') / 'm3e-gnome' / 'googlebook-cursors' / REV[:12]
+# M3E_CURSOR_CACHE (a directory) replaces the default cache, so that a CI job or a shared build machine keeps the
+# downloaded drawables whatever its temporary HOME.
+CACHE = (Path(os.environ['M3E_CURSOR_CACHE']) if os.environ.get('M3E_CURSOR_CACHE')
+         else Path(os.environ.get('XDG_CACHE_HOME') or Path.home() / '.cache') / 'm3e-gnome' / 'googlebook-cursors') / REV[:12]
 SIZES = (24, 32, 48, 64, 72, 96)            # nominal sizes; 24 dp in Android = size 24
 # AOSP styles (values/styles.xml): PointerIconVectorStyleFillBlack + StrokeWhite by default
 STYLES = {'black': {'Fill': '#000', 'FillInverse': '#FFF', 'Stroke': '#FFF', 'StrokeInverse': '#000'},
@@ -59,7 +62,7 @@ NAMES = {
 }
 
 
-def fetch(name, attempts=5):
+def fetch(name, attempts=8):
     """Cached AOSP drawable as an XML root. gitiles rate-limits (HTTP 429): wait and retry only for that."""
     out = CACHE / f'{name}.xml'
     if not out.exists():
@@ -71,7 +74,8 @@ def fetch(name, attempts=5):
             except urllib.error.HTTPError as e:
                 if e.code != 429 or attempt == attempts - 1:
                     raise
-                time.sleep(2 ** attempt)
+                retry_after = e.headers.get('Retry-After', '')
+                time.sleep(min(int(retry_after), 60) if retry_after.isdigit() else min(2 ** attempt, 30))
         tmp = out.with_suffix('.part')
         tmp.write_bytes(data)
         tmp.replace(out)

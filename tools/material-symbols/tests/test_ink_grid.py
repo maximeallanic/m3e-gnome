@@ -40,6 +40,11 @@ class RulePxTest(unittest.TestCase):
             g.rule_px(self.CSS, '.system-status-icon', 'icon-size')
 
 
+class PointsTest(unittest.TestCase):
+    def test_pt_is_converted_to_px(self):
+        self.assertAlmostEqual(g.rule_px('stage { font-size: 10.5pt; }', 'stage', 'font-size'), 14.0)
+
+
 class TargetsTest(unittest.TestCase):
     def test_grid_sizes(self):
         shell = ('stage { font-size: 14px; }\n'
