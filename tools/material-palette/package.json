@@ -8,5 +8,8 @@
   },
   "devDependencies": {
     "esbuild": "0.25.10"
+  },
+  "scripts": {
+    "test": "esbuild palette.mjs --bundle --platform=node --format=esm --log-level=warning --outfile=.test/palette.bundle.mjs && node --test tests/*.test.mjs"
   }
 }
