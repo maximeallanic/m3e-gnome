@@ -20,7 +20,7 @@ MATERIA_REV=10d30e9a01af4dec6a9cf94317c9536fec5a24f4        # 2020-05-30
 # Companion GNOME Shell extensions.
 # Pinned to the commit this version of the theme was tested with (update it at each release).
 EXT_URL=https://github.com/maximeallanic/m3e-gnome-extensions.git
-EXT_REV=34f038036c5a38ee7cc9ebff2d86469d64612d90
+EXT_REV=6cdbdccaa9bcef1f1812d07b2cff15e07d451789
 
 # Roboto, variable font (SIL OFL 1.1) from google/fonts.
 FONT_BASE=https://raw.githubusercontent.com/google/fonts/1c627bfa375fc51cf86fabeca4f6e08a95f0aa5c/ofl/roboto
