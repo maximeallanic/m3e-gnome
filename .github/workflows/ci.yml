@@ -39,7 +39,7 @@ jobs:
         run: tests/run.sh
       # gitiles rate-limits shared runner addresses (HTTP 429): the drawables are kept between runs.
       - name: Cache the AOSP cursor drawables
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: ~/.cache/m3e-cursor-drawables
           key: aosp-cursors-${{ hashFiles('tools/googlebook-cursors/build.py') }}
